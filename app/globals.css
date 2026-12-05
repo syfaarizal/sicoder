@@ -3,31 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f6f7f4;
-  --sf: #fff;
-  --ink: #16202e;
-  --mute: #5d6878;
-  --line: #d9ddd5;
-  --ac: #d91f2c;
+  color-scheme: dark;
+  --bg: #08080d;
+  --sf: #12121a;
+  --ink: #f2f2f7;
+  --mute: #a6a6b8;
+  --line: #2a2a38;
+  --ac: #f51b3d;
   --acink: #fff;
-  --mark: #ffe14d;
+  --mark: #d9b800;
   --ok: #2fa84f;
   --err: #ff8a80;
   --cbg: #282c34;
   --cline: #3a4150;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #10151d;
-    --sf: #18202b;
-    --ink: #e8ecf2;
-    --mute: #9aa6b6;
-    --line: #2a3442;
-    --ac: #ff6069;
-    --acink: #26070a;
-    --mark: #d9b800;
-  }
 }
 body {
   margin: 0;
