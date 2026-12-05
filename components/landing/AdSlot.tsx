@@ -2,12 +2,6 @@ import type { ReactNode } from 'react';
 import { MegaphoneIcon } from './icons';
 import { PixelCluster, PIXELS_BL } from './Decor';
 
-/**
- * Slot iklan samping (tampil mulai layar >= 1280px).
- * Sekarang masih placeholder. Nanti cukup isi children dengan iklan:
- *   <AdSlot side="left" slot="home-left"><MyAd /></AdSlot>
- * Atribut data-ad-slot bisa dipakai sebagai penanda penempatan iklan.
- */
 export default function AdSlot({
   side,
   slot,

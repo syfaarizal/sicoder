@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Header from '@/components/Header';
 import LessonView from '@/components/LessonView';
 import RichText from '@/components/RichText';
@@ -20,6 +20,7 @@ export default function MateriPage() {
   const [lang, setLang] = useState<Lang>('web');
   const [q, setQ] = useState('');
   const [id, setId] = useState<string | null>(null);
+  const articleRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (new URLSearchParams(location.search).get('lang') === 'python') setLang('python');
   }, []);
@@ -30,6 +31,11 @@ export default function MateriPage() {
   // Tanpa topik terpilih: tampilkan daftar isi per kategori.
   // Saat searching, daftar hasil ditampilkan (tidak auto-lompat ke lesson pertama).
   const current: Lesson | null = picked && picked.lang === lang ? picked : null;
+  useLayoutEffect(() => {
+    if (!current) return;
+    articleRef.current?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
+  }, [current?.id]);
   const pos = current ? all.indexOf(current) : -1;
   const prev = pos > 0 ? all[pos - 1] : null;
   const next = pos >= 0 && pos < all.length - 1 ? all[pos + 1] : null;
@@ -104,7 +110,7 @@ export default function MateriPage() {
               </button>
             ))}
           </nav>        </aside>
-        <article className="min-w-0 flex-1 px-4 py-6 md:overflow-y-auto md:px-8 md:py-10">
+        <article ref={articleRef} className="min-w-0 flex-1 px-4 py-6 md:overflow-y-auto md:px-8 md:py-10">
           {current ? (
             <div className="mx-auto max-w-[70ch]">
               <button
