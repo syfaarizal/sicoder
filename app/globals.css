@@ -678,6 +678,26 @@ dialog::backdrop {
   position: relative;
   isolation: isolate;
 }
+/* On Materi, reserve the left rail for the sidebar and place a compact nav
+   over the reading column. This keeps the sidebar visible from the top edge. */
+@media (min-width: 768px) {
+  .materi-shell > .lp-nav-wrap-materi {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 18rem;
+    z-index: 50;
+    padding: 8px 16px 0;
+  }
+  .materi-shell > .lp-nav-wrap-materi .lp-nav {
+    width: 100%;
+    max-width: none;
+    height: 56px;
+    gap: 16px;
+    padding-right: 10px;
+    padding-left: 14px;
+  }
+}
 .header-sticky {
   position: sticky;
   top: 0;
@@ -691,6 +711,11 @@ dialog::backdrop {
   align-items: center;
   gap: 8px;
   margin-bottom: 18px;
+}
+@media (min-width: 768px) {
+  .materi-article {
+    padding-top: 5.5rem;
+  }
 }
 .materi-bar .inp {
   flex: 1 1 180px;

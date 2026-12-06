@@ -132,7 +132,7 @@ export default function MateriPage() {
               );
             })}
           </nav>        </aside>
-        <article ref={articleRef} className="min-w-0 flex-1 px-4 py-6 md:overflow-y-auto md:px-8 md:py-10">
+        <article ref={articleRef} className="materi-article min-w-0 flex-1 px-4 py-6 md:overflow-y-auto md:px-8 md:py-10">
           {current ? (
             <div className="mx-auto max-w-[70ch]">
               <button
@@ -172,7 +172,7 @@ export default function MateriPage() {
               />
             </div>
           ) : (
-            <div className="mx-auto max-w-5xl">
+            <div className="mx-auto mt-10 max-w-5xl">
               <p className="kicker">// PILIH MATERI YANG PENGEN KAMU BACA</p>
               <h1 className="home-title" style={{ fontSize: 'clamp(28px, 5vw, 44px)' }}>
                 Materi {lang === 'web' ? 'Web Development' : 'Python'}

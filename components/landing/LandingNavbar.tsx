@@ -26,7 +26,7 @@ export default function LandingNavbar() {
   }, [open]);
 
   return (
-    <header className="lp-nav-wrap">
+    <header className={`lp-nav-wrap${pathname.startsWith('/materi') ? ' lp-nav-wrap-materi' : ''}`}>
       <nav className="lp-nav" aria-label="Navigasi utama">
         <Link href="/" className="lp-logo" aria-label="SICODER, ke beranda">
           <span className="lp-logo-mark">
