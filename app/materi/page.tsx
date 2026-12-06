@@ -1,9 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Header from '@/components/Header';
+import LandingNavbar from '@/components/landing/LandingNavbar';
 import LessonView from '@/components/LessonView';
 import RichText from '@/components/RichText';
+import '../landing.css';
 import {
   getLesson,
   groupsOf,
@@ -20,6 +21,7 @@ export default function MateriPage() {
   const [lang, setLang] = useState<Lang>('web');
   const [q, setQ] = useState('');
   const [id, setId] = useState<string | null>(null);
+  const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
   const articleRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (new URLSearchParams(location.search).get('lang') === 'python') setLang('python');
@@ -61,9 +63,7 @@ export default function MateriPage() {
 
   return (
     <div className="materi-shell flex min-h-dvh flex-col md:h-dvh">
-      <div className="header-sticky">
-        <Header />
-      </div>
+      <LandingNavbar />
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <aside
           className="w-full flex-none border-b p-3 md:w-72 md:overflow-y-auto md:border-b-0 md:border-r md:p-4"
@@ -95,20 +95,42 @@ export default function MateriPage() {
             />
           </div>
           <nav className="materi-nav" aria-label="Kategori materi">
-            {groups.map((g) => (
-              <button
-                key={g}
-                className="materi-nav-item"
-                aria-current={current?.group === g}
-                onClick={() => {
-                  const first = all.find((l) => l.group === g);
-                  if (first) open(first);
-                }}
-              >
-                <span>{g}</span>
-                <small>{all.filter((l) => l.group === g).length}</small>
-              </button>
-            ))}
+            {groups.map((g, index) => {
+              const groupLessons = all.filter((l) => l.group === g);
+              const expanded = expandedGroups.includes(g);
+              return (
+                <div className="materi-nav-group" key={g}>
+                  <button
+                    type="button"
+                    className="materi-nav-item"
+                    aria-current={current?.group === g}
+                    aria-expanded={expanded}
+                    aria-controls={`materi-group-${index}`}
+                    onClick={() => setExpandedGroups((open) =>
+                      expanded ? open.filter((name) => name !== g) : [...open, g],
+                    )}
+                  >
+                    <span>{g}</span>
+                    <small>{groupLessons.length} <span aria-hidden="true">{expanded ? '⌃' : '⌄'}</span></small>
+                  </button>
+                  {expanded && (
+                    <div className="materi-nav-lessons" id={`materi-group-${index}`}>
+                      {groupLessons.map((l) => (
+                        <button
+                          type="button"
+                          key={l.id}
+                          className="materi-nav-lesson"
+                          aria-current={current?.id === l.id}
+                          onClick={() => open(l)}
+                        >
+                          <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>        </aside>
         <article ref={articleRef} className="min-w-0 flex-1 px-4 py-6 md:overflow-y-auto md:px-8 md:py-10">
           {current ? (
