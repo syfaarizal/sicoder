@@ -861,6 +861,29 @@ dialog::backdrop {
   border-color: #f21d2b;
   box-shadow: inset 3px 0 #f21d2b;
 }
+.materi-card-head {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 11px;
+}
+.materi-card-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+}
+.materi-card-logo.is-css,
+.materi-card-logo.is-javascript {
+  border-radius: 7px;
+}
+.materi-card-logo.is-css {
+  background: #663399;
+}
+.materi-card-logo.is-javascript {
+  background: #f7df1e;
+}
 .materi-card b {
   display: block;
   font-size: 15px;

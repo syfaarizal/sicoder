@@ -44,6 +44,18 @@ export default function MateriPage() {
   const open = (l: Lesson) => {
     setId(l.id);
   };
+  const technology = (l: Lesson) => {
+    if (l.lang === 'python') return 'python';
+    if (/html/i.test(l.group)) return 'html';
+    if (/css|kotak|layout|efek/i.test(l.group)) return 'css';
+    return 'javascript';
+  };
+  const technologyLogo: Record<string, string> = {
+    html: 'https://www.w3.org/html/logo/downloads/HTML5_Badge.svg',
+    css: 'https://raw.githubusercontent.com/CSS-Next/logo.css/main/css.svg',
+    javascript: 'https://raw.githubusercontent.com/voodootikigod/logo.js/master/js.svg',
+    python: 'https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg',
+  };
   const item = (l: Lesson) => (
     <button
       key={l.id}
@@ -51,9 +63,18 @@ export default function MateriPage() {
       aria-current={current?.id === l.id}
       onClick={() => open(l)}
     >
-      <b>
-        <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
-      </b>
+      <span className="materi-card-head">
+        <img
+          className={`materi-card-logo is-${technology(l)}`}
+          src={technologyLogo[technology(l)]}
+          alt=""
+          aria-hidden="true"
+          title={technology(l) === 'html' ? 'HTML5 logo by W3C, licensed under CC BY 3.0' : undefined}
+        />
+        <b>
+          <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
+        </b>
+      </span>
       <small><RichText text={l.desc} /></small>
     </button>
   );
