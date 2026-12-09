@@ -297,21 +297,21 @@ export const ART_PY: Record<string, ArtFn> = {
   'p-param': () => (
     <svg viewBox="0 0 320 180" role="img" xmlns="http://www.w3.org/2000/svg">
       <title>Argumen masuk ke parameter fungsi</title>
-      <rect x="120" y="32" width="112" height="112" rx="8" fill="var(--ac)" fillOpacity={0.12} stroke="var(--ac)" strokeWidth={1.5} />
-      <text x="176" y="50" textAnchor="middle" fontFamily="inherit" fontSize={11} fill="var(--mute)">fungsi</text>
-      <rect x="132" y="60" width="88" height="26" rx="5" stroke="var(--line)" strokeWidth={1.5} fill="none" />
-      <text x="176" y="78" textAnchor="middle" fontFamily="var(--font-mono)" fontSize={11} fill="var(--mute)">nama</text>
-      <rect x="132" y="98" width="88" height="26" rx="5" stroke="var(--line)" strokeWidth={1.5} fill="none" />
-      <text x="176" y="116" textAnchor="middle" fontFamily="var(--font-mono)" fontSize={11} fill="var(--mute)">umur</text>
+      <rect x="130" y="30" width="112" height="108" rx="8" fill="var(--ac)" fillOpacity={0.12} stroke="var(--ac)" strokeWidth={1.5} />
+      <text x="186" y="50" textAnchor="middle" fontFamily="inherit" fontSize={11} fill="var(--mute)">fungsi</text>
+      <rect x="142" y="60" width="88" height="26" rx="5" stroke="var(--line)" strokeWidth={1.5} fill="none" />
+      <text x="186" y="78" textAnchor="middle" fontFamily="var(--font-mono)" fontSize={11} fill="var(--mute)">nama</text>
+      <rect x="142" y="98" width="88" height="26" rx="5" stroke="var(--line)" strokeWidth={1.5} fill="none" />
+      <text x="186" y="116" textAnchor="middle" fontFamily="var(--font-mono)" fontSize={11} fill="var(--mute)">umur</text>
       <rect x="20" y="60" width="70" height="26" rx="5" stroke="var(--ac)" strokeWidth={1.5} fill="none" />
       <text x="55" y="78" textAnchor="middle" fontFamily="var(--font-mono)" fontSize={11} fill="var(--ac)">Sari</text>
-      <path d="M92 73 H126" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" />
-      <polyline points="119,66 127,73 119,80" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M92 73 H122" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" />
+      <polyline points="115,66 123,73 115,80" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="20" y="98" width="70" height="26" rx="5" stroke="var(--ac)" strokeWidth={1.5} fill="none" />
       <text x="55" y="116" textAnchor="middle" fontFamily="var(--font-mono)" fontSize={11} fill="var(--ac)">17</text>
-      <path d="M92 111 H126" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" />
-      <polyline points="119,104 127,111 119,118" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="176" y="140" textAnchor="middle" fontFamily="inherit" fontSize={11} fill="var(--mute)">parameter</text>
+      <path d="M92 111 H122" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" />
+      <polyline points="115,104 123,111 115,118" stroke="var(--ac)" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="186" y="158" textAnchor="middle" fontFamily="inherit" fontSize={11} fill="var(--mute)">parameter</text>
     </svg>
   ),
 

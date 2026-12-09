@@ -663,8 +663,8 @@ export const ART_HTML: Record<string, ArtFn> = {
         00:12 / 03:40
       </text>
       <polygon points="258,72 258,92 270,92 280,102 280,62 270,72" fill="var(--mute)" />
-      <path d="M286 72 q 6 10 0 20" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" />
-      <path d="M292 66 q 9 16 0 32" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" />
+      <path d="M284 74 q 5 8 0 16" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" />
+      <path d="M290 68 q 7 14 0 28" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" />
     </svg>
   ),
 };

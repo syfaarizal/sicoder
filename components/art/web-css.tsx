@@ -17,9 +17,9 @@ export const ART_CSS: Record<string, ArtFn> = {
       <text x="250" y="77" textAnchor="middle" fontSize={11} fill="var(--ac)">kartu</text>
       <rect x="200" y="104" width="100" height="34" rx="4" fill="none" stroke="var(--line)" />
       <text x="250" y="125" textAnchor="middle" fontSize={11} fill="var(--mute)">p</text>
-      <path d="M62 24 L192 25" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" />
+      <path d="M62 24 H192" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" />
       <polyline points="196,25 188,21 188,29" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M62 30 L192 68" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" />
+      <path d="M62 30 L184 30 V68 H192" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
       <polyline points="196,68 188,64 188,72" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
       <path d="M62 76 L192 80" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" />
       <polyline points="196,80 188,76 188,84" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
@@ -54,10 +54,10 @@ export const ART_CSS: Record<string, ArtFn> = {
       <text x="16" y="66" fontSize={17} fill="var(--ac)">Coba lihat</text>
       <text x="16" y="86" fontSize={12} fill="var(--ac)">Coba lihat</text>
       <text x="16" y="101" fontSize={9} fill="var(--ac)">Coba lihat</text>
-      <text x="126" y="38" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">24px</text>
-      <text x="126" y="64" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">17px</text>
-      <text x="126" y="84" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">12px</text>
-      <text x="126" y="99" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">9px</text>
+      <text x="144" y="38" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">24px</text>
+      <text x="144" y="64" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">17px</text>
+      <text x="144" y="84" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">12px</text>
+      <text x="144" y="99" fontSize={10} fontFamily="var(--font-mono)" fill="var(--mute)">9px</text>
       <text x="212" y="42" fontSize={14} fontWeight={700} fill="var(--ac)">Tebal</text>
       <text x="212" y="70" fontSize={14} fontStyle="italic" fill="var(--ac)">Miring</text>
       <text x="258" y="102" textAnchor="middle" fontSize={12} fill="var(--mute)">Tengah</text>
@@ -117,18 +117,18 @@ export const ART_CSS: Record<string, ArtFn> = {
       <text x="170" y="35" textAnchor="middle" fontSize={11} fontFamily="var(--font-mono)" fill="var(--ac)">--warna-utama</text>
       <line x1="170" y1="48" x2="170" y2="76" stroke="var(--ac)" strokeWidth={1.5} />
       <line x1="62" y1="76" x2="278" y2="76" stroke="var(--ac)" strokeWidth={1.5} />
-      <line x1="62" y1="76" x2="62" y2="98" stroke="var(--ac)" strokeWidth={1.5} />
-      <line x1="170" y1="76" x2="170" y2="98" stroke="var(--ac)" strokeWidth={1.5} />
-      <line x1="278" y1="76" x2="278" y2="98" stroke="var(--ac)" strokeWidth={1.5} />
-      <polyline points="62,102 57,93 67,93" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="170,102 165,93 175,93" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="278,102 273,93 283,93" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="22" y="102" width="80" height="34" rx="6" fill="none" stroke="var(--line)" />
-      <text x="62" y="124" textAnchor="middle" fontSize={11} fill="var(--mute)">tombol</text>
-      <rect x="130" y="102" width="80" height="34" rx="6" fill="none" stroke="var(--line)" />
-      <text x="170" y="124" textAnchor="middle" fontSize={11} fill="var(--mute)">link</text>
-      <rect x="238" y="102" width="80" height="34" rx="6" fill="none" stroke="var(--ac)" strokeWidth={3} />
-      <text x="278" y="124" textAnchor="middle" fontSize={11} fill="var(--ac)">border</text>
+      <line x1="62" y1="76" x2="62" y2="104" stroke="var(--ac)" strokeWidth={1.5} />
+      <line x1="170" y1="76" x2="170" y2="104" stroke="var(--ac)" strokeWidth={1.5} />
+      <line x1="278" y1="76" x2="278" y2="104" stroke="var(--ac)" strokeWidth={1.5} />
+      <polyline points="62,108 57,99 67,99" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="170,108 165,99 175,99" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="278,108 273,99 283,99" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="22" y="108" width="80" height="34" rx="6" fill="none" stroke="var(--line)" />
+      <text x="62" y="130" textAnchor="middle" fontSize={11} fill="var(--mute)">tombol</text>
+      <rect x="130" y="108" width="80" height="34" rx="6" fill="none" stroke="var(--line)" />
+      <text x="170" y="130" textAnchor="middle" fontSize={11} fill="var(--mute)">link</text>
+      <rect x="238" y="108" width="80" height="34" rx="6" fill="none" stroke="var(--ac)" strokeWidth={3} />
+      <text x="278" y="130" textAnchor="middle" fontSize={11} fill="var(--ac)">border</text>
     </svg>
   ),
 
