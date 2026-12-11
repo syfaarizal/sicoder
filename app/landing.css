@@ -1,10 +1,10 @@
 /* ===== SICODER landing page (semua class berawalan lp-) ===== */
 .lp {
-  --lp-red: #f51b3d;
-  --lp-bg: #08080d;
-  --lp-line: rgba(255, 255, 255, 0.11);
-  --lp-text: #f4f4f8;
-  --lp-mute: #b4b4c3;
+  --lp-red: #ff5570;
+  --lp-bg: #0b0a0e;
+  --lp-line: #2a272f;
+  --lp-text: #f4f3f6;
+  --lp-mute: #a9a6b2;
   position: relative;
   isolation: isolate;
   min-height: 100vh;
@@ -33,9 +33,9 @@ html:has(.lp) {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(55% 42% at 76% 20%, rgba(245, 27, 61, 0.17), transparent 70%),
-    radial-gradient(45% 35% at 6% 98%, rgba(245, 27, 61, 0.2), transparent 70%),
-    radial-gradient(40% 30% at 96% 98%, rgba(245, 27, 61, 0.14), transparent 70%), var(--lp-bg);
+    radial-gradient(55% 42% at 76% 20%, rgba(255, 85, 112, 0.17), transparent 70%),
+    radial-gradient(45% 35% at 6% 98%, rgba(255, 85, 112, 0.2), transparent 70%),
+    radial-gradient(40% 30% at 96% 98%, rgba(255, 85, 112, 0.14), transparent 70%), var(--lp-bg);
 }
 .lp-grid {
   position: absolute;
@@ -77,7 +77,7 @@ html:has(.lp) {
   position: absolute;
   width: 12px;
   height: 12px;
-  background: rgba(245, 27, 61, 0.35);
+  background: rgba(255, 85, 112, 0.35);
   animation: lp-drift 8s ease-in-out infinite;
 }
 .lp-fleck-a {
@@ -107,7 +107,7 @@ html:has(.lp) {
   bottom: 0;
   width: min(380px, 42vw);
   height: auto;
-  filter: drop-shadow(0 0 10px rgba(245, 27, 61, 0.55));
+  filter: drop-shadow(0 0 10px rgba(255, 85, 112, 0.55));
   animation: lp-edge 4.5s ease-in-out infinite;
 }
 .lp-edge-l {
@@ -127,7 +127,7 @@ html:has(.lp) {
   opacity: 0.75;
 }
 .lp-edge-faint {
-  stroke: rgba(245, 27, 61, 0.35);
+  stroke: rgba(255, 85, 112, 0.35);
   stroke-width: 1;
 }
 @keyframes lp-edge {
@@ -136,52 +136,42 @@ html:has(.lp) {
   }
 }
 
-/* ---------- navbar ---------- */
+/* ---------- navbar (pill, mengikuti mockup tema gelap) ---------- */
 .lp-nav-wrap {
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 14px 20px 0;
+  padding: 16px 24px 0;
 }
 .lp-nav {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 28px;
-  max-width: 1400px;
-  height: 68px;
+  gap: 8px 32px;
+  max-width: 1120px;
+  min-height: 60px;
   margin: 0 auto;
-  padding: 0 12px 0 22px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 999px;
-  background: rgba(10, 10, 16, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 4px 24px;
+  border: 1px solid var(--lp-line);
+  border-radius: 32px;
+  background: var(--sf, #15141a);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
 .lp-logo {
   display: flex;
   align-items: center;
-  gap: 14px;
-  color: #fff;
+  color: var(--lp-text);
+  font: 800 21px/1 var(--font-display, 'Bricolage Grotesque');
+  letter-spacing: -0.02em;
   text-decoration: none;
-}
-.lp-logo-mark {
-  display: grid;
-  width: 46px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--lp-red);
-  font-size: 22px;
+  white-space: nowrap;
 }
 .lp-wordmark {
   font-weight: 800;
-  font-size: 26px;
+  font-size: 21px;
   line-height: 1;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.02em;
 }
 .lp-wordmark b {
   color: var(--lp-red);
@@ -190,7 +180,7 @@ html:has(.lp) {
 .lp-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 24px;
   margin-left: 8px;
 }
 .lp-link {
@@ -198,31 +188,26 @@ html:has(.lp) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 2px;
   border: 0;
+  border-bottom: 2px solid transparent;
   background: none;
-  color: #c4c4d2;
-  font: 500 15px/1 inherit;
+  color: var(--lp-mute);
+  font: 500 14px/1 var(--font-sans);
   font-family: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: color 180ms ease;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
 }
 .lp-link:hover,
 .lp-link[aria-current] {
-  color: #fff;
+  color: var(--lp-text);
 }
-.lp-link[aria-current]::after {
-  position: absolute;
-  right: 16px;
-  bottom: -4px;
-  left: 16px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--lp-red);
-  box-shadow: 0 0 10px var(--lp-red);
-  content: '';
+.lp-link[aria-current] {
+  border-bottom-color: var(--lp-red);
 }
 .lp-home {
   color: var(--lp-red);
@@ -245,8 +230,8 @@ html:has(.lp) {
   place-items: center;
   border: 1px solid var(--lp-line);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
+  background: transparent;
+  color: var(--lp-text);
   font-size: 20px;
 }
 
@@ -265,14 +250,14 @@ html:has(.lp) {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 6px 22px rgba(245, 27, 61, 0.38);
+  box-shadow: 0 6px 22px rgba(255, 85, 112, 0.38);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
 }
 .lp-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(245, 27, 61, 0.5);
+  box-shadow: 0 10px 28px rgba(255, 85, 112, 0.5);
 }
 .lp-btn svg {
   transition: transform 180ms ease;
@@ -336,7 +321,7 @@ html:has(.lp) {
   backdrop-filter: blur(12px);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(245, 27, 61, 0.12);
+    0 0 0 1px rgba(255, 85, 112, 0.12);
   animation: lp-pop 180ms ease-out;
 }
 .lp-pop-hero .lp-menu {
@@ -366,7 +351,7 @@ html:has(.lp) {
 }
 .lp-menu-item:hover,
 .lp-menu-item:focus-visible {
-  background: rgba(245, 27, 61, 0.12);
+  background: rgba(255, 85, 112, 0.12);
 }
 .lp-menu-ico {
   display: grid;
@@ -374,7 +359,7 @@ html:has(.lp) {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(245, 27, 61, 0.45);
+  border: 1px solid rgba(255, 85, 112, 0.45);
   border-radius: 10px;
   color: var(--lp-red);
   font-size: 18px;
@@ -424,12 +409,12 @@ html:has(.lp) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(245, 27, 61, 0.5);
+  border: 1px solid rgba(255, 85, 112, 0.5);
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(245, 27, 61, 0.06), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, rgba(255, 85, 112, 0.06), rgba(255, 255, 255, 0.015));
   box-shadow:
-    0 0 30px rgba(245, 27, 61, 0.12),
-    inset 0 0 40px rgba(245, 27, 61, 0.05);
+    0 0 30px rgba(255, 85, 112, 0.12),
+    inset 0 0 40px rgba(255, 85, 112, 0.05);
 }
 .lp-ad::before,
 .lp-ad::after {
@@ -511,9 +496,9 @@ html:has(.lp) {
   align-items: center;
   gap: 9px;
   margin: 0;
-  border: 1px solid rgba(245, 27, 61, 0.55);
+  border: 1px solid rgba(255, 85, 112, 0.55);
   border-radius: 999px;
-  background: rgba(245, 27, 61, 0.07);
+  background: rgba(255, 85, 112, 0.07);
   padding: 6px 14px;
   color: var(--lp-red);
   font: 600 11px/1.4 var(--font-mono);
@@ -541,7 +526,7 @@ html:has(.lp) {
 }
 .lp-title span {
   color: var(--lp-red);
-  text-shadow: 0 0 28px rgba(245, 27, 61, 0.35);
+  text-shadow: 0 0 28px rgba(255, 85, 112, 0.35);
 }
 .lp-intro {
   max-width: 540px;
@@ -574,7 +559,7 @@ html:has(.lp) {
 }
 .lp-orbit-back {
   fill: none;
-  stroke: rgba(245, 27, 61, 0.55);
+  stroke: rgba(255, 85, 112, 0.55);
   stroke-width: 2.5;
   stroke-dasharray: 7 11;
   animation: lp-flow 2.4s linear infinite;
@@ -658,8 +643,8 @@ html:has(.lp) {
 }
 .lp-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(245, 27, 61, 0.55);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(245, 27, 61, 0.12);
+  border-color: rgba(255, 85, 112, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 85, 112, 0.12);
 }
 .lp-card-top {
   position: relative;
@@ -678,9 +663,9 @@ html:has(.lp) {
   width: 42px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgba(245, 27, 61, 0.6);
+  border: 1px solid rgba(255, 85, 112, 0.6);
   border-radius: 9px;
-  background: rgba(245, 27, 61, 0.07);
+  background: rgba(255, 85, 112, 0.07);
   color: var(--lp-red);
   font-size: 18px;
 }
@@ -809,12 +794,11 @@ html:has(.lp) {
   .lp-link {
     height: 46px;
     justify-content: flex-start;
+    padding: 0 12px;
   }
-  .lp-link[aria-current]::after {
-    right: auto;
-    bottom: 8px;
-    left: 16px;
-    width: 24px;
+  .lp-link[aria-current] {
+    border-bottom-color: transparent;
+    background: color-mix(in srgb, var(--lp-red) 14%, transparent);
   }
   .lp-pop-nav .lp-menu {
     position: static;
@@ -832,6 +816,10 @@ html:has(.lp) {
 @media (max-width: 640px) {
   .lp-nav-wrap {
     padding: 10px 12px 0;
+  }
+  .lp-nav {
+    padding: 4px 16px;
+    gap: 8px 16px;
   }
   .lp-nav-cta {
     display: none;

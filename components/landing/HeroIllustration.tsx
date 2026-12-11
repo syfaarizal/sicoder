@@ -22,7 +22,7 @@ function Pixels({ cells, x, y }: { cells: Cell[]; x: number; y: number }) {
           width="12"
           height="12"
           rx="1"
-          fill="#f51b3d"
+          fill="#ff5570"
           className="lp-twinkle"
           style={{ '--a': a, animationDelay: `${(i * 430) % 2800}ms` } as CSSProperties}
         />
@@ -61,7 +61,7 @@ export default function HeroIllustration() {
         <g transform="rotate(-8 240 155)">
           <rect x="110" y="60" width="260" height="190" rx="20" fill="url(#lpWin)" stroke="rgba(255,255,255,.18)" strokeWidth="2" />
           <path d="M112 98H368" stroke="rgba(255,255,255,.1)" strokeWidth="2" />
-          <circle cx="138" cy="79" r="6.5" fill="#f51b3d" />
+          <circle cx="138" cy="79" r="6.5" fill="#ff5570" />
           <circle cx="160" cy="79" r="6.5" fill="#8a8a97" />
           <circle cx="182" cy="79" r="6.5" fill="#8a8a97" />
           <path

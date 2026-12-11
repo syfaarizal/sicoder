@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import './landing.css';
 import AdSlot from '../components/landing/AdSlot';
 import { BackgroundDecor } from '../components/landing/Decor';
 import HeroIllustration from '../components/landing/HeroIllustration';

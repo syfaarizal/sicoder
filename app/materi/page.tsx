@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import LandingNavbar from '@/components/landing/LandingNavbar';
 import LessonView from '@/components/LessonView';
+import ModuleShell from '@/components/ui/ModuleShell';
+import Progress from '@/components/ui/Progress';
 import RichText from '@/components/RichText';
-import '../landing.css';
 import {
   getLesson,
   groupsOf,
@@ -14,220 +15,276 @@ import {
   type Lang,
   type Lesson,
 } from '@/lib/content';
+import { MODULES, UPCOMING_MODULES } from '@/lib/modules';
+import { useVisitedLessons } from '@/lib/progress';
 import { useSettings } from '@/lib/usePersistent';
 
 export default function MateriPage() {
   const [settings] = useSettings();
+  const { ids: visited, markVisited } = useVisitedLessons();
   const [lang, setLang] = useState<Lang>('web');
   const [q, setQ] = useState('');
   const [id, setId] = useState<string | null>(null);
-  const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
   const articleRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    if (new URLSearchParams(location.search).get('lang') === 'python') setLang('python');
+    const params = new URLSearchParams(location.search);
+    const paramLang = params.get('lang');
+    if (paramLang === 'python' || paramLang === 'web') setLang(paramLang);
+    const lesson = params.get('lesson');
+    if (lesson) setId(lesson);
   }, []);
 
-  const list = searchLessons(lang, q);
   const all = lessons.filter((l) => l.lang === lang);
+  const list = searchLessons(lang, q);
   const picked = getLesson(id);
-  // Tanpa topik terpilih: tampilkan daftar isi per kategori.
-  // Saat searching, daftar hasil ditampilkan (tidak auto-lompat ke lesson pertama).
   const current: Lesson | null = picked && picked.lang === lang ? picked : null;
+
+  useEffect(() => {
+    if (current) markVisited(current.id);
+  }, [current?.id, markVisited]);
+
   useLayoutEffect(() => {
     if (!current) return;
     articleRef.current?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [current?.id]);
+
   const pos = current ? all.indexOf(current) : -1;
   const prev = pos > 0 ? all[pos - 1] : null;
   const next = pos >= 0 && pos < all.length - 1 ? all[pos + 1] : null;
-  const open = (l: Lesson) => {
-    setId(l.id);
-  };
-  const technology = (l: Lesson) => {
-    if (l.lang === 'python') return 'python';
-    if (/html/i.test(l.group)) return 'html';
-    if (/css|kotak|layout|efek/i.test(l.group)) return 'css';
-    return 'javascript';
-  };
-  const technologyLogo: Record<string, string> = {
-    html: 'https://www.w3.org/html/logo/downloads/HTML5_Badge.svg',
-    css: 'https://raw.githubusercontent.com/CSS-Next/logo.css/main/css.svg',
-    javascript: 'https://raw.githubusercontent.com/voodootikigod/logo.js/master/js.svg',
-    python: 'https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg',
-  };
-  const item = (l: Lesson) => (
-    <button
-      key={l.id}
-      className="materi-card"
-      aria-current={current?.id === l.id}
-      onClick={() => open(l)}
-    >
-      <span className="materi-card-head">
-        <img
-          className={`materi-card-logo is-${technology(l)}`}
-          src={technologyLogo[technology(l)]}
-          alt=""
-          aria-hidden="true"
-          title={technology(l) === 'html' ? 'HTML5 logo by W3C, licensed under CC BY 3.0' : undefined}
-        />
-        <b>
-          <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
-        </b>
-      </span>
-      <small><RichText text={l.desc} /></small>
-    </button>
-  );
-
   const groups = groupsOf(lang);
   const searching = q.trim().length > 0;
 
-  return (
-    <div className="materi-shell flex min-h-dvh flex-col md:h-dvh">
-      <LandingNavbar />
-      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <aside
-          className="w-full flex-none border-b p-3 md:w-72 md:overflow-y-auto md:border-b-0 md:border-r md:p-4"
-          style={{ background: 'var(--sf)', borderColor: 'var(--line)' }}
-        >
-          <div className="materi-bar">
-            {(['web', 'python'] as Lang[]).map((l) => (
-              <button
-                key={l}
-                className="btn"
-                aria-pressed={lang === l}
-                onClick={() => {
-                  setLang(l);
-                  setId(null);
-                }}
-              >
-                {l === 'web' ? 'Web' : 'Python'}
-              </button>
-            ))}
-          </div>
-          <div className="materi-bar">
-            <input
-              className="inp"
-              type="search"
-              placeholder="Cari materi, mis. padding"
-              aria-label="Cari materi"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-          </div>
-          <nav className="materi-nav" aria-label="Kategori materi">
-            {groups.map((g, index) => {
-              const groupLessons = all.filter((l) => l.group === g);
-              const expanded = expandedGroups.includes(g);
-              return (
-                <div className="materi-nav-group" key={g}>
+  const open = (l: Lesson) => {
+    setId(l.id);
+  };
+
+  const moduleProgress = (l: Lang) => {
+    const mod = lessons.filter((x) => x.lang === l);
+    const done = mod.filter((x) => visited.includes(x.id)).length;
+    return { done, total: mod.length, pct: mod.length ? (done / mod.length) * 100 : 0 };
+  };
+
+  // ---------- Mode baca: satu topik ----------
+  if (current) {
+    const currentGroupIndex = groups.indexOf(current.group);
+    const nextGroup = groups[currentGroupIndex + 1] ?? null;
+    const nextGroupLesson = nextGroup
+      ? lessons.find((l) => l.lang === lang && l.group === nextGroup)
+      : null;
+
+    return (
+      <div className="mx-shell">
+        <LandingNavbar />
+        <div className="mx-wrap mx-cols">
+          <nav className="mx-side" aria-label="Daftar bab">
+            <Link href={`/modul/${lang}`}>{MODULES[lang].name}</Link>
+            <ol className="mx-bab" style={{ marginTop: 12, padding: 0, listStyle: 'none' }}>
+              {groups.map((g) => (
+                <li key={g}>
                   <button
                     type="button"
-                    className="materi-nav-item"
-                    aria-current={current?.group === g}
-                    aria-expanded={expanded}
-                    aria-controls={`materi-group-${index}`}
-                    onClick={() => setExpandedGroups((open) =>
-                      expanded ? open.filter((name) => name !== g) : [...open, g],
-                    )}
+                    className="mx-bab-item"
+                    style={{ width: '100%', border: 0, background: 'none' }}
+                    aria-current={current.group === g}
+                    onClick={() => {
+                      const first = lessons.find((l) => l.lang === lang && l.group === g);
+                      if (first) open(first);
+                    }}
                   >
-                    <span>{g}</span>
-                    <small>{groupLessons.length} <span aria-hidden="true">{expanded ? '⌃' : '⌄'}</span></small>
+                    {g}
                   </button>
-                  {expanded && (
-                    <div className="materi-nav-lessons" id={`materi-group-${index}`}>
-                      {groupLessons.map((l) => (
-                        <button
-                          type="button"
-                          key={l.id}
-                          className="materi-nav-lesson"
-                          aria-current={current?.id === l.id}
-                          onClick={() => open(l)}
-                        >
-                          <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>        </aside>
-        <article ref={articleRef} className="materi-article min-w-0 flex-1 px-4 py-6 md:overflow-y-auto md:px-8 md:py-10">
-          {current ? (
-            <div className="mx-auto max-w-[70ch]">
-              <button
-                className="btn mb-4"
-                onClick={() => {
-                  setId(null);
-                  setQ('');
-                }}
-              >
-                ← Daftar isi
-              </button>
-              <LessonView
-                key={current.id}
-                lesson={current}
-                settings={settings}
-                footer={
-                  <div className="mt-6 flex flex-wrap items-center gap-2">
-                    <Link
-                      className="btn btn-pri"
-                      href={'/workspace/' + current.lang + '?lesson=' + current.id}
-                    >
-                      Buka di code editor
-                    </Link>
-                    <div className="flex-1" />
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <main className="mx-article" ref={articleRef}>
+            <h1>
+              <RichText text={current.title} />
+            </h1>
+            <LessonView
+              key={current.id}
+              lesson={current}
+              settings={settings}
+              hideTitle
+              footer={
+                <>
+                  <div className="mx-card">
+                    <h3 className="mx-h3">Sudah paham?</h3>
+                    <p className="mx-muted">
+                      Uji lewat <Link href="/quiz">quiz</Link> atau{' '}
+                      <Link href="/challenge">challenge</Link> modul ini.
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {prev && (
-                      <button className="btn" onClick={() => open(prev)}>
+                      <button className="mx-btn mx-btn-ghost" onClick={() => open(prev)}>
                         ← {lessonNo(prev)}. {prev.title}
                       </button>
                     )}
                     {next && (
-                      <button className="btn" onClick={() => open(next)}>
+                      <button className="mx-btn mx-btn-ghost" onClick={() => open(next)}>
                         {lessonNo(next)}. {next.title} →
                       </button>
                     )}
+                    <Link className="mx-btn" href={`/workspace/${lang}?lesson=${current.id}`}>
+                      Buka di code editor
+                    </Link>
                   </div>
-                }
-              />
-            </div>
-          ) : (
-            <div className="mx-auto mt-10 max-w-5xl">
-              <p className="kicker">// PILIH MATERI YANG PENGEN KAMU BACA</p>
-              <h1 className="home-title" style={{ fontSize: 'clamp(28px, 5vw, 44px)' }}>
-                Materi {lang === 'web' ? 'Web Development' : 'Python'}
-              </h1>
-              <p className="home-intro" style={{ marginBottom: 32 }}>
-                Pilih topik. Tiap topik ada penjelasan singkat, analogi yang gampang dibayangin, dan
-                contoh yang bisa langsung kamu ubah lalu jalankan.
-              </p>
-              {searching ? (
-                list.length === 0 ? (
-                  <p className="materi-empty">
-                    Belum nemu materi buat &quot;{q}&quot;. Coba kata lain, siapa tahu lebih cocok.
-                  </p>
-                ) : (
-                  <div className="materi-grid">
-                    {list.map(item)}
-                  </div>
-                )
-              ) : (
-                groups.map((g) => (
-                  <section key={g}>
-                    <h2 className="materi-cat">
-                      <b>{g}</b>
-                    </h2>
-                    <div className="materi-grid">
-                      {all.filter((l) => l.group === g).map(item)}
-                    </div>
-                  </section>
-                ))
-              )}
-            </div>
-          )}
-        </article>
+                </>
+              }
+            />
+            {nextGroupLesson && (
+              <button
+                className="mx-btn"
+                style={{ alignSelf: 'flex-end' }}
+                onClick={() => open(nextGroupLesson)}
+              >
+                Lanjut: {nextGroup}
+              </button>
+            )}
+          </main>
+        </div>
       </div>
-    </div>
+    );
+  }
+
+  // ---------- Mode katalog ----------
+  return (
+    <ModuleShell>
+      <section className="mx-banner">
+        <div className="mx-banner-body">
+          <h1>Pilih jalurmu, langsung ngoding.</h1>
+          <p className="mx-muted mx-muted-lg">
+            2 modul, lengkap dengan roadmap, quiz, dan challenge.
+          </p>
+        </div>
+        <Link className="mx-btn" href="/roadmap">
+          Lihat roadmap
+        </Link>
+      </section>
+
+      <div className="mx-grid">
+        {(['python', 'web'] as Lang[]).map((l) => {
+          const meta = MODULES[l];
+          const { done, total, pct } = moduleProgress(l);
+          return (
+            <article className="mx-card mx-card-pad" key={l}>
+              <pre className="mx-code">{meta.preview}</pre>
+              <h2 className="mx-h2">{meta.name}</h2>
+              <p className="mx-muted">{meta.tagline}</p>
+              <Progress value={pct} />
+              <span className="mx-muted">
+                {done} dari {total} pelajaran sudah dibaca
+              </span>
+              <Link className="mx-btn" href={`/modul/${l}`}>
+                {pct > 0 ? 'Lanjutkan' : 'Mulai'}
+              </Link>
+            </article>
+          );
+        })}
+      </div>
+
+      <h2 className="mx-h2">Modul berikutnya</h2>
+      <div className="mx-grid mx-grid-md">
+        {UPCOMING_MODULES.map((m) => (
+          <article className="mx-card" key={m.name}>
+            <span className="mx-kicker" style={{ fontSize: 26, fontWeight: 700 }}>
+              {m.glyph}
+            </span>
+            <h3 className="mx-h3">{m.name}</h3>
+            <span className="mx-muted">Segera hadir</span>
+          </article>
+        ))}
+      </div>
+
+      <h2 className="mx-h2">Semua materi</h2>
+      <div className="mx-card">
+        <div className="mx-chips" style={{ marginBottom: 16 }}>
+          {(['web', 'python'] as Lang[]).map((l) => (
+            <button
+              key={l}
+              type="button"
+              className="mx-chip"
+              aria-pressed={lang === l}
+              onClick={() => {
+                setLang(l);
+                setQ('');
+              }}
+            >
+              {l === 'web' ? 'Web' : 'Python'}
+            </button>
+          ))}
+          <input
+            className="inp"
+            style={{ maxWidth: 260 }}
+            type="search"
+            placeholder="Cari materi, mis. padding"
+            aria-label="Cari materi"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </div>
+
+        {searching ? (
+          list.length === 0 ? (
+            <p className="mx-muted">Belum nemu materi buat &quot;{q}&quot;. Coba kata lain.</p>
+          ) : (
+            <div className="mx-grid">
+              {list.map((l) => (
+                <button
+                  key={l.id}
+                  className="mx-card mx-card-row"
+                  style={{ textAlign: 'left', cursor: 'pointer' }}
+                  onClick={() => open(l)}
+                >
+                  <span className="no">{lessonNo(l)}.</span>
+                  <span>
+                    <b style={{ display: 'block' }}>
+                      <RichText text={l.title} />
+                    </b>
+                    <small className="mx-muted">
+                      <RichText text={l.desc} />
+                    </small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )
+        ) : (
+          groups.map((g) => (
+            <section key={g} style={{ marginBottom: 24 }}>
+              <h3 className="mx-h3" style={{ color: 'var(--ac)' }}>
+                {g}
+              </h3>
+              <div className="mx-grid">
+                {all
+                  .filter((l) => l.group === g)
+                  .map((l) => (
+                    <button
+                      key={l.id}
+                      className="mx-card mx-card-row"
+                      style={{ textAlign: 'left', cursor: 'pointer' }}
+                      onClick={() => open(l)}
+                    >
+                      <span className="no">{lessonNo(l)}.</span>
+                      <span>
+                        <b style={{ display: 'block' }}>
+                          <RichText text={l.title} />
+                        </b>
+                        <small className="mx-muted">
+                          <RichText text={l.desc} />
+                        </small>
+                      </span>
+                    </button>
+                  ))}
+              </div>
+            </section>
+          ))
+        )}
+      </div>
+    </ModuleShell>
   );
 }

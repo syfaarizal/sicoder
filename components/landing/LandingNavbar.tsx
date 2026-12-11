@@ -3,13 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import MateriMenu from './MateriMenu';
-import { ArrowIcon, CloseIcon, CodeIcon, HomeIcon, MenuIcon } from './icons';
+import { ArrowIcon, CloseIcon, MenuIcon } from './icons';
 
 // Hanya halaman yang benar-benar ada di app: /, /materi, /workspace/[id]
 const pages = [
-  { href: '/workspace/web', label: 'Bikin Web' },
-  { href: '/workspace/python', label: 'Ngulik Python' },
+  { href: '/materi', label: 'Modul', match: ['/materi', '/modul'] },
+  { href: '/roadmap', label: 'Roadmap', match: ['/roadmap'] },
+  { href: '/quiz', label: 'Quiz', match: ['/quiz'] },
+  { href: '/challenge', label: 'Challenge', match: ['/challenge'] },
+  { href: '/workspace/python', label: 'Playground', match: ['/workspace'] },
 ];
 
 export default function LandingNavbar() {
@@ -25,13 +27,12 @@ export default function LandingNavbar() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const isHome = pathname === '/';
+
   return (
     <header className={`lp-nav-wrap${pathname.startsWith('/materi') ? ' lp-nav-wrap-materi' : ''}`}>
       <nav className="lp-nav" aria-label="Navigasi utama">
         <Link href="/" className="lp-logo" aria-label="SICODER, ke beranda">
-          <span className="lp-logo-mark">
-            <CodeIcon />
-          </span>
           <span className="lp-wordmark">
             SICO<b>DER</b>
           </span>
@@ -44,26 +45,21 @@ export default function LandingNavbar() {
             if ((e.target as HTMLElement).closest('a')) setOpen(false);
           }}
         >
-          <Link href="/" className="lp-link" aria-current={pathname === '/' ? 'page' : undefined}>
-            <HomeIcon className="lp-home" />
-            Home
-          </Link>
-          <MateriMenu variant="nav" label="Materi" active={pathname.startsWith('/materi')} />
           {pages.map((p) => (
             <Link
               key={p.href}
               href={p.href}
               className="lp-link"
-              aria-current={pathname.startsWith(p.href) ? 'page' : undefined}
+              aria-current={p.match.some((m) => pathname.startsWith(m)) ? 'page' : undefined}
             >
               {p.label}
             </Link>
           ))}
         </div>
 
-        <a className="lp-btn lp-nav-cta" href="#jalur">
+        <Link className="lp-btn lp-nav-cta" href={isHome ? '#jalur' : '/materi'}>
           Mulai Belajar <ArrowIcon />
-        </a>
+        </Link>
         <button
           type="button"
           className="lp-burger"

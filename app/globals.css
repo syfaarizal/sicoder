@@ -4,30 +4,50 @@
 
 :root {
   color-scheme: dark;
-  --bg: #08080d;
-  --sf: #12121a;
-  --ink: #f2f2f7;
-  --mute: #a6a6b8;
-  --line: #2a2a38;
-  --ac: #f51b3d;
+  /* Palet mengikuti mockup "SICODER — Redesign Modul (Tema Gelap)". */
+  --bg: #0b0a0e;
+  --sf: #15141a;
+  --ink: #f4f3f6;
+  --mute: #a9a6b2;
+  --line: #2a272f;
+  --ac: #ff5570;
+  --ac-soft: #ff8093;
+  --ac-strong: #d90f30;
+  --ac-strong-hover: #b00c27;
   --acink: #fff;
+  --banner: #2a0e16;
+  --banner-line: #6e1b2b;
+  --code-bg: #050406;
   --mark: #d9b800;
   --ok: #2fa84f;
   --err: #ff8a80;
   --cbg: #282c34;
   --cline: #3a4150;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.55 'Bricolage Grotesque',
-    system-ui,
-    sans-serif;
+  font: 16px/1.55 var(--font-sans);
   /* Pola dekoratif di home melebar melebihi viewport; clip mencegah scroll horizontal. */
   overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+a {
+  color: var(--ac);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--ac-soft);
 }
 :focus-visible {
   outline: 3px solid var(--ac);
@@ -74,300 +94,15 @@ button {
   display: inline-flex;
   align-items: baseline;
   color: var(--ink);
-  font: 800 19px/1 var(--font-mono);
-  letter-spacing: -0.095em;
+  font: 800 21px/1 var(--font-display);
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .brand-wordmark-accent {
-  color: #f21d2b;
+  color: var(--ac);
 }
 .brand-wordmark.logo-home {
   font-size: clamp(23px, 4vw, 28px);
-}
-.home-shell {
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-}
-.materi-shell {
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-}
-.home-shell::before,
-.materi-shell::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 -10vw auto;
-  height: 540px;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--line) 28%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--line) 28%, transparent) 1px, transparent 1px),
-    radial-gradient(
-      ellipse at 76% 22%,
-      color-mix(in srgb, #f21d2b 10%, transparent),
-      transparent 42%
-    );
-  background-size:
-    36px 36px,
-    36px 36px,
-    auto;
-  mask-image: linear-gradient(to bottom, black, transparent 86%);
-  content: '';
-  pointer-events: none;
-}
-.home-hero {
-  max-width: 760px;
-  padding-bottom: 62px;
-  animation: home-arrive 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.home-brand-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 48px;
-}
-.home-status,
-.track-count,
-.track-index {
-  color: var(--mute);
-  font: 500 10px/1.4 var(--font-mono);
-  letter-spacing: 0.09em;
-}
-.home-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 10px;
-}
-.home-status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #31c879;
-  box-shadow: 0 0 10px #31c87999;
-  animation: status-pulse 2s ease-in-out infinite;
-}
-.home-kicker,
-.kicker {
-  margin: 0 0 12px;
-  color: #f21d2b;
-  font: 600 11px/1.5 var(--font-mono);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-.home-kicker {
-  margin-bottom: 12px;
-}
-.home-title {
-  max-width: 690px;
-  margin: 0;
-  font-size: clamp(38px, 7vw, 68px);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.02;
-}
-.home-title span,
-.track-heading h2 span {
-  color: #f21d2b;
-}
-.home-intro {
-  max-width: 560px;
-  margin: 20px 0 0;
-  color: var(--mute);
-  font-size: clamp(16px, 2vw, 18px);
-}
-.track-section {
-  animation: home-arrive 720ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.track-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-.track-heading .home-kicker {
-  margin-bottom: 4px;
-}
-.track-heading h2 {
-  margin: 0;
-  font-size: clamp(23px, 4vw, 30px);
-  letter-spacing: -0.045em;
-}
-.track-count {
-  padding-bottom: 5px;
-}
-.track-card {
-  position: relative;
-  display: flex;
-  min-height: 246px;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--sf) 94%, #f21d2b 6%), var(--sf) 58%);
-  padding: 20px;
-  box-shadow: 0 12px 30px #080b1210;
-  animation: card-arrive 600ms ease-out backwards;
-  transition:
-    transform 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease;
-}
-.track-card:nth-child(2) {
-  animation-delay: 130ms;
-}
-.track-card::after {
-  position: absolute;
-  top: 44px;
-  right: -28px;
-  width: 120px;
-  height: 120px;
-  border: 1px solid color-mix(in srgb, #f21d2b 28%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 14px color-mix(in srgb, #f21d2b 4%, transparent),
-    0 0 0 30px color-mix(in srgb, #f21d2b 3%, transparent);
-  content: '';
-  opacity: 0.65;
-  pointer-events: none;
-  transition:
-    transform 350ms ease,
-    opacity 220ms ease;
-}
-.track-card:hover {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, #f21d2b 55%, var(--line));
-  box-shadow:
-    0 20px 42px #080b121c,
-    0 0 26px color-mix(in srgb, #f21d2b 10%, transparent);
-}
-.track-card:hover::after {
-  transform: scale(1.13);
-  opacity: 1;
-}
-.track-card-top,
-.track-actions {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.track-glyph {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, #f21d2b 35%, var(--line));
-  border-radius: 11px;
-  color: #f21d2b;
-  background: color-mix(in srgb, var(--sf) 75%, transparent);
-  font: 700 14px var(--font-mono);
-}
-.track-card h3 {
-  position: relative;
-  z-index: 1;
-  margin: 18px 0 4px;
-  font-size: 22px;
-  letter-spacing: -0.035em;
-}
-.track-card > p {
-  position: relative;
-  z-index: 1;
-  max-width: 34ch;
-  margin: 0 0 22px;
-  color: var(--mute);
-}
-.track-actions {
-  justify-content: flex-start;
-  gap: 18px;
-  margin-top: auto;
-}
-.track-actions .btn {
-  padding: 8px 12px;
-}
-.track-card .btn-pri {
-  border-color: #f21d2b;
-  background: #f21d2b;
-  color: #fff;
-  box-shadow: 0 5px 16px #f21d2b33;
-}
-.track-lessons {
-  color: var(--ink);
-  font-size: 14px;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-.track-lessons:hover {
-  color: #f21d2b;
-}
-.track-lessons span,
-.track-actions .btn span {
-  display: inline-block;
-  transition: transform 180ms ease;
-}
-.track-lessons:hover span,
-.track-actions .btn:hover span {
-  transform: translate(2px, -2px);
-}
-.home-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 20px 0 0;
-  color: var(--mute);
-  font-size: 12px;
-}
-.home-note span {
-  color: #f21d2b;
-  font-family: var(--font-mono);
-}
-@keyframes home-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes card-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-@keyframes status-pulse {
-  50% {
-    opacity: 0.5;
-    box-shadow: 0 0 3px #31c87966;
-  }
-}
-@media (max-width: 540px) {
-  .home-brand-row {
-    margin-bottom: 38px;
-  }
-  .home-status {
-    font-size: 9px;
-  }
-  .home-hero {
-    padding-bottom: 48px;
-  }
-  .track-count {
-    display: none;
-  }
-  .track-card {
-    min-height: 225px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -673,11 +408,6 @@ dialog::backdrop {
   align-items: center;
   padding: 3px 0;
 }
-
-.materi-shell {
-  position: relative;
-  isolation: isolate;
-}
 /* On Materi, reserve the left rail for the sidebar and place a compact nav
    over the reading column. This keeps the sidebar visible from the top edge. */
 @media (min-width: 768px) {
@@ -698,129 +428,10 @@ dialog::backdrop {
     padding-left: 14px;
   }
 }
-.header-sticky {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(10px);
-}
-.materi-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
 @media (min-width: 768px) {
   .materi-article {
     padding-top: 5.5rem;
   }
-}
-.materi-bar .inp {
-  flex: 1 1 180px;
-  min-width: 0;
-}
-.materi-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 2px 0 12px;
-  align-self: stretch;
-}
-.materi-nav-group { width: 100%; }
-.materi-nav-item {
-  display: flex;
-  width: 100%;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--sf);
-  padding: 8px 10px;
-  color: var(--mute);
-  font: 500 11px/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-align: left;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    border-color 0.18s ease,
-    color 0.18s ease;
-}
-.materi-nav-item:hover {
-  border-color: color-mix(in srgb, #f21d2b 45%, var(--line));
-  color: var(--ink);
-}
-.materi-nav-item[aria-current='true'] {
-  border-color: #f21d2b;
-  color: #f21d2b;
-}
-.materi-nav-item[aria-expanded='true'] {
-  border-color: color-mix(in srgb, #f21d2b 45%, var(--line));
-}
-.materi-nav-item small {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--mute);
-  font-size: 11px;
-}
-.materi-nav-lessons {
-  display: grid;
-  gap: 2px;
-  padding: 4px 0 8px 10px;
-}
-.materi-nav-lesson {
-  border: 0;
-  border-left: 1px solid var(--line);
-  background: transparent;
-  padding: 6px 8px;
-  color: var(--mute);
-  font-family: inherit;
-  font-size: 12px;
-  line-height: 1.45;
-  text-align: left;
-  cursor: pointer;
-}
-.materi-nav-lesson:hover,
-.materi-nav-lesson[aria-current='true'] {
-  border-left-color: #f21d2b;
-  color: var(--ink);
-}
-.materi-nav-lesson .no {
-  color: var(--mute);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-.materi-cat {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 30px 0 12px;
-  color: var(--mute);
-  font: 700 11px/1.4 var(--font-mono);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-.materi-cat::after {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-  content: '';
-}
-.materi-cat:first-child {
-  margin-top: 0;
-}
-.materi-cat b {
-  color: #f21d2b;
-}
-.materi-grid {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: 1fr;
-  margin-bottom: 25px;
 }
 @media (min-width: 620px) {
   .materi-grid {
@@ -853,36 +464,13 @@ dialog::backdrop {
     box-shadow 0.18s ease;
 }
 .materi-card:hover {
-  border-color: color-mix(in srgb, #f21d2b 45%, var(--line));
+  border-color: color-mix(in srgb, var(--ac) 45%, var(--line));
   transform: translateY(-2px);
   box-shadow: 0 8px 20px #080b1210;
 }
 .materi-card[aria-current='true'] {
-  border-color: #f21d2b;
-  box-shadow: inset 3px 0 #f21d2b;
-}
-.materi-card-head {
-  display: flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 11px;
-}
-.materi-card-logo {
-  display: block;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  object-fit: contain;
-}
-.materi-card-logo.is-css,
-.materi-card-logo.is-javascript {
-  border-radius: 7px;
-}
-.materi-card-logo.is-css {
-  background: #663399;
-}
-.materi-card-logo.is-javascript {
-  background: #f7df1e;
+  border-color: var(--ac);
+  box-shadow: inset 3px 0 var(--ac);
 }
 .materi-card b {
   display: block;
@@ -902,9 +490,6 @@ dialog::backdrop {
   padding: 28px 18px;
   color: var(--mute);
   text-align: center;
-}
-.materi-article {
-  scroll-margin-top: 76px;
 }
 /* contoh kode di materi */
 .mini {

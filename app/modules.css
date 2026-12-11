@@ -1,0 +1,467 @@
+/* ===== Design system untuk layar Modul (katalog, detail, quiz, challenge, roadmap) =====
+   Semua kelas berawalan mx-. Nilai diambil dari mockup "Redesign Modul (Tema Gelap)". */
+
+.mx-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(#17151c 1px, transparent 1px),
+    linear-gradient(90deg, #17151c 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.mx-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mx-main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+/* ---------- header pill ---------- */
+.mx-nav-wrap {
+  padding-top: 16px;
+}
+.mx-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  min-height: 60px;
+  padding: 4px 24px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: var(--sf);
+}
+.mx-logo {
+  color: var(--ink);
+  font: 800 21px/1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mx-logo b {
+  color: var(--ac);
+  font-weight: 800;
+}
+.mx-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 14px;
+}
+.mx-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--mute);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.mx-link:hover {
+  color: var(--ink);
+}
+.mx-link[aria-current='page'] {
+  border-bottom-color: var(--ac);
+  color: var(--ink);
+}
+
+/* ---------- judul ---------- */
+.mx-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mx-h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+.mx-h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.mx-muted {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mx-muted-lg {
+  font-size: 16px;
+}
+.mx-kicker {
+  font: 13px/1.5 var(--font-mono);
+  color: var(--ac);
+}
+
+/* ---------- banner ---------- */
+.mx-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px;
+  border: 1px solid var(--banner-line);
+  border-radius: 20px;
+  background: var(--banner);
+}
+.mx-banner-body {
+  display: flex;
+  flex: 1;
+  min-width: 280px;
+  flex-direction: column;
+  gap: 14px;
+}
+.mx-banner h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mx-banner h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+.mx-video {
+  display: flex;
+  flex: 1;
+  min-width: 280px;
+  aspect-ratio: 16 / 9;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--sf);
+  color: var(--mute);
+}
+
+/* ---------- kartu ---------- */
+.mx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sf);
+}
+.mx-card-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+.mx-card-accent {
+  border-color: var(--banner-line);
+  background: var(--banner);
+}
+.mx-card-pad {
+  padding: 24px;
+  gap: 14px;
+}
+.mx-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+.mx-grid-sm {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.mx-grid-md {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.mx-grid-xs {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ---------- tombol ---------- */
+.mx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ac-strong);
+  color: #fff;
+  font: 600 15px/1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 160ms ease;
+}
+.mx-btn:hover {
+  background: var(--ac-strong-hover);
+  color: #fff;
+}
+.mx-btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--sf);
+  color: var(--ink);
+}
+.mx-btn-ghost:hover {
+  background: var(--sf);
+  color: var(--ac);
+}
+
+/* ---------- chip filter ---------- */
+.mx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mx-chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--sf);
+  color: var(--ink);
+  font: 600 13px/1 var(--font-sans);
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+.mx-chip:hover {
+  border-color: var(--ac);
+}
+.mx-chip[aria-pressed='true'] {
+  background: var(--ac-strong);
+  color: #fff;
+}
+
+/* ---------- progress ---------- */
+.mx-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.mx-progress > i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ac);
+}
+
+/* ---------- kode ---------- */
+.mx-code {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: #f1f2f4;
+  font: 14px/1.7 var(--font-mono);
+}
+
+/* ---------- checklist ---------- */
+.mx-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+.mx-check > span:first-child {
+  font: 13px var(--font-mono);
+  color: var(--ac);
+}
+
+/* ---------- daftar bab ---------- */
+.mx-bab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mx-bab-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+}
+.mx-bab-item:hover {
+  background: color-mix(in srgb, var(--ac) 12%, transparent);
+}
+.mx-bab-item[aria-current='true'] {
+  background: #2a1218;
+  color: var(--ac-soft);
+  font-weight: 600;
+}
+
+/* ---------- accordion bab ---------- */
+.mx-acc {
+  display: block;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sf);
+}
+.mx-acc > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.mx-acc > summary::-webkit-details-marker {
+  display: none;
+}
+.mx-acc > summary::after {
+  margin-left: auto;
+  color: var(--mute);
+  content: '⌄';
+}
+.mx-acc[open] > summary::after {
+  content: '⌃';
+}
+.mx-acc .no {
+  font: 13px var(--font-mono);
+  color: var(--ac);
+}
+
+/* ---------- timeline roadmap ---------- */
+.mx-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-timeline > li {
+  display: flex;
+  gap: 16px;
+}
+.mx-timeline-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+}
+.mx-timeline-dot {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--banner-line);
+  border-radius: 20px;
+  background: var(--sf);
+  font-weight: 700;
+}
+.mx-timeline-dot.is-done {
+  background: var(--ac-strong);
+}
+.mx-timeline-line {
+  width: 2px;
+  flex: 1;
+  background: var(--banner-line);
+}
+.mx-timeline > li:last-child .mx-timeline-line {
+  display: none;
+}
+.mx-timeline-body {
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+/* ---------- tabel ---------- */
+.mx-table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+.mx-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+.mx-table th {
+  padding: 14px;
+  color: var(--mute);
+  font-weight: 500;
+}
+.mx-table td {
+  padding: 14px;
+  border-top: 1px solid var(--line);
+}
+.mx-table .num {
+  color: var(--ac);
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+/* ---------- dua kolom (sidebar bab + artikel) ---------- */
+.mx-cols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+.mx-side {
+  flex: 1;
+  min-width: 220px;
+  max-width: 260px;
+}
+.mx-article {
+  display: flex;
+  flex: 3;
+  min-width: 300px;
+  max-width: 720px;
+  flex-direction: column;
+  gap: 20px;
+}
+.mx-article h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+}
+.mx-article h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+.mx-article p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .mx-banner {
+    padding: 24px;
+  }
+  .mx-banner h1 {
+    font-size: 34px;
+  }
+  .mx-title {
+    font-size: 32px;
+  }
+  .mx-wrap {
+    padding: 0 16px;
+  }
+}

@@ -45,7 +45,7 @@ export function PixelCluster({
           width={size - 2}
           height={size - 2}
           rx="1"
-          fill="#f51b3d"
+          fill="#ff5570"
           className="lp-twinkle"
           style={{ '--a': a, animationDelay: `${(i * 370) % 2600}ms` } as CSSProperties}
         />

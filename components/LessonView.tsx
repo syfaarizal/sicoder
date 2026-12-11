@@ -9,18 +9,20 @@ export default function LessonView({
   settings,
   onLoad,
   footer,
+  hideTitle = false,
 }: {
   lesson: Lesson;
   settings: Settings;
   onLoad?: (s: Snippet, lessonId: string) => void;
   footer?: React.ReactNode;
+  hideTitle?: boolean;
 }) {
   return (
     <div className="lesson">
       <div className="cap" style={{ marginTop: 0 }}>
         {lesson.group} · Topik {lessonNo(lesson)}
       </div>
-      <h2><RichText text={lesson.title} /></h2>
+      {!hideTitle && <h2><RichText text={lesson.title} /></h2>}
       {lesson.goal && (
         <p className="goal">
           <b>Setelah baca ini, kamu bisa </b>
