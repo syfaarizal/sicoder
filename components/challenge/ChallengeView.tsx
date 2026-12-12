@@ -3,22 +3,25 @@ import Link from 'next/link';
 import { useState } from 'react';
 import ModuleShell from '@/components/ui/ModuleShell';
 import Progress from '@/components/ui/Progress';
-import { CHALLENGES, CHALLENGE_LEVELS } from '@/lib/modules';
-import { useVisitedLessons } from '@/lib/progress';
+import { CHALLENGE_LEVELS, CHALLENGE_TASKS } from '@/lib/challenges';
+import { usePersistent } from '@/lib/usePersistent';
+
+/** Challenge yang sudah dituntaskan, disimpan per browser. */
+type SolvedState = Record<string, boolean>;
 
 export default function ChallengeView() {
-  const { ids: visited } = useVisitedLessons();
+  const [solved] = usePersistent<SolvedState>('sicoder:challenge:solved', {});
   const [filter, setFilter] = useState('Semua');
 
-  const tags = ['Semua', ...Array.from(new Set(CHALLENGES.flatMap((c) => c.tags)))];
-  const rows = CHALLENGES.filter(
+  const tags = ['Semua', ...Array.from(new Set(CHALLENGE_TASKS.flatMap((c) => c.tags)))];
+  const rows = CHALLENGE_TASKS.filter(
     (c) => filter === 'Semua' || c.tags.includes(filter),
   );
-  const today = CHALLENGES.find((c) => c.id === 'c-reverse') ?? CHALLENGES[0];
+  const today = CHALLENGE_TASKS.find((c) => c.id === 'c-reverse') ?? CHALLENGE_TASKS[0];
 
   const doneOf = (level: string) =>
-    CHALLENGES.filter((c) => c.level === level && visited.includes(c.lessonId)).length;
-  const totalOf = (level: string) => CHALLENGES.filter((c) => c.level === level).length;
+    CHALLENGE_TASKS.filter((c) => c.level === level && solved[c.id]).length;
+  const totalOf = (level: string) => CHALLENGE_TASKS.filter((c) => c.level === level).length;
 
   return (
     <ModuleShell>
@@ -43,12 +46,15 @@ export default function ChallengeView() {
         })}
       </div>
 
-      <div className="mx-card mx-card-accent mx-card-row" style={{ justifyContent: 'space-between' }}>
+      <div
+        className="mx-card mx-card-accent mx-card-row"
+        style={{ justifyContent: 'space-between' }}
+      >
         <div>
           <h3 className="mx-h3">Challenge hari ini</h3>
           <p className="mx-muted">{today.title}</p>
         </div>
-        <Link className="mx-btn" href={`/workspace/${today.lang}?lesson=${today.lessonId}`}>
+        <Link className="mx-btn" href={`/challenge/${today.id}`}>
           Kerjakan
         </Link>
       </div>
@@ -81,9 +87,9 @@ export default function ChallengeView() {
           <tbody>
             {rows.map((c) => (
               <tr key={c.id}>
-                <td>{visited.includes(c.lessonId) ? '✓' : ''}</td>
+                <td>{solved[c.id] ? '✓' : ''}</td>
                 <td>
-                  <Link href={`/workspace/${c.lang}?lesson=${c.lessonId}`}>{c.title}</Link>
+                  <Link href={`/challenge/${c.id}`}>{c.title}</Link>
                 </td>
                 <td className="mx-muted">{c.tags.join(', ')}</td>
                 <td>{c.level}</td>

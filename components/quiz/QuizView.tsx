@@ -2,12 +2,19 @@
 import Link from 'next/link';
 import ModuleShell from '@/components/ui/ModuleShell';
 import Progress from '@/components/ui/Progress';
-import { groupsOf, lessons } from '@/lib/content';
-import { QUIZ_SECTIONS } from '@/lib/modules';
-import { groupProgress, useVisitedLessons } from '@/lib/progress';
+import { packsOf } from '@/lib/quiz';
+import { usePersistent } from '@/lib/usePersistent';
+
+type QuizState = Record<string, Record<string, number>>;
 
 export default function QuizView() {
-  const { ids: visited } = useVisitedLessons();
+  const [state] = usePersistent<QuizState>('sicoder:quiz', {});
+
+  const scoreOf = (packId: string, total: number) => {
+    const answers = state[packId] ?? {};
+    const answered = Object.keys(answers).length;
+    return { answered, pct: total ? Math.round((answered / total) * 100) : 0 };
+  };
 
   return (
     <ModuleShell>
@@ -26,37 +33,24 @@ export default function QuizView() {
         </Link>
       </section>
 
-      <p className="mx-muted">
-        Bank soal belum tersedia. Kartu di bawah menunjuk ke bab materi, dan bar progresnya
-        mengikuti topik yang sudah kamu baca.
-      </p>
-
-      {QUIZ_SECTIONS.map((section) => (
-        <section key={section.id}>
-          <h2 className="mx-h2">{section.title}</h2>
+      {(['python', 'web'] as const).map((lang) => (
+        <section key={lang}>
+          <h2 className="mx-h2">{lang === 'python' ? 'Dasar Python' : 'Dasar Web'}</h2>
           <div className="mx-grid">
-            {groupsOf(section.lang).map((group, index) => {
-              const groupLessons = lessons.filter(
-                (l) => l.lang === section.lang && l.group === group,
-              );
-              const { done, total, pct } = groupProgress(groupLessons, visited);
-              const first = groupLessons[0];
+            {packsOf(lang).map((pack, index) => {
+              const { answered, pct } = scoreOf(pack.id, pack.questions.length);
               return (
-                <article className="mx-card" key={group}>
+                <article className="mx-card" key={pack.id}>
                   <span className="mx-kicker">Quiz {index + 1}</span>
-                  <h3 className="mx-h3">{group}</h3>
+                  <h3 className="mx-h3">{pack.title}</h3>
                   <span className="mx-muted">
-                    {total} topik, sekitar {total * 2} menit
+                    {pack.questions.length} soal, sekitar {pack.questions.length} menit
                   </span>
                   <Progress value={pct} />
                   <span className="mx-muted">
-                    {done} dari {total} topik sudah dibaca
+                    {answered} dari {pack.questions.length} soal sudah dikerjakan
                   </span>
-                  {first && (
-                    <Link href={`/materi?lang=${section.lang}&lesson=${first.id}`}>
-                      {pct > 0 ? 'Lanjut bab ini' : 'Mulai bab ini'}
-                    </Link>
-                  )}
+                  <Link href={`/quiz/${pack.id}`}>{pct > 0 ? 'Ulangi' : 'Mulai'}</Link>
                 </article>
               );
             })}

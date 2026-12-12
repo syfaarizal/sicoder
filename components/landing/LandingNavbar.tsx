@@ -12,6 +12,7 @@ const pages = [
   { href: '/quiz', label: 'Quiz', match: ['/quiz'] },
   { href: '/challenge', label: 'Challenge', match: ['/challenge'] },
   { href: '/workspace/python', label: 'Playground', match: ['/workspace'] },
+  { href: '/about', label: 'About', match: ['/about'] },
 ];
 
 export default function LandingNavbar() {

@@ -29,55 +29,6 @@
   padding-bottom: 56px;
 }
 
-/* ---------- header pill ---------- */
-.mx-nav-wrap {
-  padding-top: 16px;
-}
-.mx-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 32px;
-  min-height: 60px;
-  padding: 4px 24px;
-  border: 1px solid var(--line);
-  border-radius: 32px;
-  background: var(--sf);
-}
-.mx-logo {
-  color: var(--ink);
-  font: 800 21px/1 var(--font-display);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.mx-logo b {
-  color: var(--ac);
-  font-weight: 800;
-}
-.mx-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  font-size: 14px;
-}
-.mx-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  border-bottom: 2px solid transparent;
-  color: var(--mute);
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-.mx-link:hover {
-  color: var(--ink);
-}
-.mx-link[aria-current='page'] {
-  border-bottom-color: var(--ac);
-  color: var(--ink);
-}
-
 /* ---------- judul ---------- */
 .mx-title {
   margin: 0;
@@ -268,6 +219,131 @@
   background: var(--code-bg);
   color: #f1f2f4;
   font: 14px/1.7 var(--font-mono);
+}
+
+/* ---------- kode ringkas di dalam kartu ---------- */
+.mx-code-inline {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: #f1f2f4;
+  font: 13.5px/1.65 var(--font-mono);
+}
+
+/* ---------- pilihan jawaban (kartu soal) ---------- */
+.mx-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sf);
+  color: var(--ink);
+  font: 14px var(--font-mono);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+.mx-option:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ac) 55%, var(--line));
+}
+.mx-option:disabled {
+  cursor: default;
+}
+.mx-option[data-state='correct'] {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+}
+.mx-option[data-state='wrong'] {
+  border-color: var(--ac);
+  background: var(--banner);
+}
+.mx-option-flag {
+  flex: none;
+  font: 600 13px var(--font-sans);
+}
+.mx-option[data-state='correct'] .mx-option-flag {
+  color: var(--ok-soft);
+}
+.mx-option[data-state='wrong'] .mx-option-flag {
+  color: var(--ac-soft);
+}
+
+/* ---------- progress segmented (per soal) ---------- */
+.mx-steps {
+  display: flex;
+  gap: 4px;
+}
+.mx-step {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.mx-step[data-done='true'] {
+  background: var(--ac);
+}
+.mx-step[data-done='true'][data-correct='false'] {
+  background: var(--err);
+}
+.mx-step[data-done='true'][data-correct='true'] {
+  background: var(--ok);
+}
+
+/* ---------- dua kolom: pernyataan | editor ---------- */
+.mx-pane-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+.mx-pane-side {
+  flex: 1;
+  min-width: 300px;
+}
+.mx-pane-main {
+  flex: 1.4;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- baris hasil test ---------- */
+.mx-test-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.mx-test-row:first-of-type {
+  border-top: 0;
+}
+.mx-test-expr {
+  font: 13px var(--font-mono);
+  color: var(--ink);
+}
+.mx-test-status {
+  flex: none;
+  font-weight: 600;
+}
+.mx-test-status[data-pass='true'] {
+  color: var(--ok-soft);
+}
+.mx-test-status[data-pass='false'] {
+  color: var(--ac-soft);
 }
 
 /* ---------- checklist ---------- */

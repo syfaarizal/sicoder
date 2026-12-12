@@ -29,6 +29,13 @@ const envs = [
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
+const langkah = [
+  { no: '1', title: 'Roadmap', desc: 'Tahu mulai dari mana.', href: '/roadmap' },
+  { no: '2', title: 'Materi', desc: 'Contoh yang bisa diubah.', href: '/materi' },
+  { no: '3', title: 'Quiz', desc: 'Cek pemahaman.', href: '/quiz' },
+  { no: '4', title: 'Challenge', desc: 'Tulis kode sendiri.', href: '/challenge' },
+];
+
 export default function Home() {
   return (
     <div className="lp">
@@ -109,6 +116,26 @@ export default function Home() {
                   </article>
                 );
               })}
+            </div>
+          </section>
+
+          <section className="lp-steps-sec" aria-labelledby="cara-title">
+            <h2 id="cara-title" className="lp-steps-title">
+              Cara belajarnya
+            </h2>
+            <div className="lp-cards lp-steps">
+              {langkah.map((l, index) => (
+                <Link
+                  key={l.no}
+                  href={l.href}
+                  className="lp-card lp-step lp-rise"
+                  style={delay(480 + index * 90)}
+                >
+                  <span className="lp-step-no">{l.no}</span>
+                  <h3>{l.title}</h3>
+                  <p>{l.desc}</p>
+                </Link>
+              ))}
             </div>
           </section>
 
