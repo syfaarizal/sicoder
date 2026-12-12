@@ -12,10 +12,6 @@ type Part = 'html' | 'css' | 'js' | 'py';
 type Seg = { t: string; k: '' | 'e' | 'd' };
 const BASE_CSS = 'body{font-family:system-ui,sans-serif;padding:12px}\n';
 
-/**
- * Contoh kode yang bisa diedit dan dijalankan langsung di halaman materi.
- * State-nya lokal: tidak menyentuh kode di editor utama kecuali tombol "Ke editor" ditekan.
- */
 export default function MiniPlayground({
   snippet,
   lang,
