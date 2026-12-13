@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ModuleShell from '@/components/ui/ModuleShell';
-import { type QuizPack, type QuizQuestion } from '@/lib/quiz';
-import { usePersistent } from '@/lib/usePersistent';
+import { QUIZ_PASS_PCT, type QuizPack, type QuizQuestion } from '@/lib/quiz';
+import { useQuiz } from '@/lib/useQuiz';
 
 const KIND_LABEL: Record<QuizQuestion['kind'], string> = {
   output: 'Tebak output',
@@ -11,37 +11,57 @@ const KIND_LABEL: Record<QuizQuestion['kind'], string> = {
   concept: 'Konsep',
 };
 
-/** Jawaban tersimpan per paket: indeks soal -> pilihan yang dipilih. */
-type QuizState = Record<string, Record<string, number>>;
-
 export default function QuizRunner({ pack }: { pack: QuizPack }) {
-  const [state, setState] = usePersistent<QuizState>('sicoder:quiz', {});
+  const { answers, attempts, ready, setAnswer, restart, ensureAttempt } = useQuiz();
   const [index, setIndex] = useState(0);
 
-  const answers = state[pack.id] ?? {};
-  const question = pack.questions[index];
-  const total = pack.questions.length;
-  // Jawaban terakhir untuk soal ini; null kalau belum dijawab.
-  const picked = answers[index] ?? null;
+  const attempt = attempts[pack.id];
+  const packAnswers = answers[pack.id] ?? {};
+
+  // Paket yang belum punya percobaan dapat soal acak baru. Menunggu `ready`
+  // supaya attempt lama di localStorage tidak tertimpa saat state belum hydrate.
+  useEffect(() => {
+    if (!ready) return;
+    ensureAttempt(pack);
+  }, [ready, pack, ensureAttempt]);
+
+  if (!attempt || !attempt.length) {
+    return (
+      <ModuleShell wrap="mx-main">
+        <div style={{ width: '100%', maxWidth: 760, margin: '0 auto' }}>
+          <span className="mx-muted">Menyiapkan soal…</span>
+        </div>
+      </ModuleShell>
+    );
+  }
+
+  const total = attempt.length;
+  const current = Math.min(index, total - 1);
+
+  // `attempt` memetakan posisi tampil -> indeks soal asli.
+  const questionIndex = attempt[current];
+  const question = pack.questions[questionIndex];
+  const picked = packAnswers[questionIndex] ?? null;
   const answered = picked !== null;
 
-  const answeredCount = Object.keys(answers).length;
-  const correctCount = pack.questions.reduce(
-    (n, q, i) => (answers[i] === q.answer ? n + 1 : n),
-    0,
-  );
+  const answeredCount = attempt.filter((q) => packAnswers[q] !== undefined).length;
+  const correctCount = attempt.filter((q) => packAnswers[q] === pack.questions[q].answer).length;
+  const done = answeredCount === total;
+  const pct = total ? Math.round((correctCount / total) * 100) : 0;
+  const passed = pct >= QUIZ_PASS_PCT;
 
   const choose = (i: number) => {
     if (answered) return;
-    setState((s) => ({
-      ...s,
-      [pack.id]: { ...(s[pack.id] ?? {}), [index]: i },
-    }));
+    setAnswer(pack.id, questionIndex, i);
   };
 
   const next = () => setIndex((i) => Math.min(i + 1, total - 1));
 
-  const restart = () => setIndex(0);
+  /** Percobaan baru: jawaban lama dibuang dan soal diacak ulang. */
+  const retry = () => {
+    restart(pack);
+    setIndex(0);
+  };
 
   return (
     <ModuleShell wrap="mx-main">
@@ -59,20 +79,21 @@ export default function QuizRunner({ pack }: { pack: QuizPack }) {
       >
         <div className="mx-muted" style={{ display: 'flex', justifyContent: 'space-between' }}>
           <span>
-            {pack.title} · Soal {index + 1} dari {total}
+            {pack.title} · Soal {current + 1} dari {total}
           </span>
           <span>
-            Skor {correctCount}/{answeredCount}
+            {correctCount} dari {total} benar
           </span>
         </div>
 
         <div className="mx-steps" aria-hidden="true">
-          {pack.questions.map((q, i) => (
+          {attempt.map((qIndex, pos) => (
             <span
-              key={i}
+              key={qIndex}
               className="mx-step"
-              data-done={answers[i] !== undefined}
-              data-correct={answers[i] === q.answer}
+              data-done={packAnswers[qIndex] !== undefined}
+              data-correct={packAnswers[qIndex] === pack.questions[qIndex].answer}
+              data-current={pos === current}
             />
           ))}
         </div>
@@ -116,30 +137,50 @@ export default function QuizRunner({ pack }: { pack: QuizPack }) {
           </div>
         )}
 
-        <div
-          style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center' }}
-        >
-          {index > 0 && (
-            <button type="button" className="mx-btn mx-btn-ghost" onClick={restart}>
-              Ulang dari awal
-            </button>
-          )}
-          {index === total - 1 ? (
-            answered ? (
+        {done ? (
+          <div className="mx-card mx-quiz-result" data-pass={passed}>
+            <span className="mx-kicker">Hasil</span>
+            <h3 className="mx-h3">{passed ? 'Lulus!' : 'Belum lulus'}</h3>
+            <p className="mx-muted">
+              {correctCount} dari {total} soal benar ({pct}%).{' '}
+              {passed
+                ? 'Kerja bagus, lanjutkan ke topik berikutnya.'
+                : `Butuh ${QUIZ_PASS_PCT}% untuk lulus — coba lagi dengan soal baru.`}
+            </p>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+              <button type="button" className="mx-btn mx-btn-ghost" onClick={retry}>
+                Ulangi dengan soal baru
+              </button>
               <Link className="mx-btn" href="/quiz">
-                Selesai — Lihat skor
+                Lihat semua quiz
               </Link>
-            ) : (
+            </div>
+          </div>
+        ) : (
+          <div
+            style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center' }}
+          >
+            {answeredCount > 0 && (
+              <button type="button" className="mx-btn mx-btn-ghost" onClick={retry}>
+                Ulangi dengan soal baru
+              </button>
+            )}
+            {current > 0 && (
+              <button type="button" className="mx-btn mx-btn-ghost" onClick={() => setIndex(0)}>
+                Kembali ke awal
+              </button>
+            )}
+            {current === total - 1 ? (
               <button type="button" className="mx-btn" disabled>
                 Jawab dulu
               </button>
-            )
-          ) : (
-            <button type="button" className="mx-btn" disabled={!answered} onClick={next}>
-              Soal berikutnya
-            </button>
-          )}
-        </div>
+            ) : (
+              <button type="button" className="mx-btn" disabled={!answered} onClick={next}>
+                Soal berikutnya
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </ModuleShell>
   );

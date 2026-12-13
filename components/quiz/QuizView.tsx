@@ -1,57 +1,75 @@
 'use client';
 import Link from 'next/link';
 import ModuleShell from '@/components/ui/ModuleShell';
-import Progress from '@/components/ui/Progress';
-import { packsOf } from '@/lib/quiz';
-import { usePersistent } from '@/lib/usePersistent';
-
-type QuizState = Record<string, Record<string, number>>;
+import { QUIZ_SECTIONS } from '@/lib/modules';
+import { packsOf, scoreOf, QUIZ_ATTEMPT_SIZE } from '@/lib/quiz';
+import { useQuiz } from '@/lib/useQuiz';
 
 export default function QuizView() {
-  const [state] = usePersistent<QuizState>('sicoder:quiz', {});
+  const { answers, attempts } = useQuiz();
 
-  const scoreOf = (packId: string, total: number) => {
-    const answers = state[packId] ?? {};
-    const answered = Object.keys(answers).length;
-    return { answered, pct: total ? Math.round((answered / total) * 100) : 0 };
-  };
+  const sections = QUIZ_SECTIONS.map((section) => ({
+    ...section,
+    packs: packsOf(section.lang),
+  })).filter((section) => section.packs.length > 0);
+
+  // Nomor topik berjalan terus antar bagian, seperti di mockup.
+  const offsets = sections.map((_, i) =>
+    sections.slice(0, i).reduce((sum, s) => sum + s.packs.length, 0),
+  );
 
   return (
-    <ModuleShell>
-      <h1 className="mx-title">Quiz</h1>
-      <p className="mx-muted mx-muted-lg">
-        Tebak output, cari bug, susun baris, atau tulis kode. Lulus di 70%, tiap jawaban dijelaskan.
+    <ModuleShell wrap="mx-quiz-wrap">
+      <h1 className="mx-quiz-title">Quiz</h1>
+      <p className="mx-quiz-lead">
+        Satu quiz untuk setiap pelajaran: tebak output, cari bug, susun baris, atau tulis kode.
+        Setiap jawaban dijelaskan, dan tiap percobaan memakai soal yang segar.
       </p>
+      <span className="mx-quiz-note">Skor tersimpan di browser ini · lulus di 70%</span>
 
-      <section className="mx-banner">
-        <div className="mx-banner-body">
-          <h2>Mastery Quiz</h2>
-          <p className="mx-muted">Soal campuran, level dan jumlahnya kamu pilih.</p>
-        </div>
-        <Link className="mx-btn" href="/challenge">
-          Tantang diri
-        </Link>
-      </section>
+      <Link className="mx-mastery" href="/challenge">
+        <span>
+          <b>Mastery Quiz</b>
+          <span className="mx-mastery-muted">
+            Soal dari semua topik, dengan level dan jumlah yang kamu pilih.
+          </span>
+        </span>
+        <span className="mx-mastery-chevron">›</span>
+      </Link>
 
-      {(['python', 'web'] as const).map((lang) => (
-        <section key={lang}>
-          <h2 className="mx-h2">{lang === 'python' ? 'Dasar Python' : 'Dasar Web'}</h2>
-          <div className="mx-grid">
-            {packsOf(lang).map((pack, index) => {
-              const { answered, pct } = scoreOf(pack.id, pack.questions.length);
+      {sections.map((section, index) => (
+        <section className="mx-quiz-section" data-accent={index % 3} key={section.id}>
+          <h2>
+            <span className="mx-kicker mx-quiz-kicker">Bagian {index + 1}</span>
+            {section.title}
+          </h2>
+          <div className="mx-card mx-quiz-list">
+            {section.packs.map((pack, packIndex) => {
+              const attempt = attempts[pack.id];
+              const { answered, pct, passed } = scoreOf(pack, answers[pack.id] ?? {}, attempt);
+              const total = attempt?.length ?? 0;
+              const count = Math.min(QUIZ_ATTEMPT_SIZE, pack.questions.length);
               return (
-                <article className="mx-card" key={pack.id}>
-                  <span className="mx-kicker">Quiz {index + 1}</span>
-                  <h3 className="mx-h3">{pack.title}</h3>
-                  <span className="mx-muted">
-                    {pack.questions.length} soal, sekitar {pack.questions.length} menit
+                <Link className="mx-quiz-row" href={`/quiz/${pack.id}`} key={pack.id}>
+                  <span className="mx-quiz-no">{offsets[index] + packIndex + 1}</span>
+                  <span className="mx-quiz-row-title">
+                    <b>{pack.title}</b>
+                    <span className="mx-quiz-muted">
+                      {count} soal per percobaan, sekitar {count} menit
+                    </span>
                   </span>
-                  <Progress value={pct} />
-                  <span className="mx-muted">
-                    {answered} dari {pack.questions.length} soal sudah dikerjakan
-                  </span>
-                  <Link href={`/quiz/${pack.id}`}>{pct > 0 ? 'Ulangi' : 'Mulai'}</Link>
-                </article>
+                  {answered > 0 &&
+                    (answered < total ? (
+                      <span className="mx-quiz-progress">
+                        {answered}/{total}
+                      </span>
+                    ) : (
+                      <span className="mx-quiz-score" data-pass={passed}>
+                        {pct}%
+                      </span>
+                    ))}
+                  <span className="mx-quiz-chevron">›</span>
+                </Link>
               );
             })}
           </div>

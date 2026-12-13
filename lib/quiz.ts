@@ -62,7 +62,8 @@ export const QUIZ_PACKS: QuizPack[] = [
         code: 'umur = 20',
         options: ['int', 'float', 'str', 'bool'],
         answer: 0,
-        explain: 'Angka bulat tanpa titik desimal di Python bertipe int. Float butuh titik, misalnya 20.0.',
+        explain:
+          'Angka bulat tanpa titik desimal di Python bertipe int. Float butuh titik, misalnya 20.0.',
       },
       {
         kind: 'concept',
@@ -128,6 +129,53 @@ export const QUIZ_PACKS: QuizPack[] = [
         explain:
           'Python pakai tanda pagar (#) untuk komentar satu baris. Tanda // dan /* */ dipakai di JavaScript.',
       },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'print(2 ** 3)',
+        options: ['8', '6', '9', 'Error'],
+        answer: 0,
+        explain: 'Operator ** dipakai untuk pangkat. 2 ** 3 berarti 2 dipangkatkan 3, hasilnya 8.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'print(10 % 3)',
+        options: ['3', '1', '3.33', 'Error'],
+        answer: 1,
+        explain: 'Operator % adalah sisa pembagian. 10 dibagi 3 sisa 1, jadi hasilnya 1.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'print("halo".upper())',
+        options: ['halo', 'HALO', 'Halo', 'Error'],
+        answer: 1,
+        explain:
+          'Method upper() mengubah semua huruf kecil jadi huruf besar dan hasilnya string baru.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa gunanya f-string di Python?',
+        options: [
+          'Menyisipkan nilai variabel ke dalam teks',
+          'Membuat file baru',
+          'Memformat angka jadi desimal',
+          'Menjalankan kode berulang kali',
+        ],
+        answer: 0,
+        explain:
+          'f-string diawali huruf f di depan teks, lalu nilai ditulis di dalam kurung kurawal. Contohnya f"Halo {nama}".',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'x = 5\nx = "lima"\nprint(x)',
+        options: ['5', 'lima', '5lima', 'Error'],
+        answer: 1,
+        explain:
+          'Variabel di Python boleh diganti isinya termasuk tipenya. Baris kedua menimpa 5 dengan teks "lima".',
+      },
     ],
   },
   {
@@ -173,8 +221,7 @@ export const QUIZ_PACKS: QuizPack[] = [
         code: 'print(float("3.5") + 1)',
         options: ['4.5', '3.51', '"3.51"', 'Error'],
         answer: 0,
-        explain:
-          'float("3.5") menghasilkan 3.5. Ditambah 1 (yang jadi float juga) hasilnya 4.5.',
+        explain: 'float("3.5") menghasilkan 3.5. Ditambah 1 (yang jadi float juga) hasilnya 4.5.',
       },
       {
         kind: 'concept',
@@ -238,6 +285,58 @@ export const QUIZ_PACKS: QuizPack[] = [
         explain:
           'input() selalu mengembalikan string, jadi typenya str. Tidak ada tipe lain yang mungkin muncul di sini.',
       },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'print(int("3.5"))',
+        options: ['3.5', '3', 'Error: ValueError', '0'],
+        answer: 2,
+        explain:
+          'int() hanya bisa mengubah teks yang berisi angka bulat. "3.5" punya titik desimal, jadi ValueError muncul. Pakai float() untuk kasus ini.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Kenapa isi input() perlu dibungkus int() sebelum dipakai di perhitungan?',
+        options: [
+          'Supaya int() otomatis menambah spasi',
+          'Karena input() menghasilkan teks yang tidak bisa dihitung',
+          'Supaya variabelnya kelihatan rapi',
+          'Karena int() membuat program berjalan lebih cepat',
+        ],
+        answer: 1,
+        explain:
+          'Teks tidak bisa dijumlahkan dengan angka, jadi harus diubah dulu ke int() atau float() sebelum masuk ke perhitungan.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'print(len("halo"))',
+        options: ['4', '5', 'halo', 'Error'],
+        answer: 0,
+        explain: 'len() menghitung jumlah karakter. Kata "halo" punya 4 huruf.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa gunanya method split()?',
+        options: [
+          'Mengubah teks menjadi daftar bagian',
+          'Menghapus spasi di awal dan akhir',
+          'Mengganti semua huruf jadi besar',
+          'Menghitung panjang teks',
+        ],
+        answer: 0,
+        explain:
+          'split() memecah teks berdasarkan pemisah, jadi "a,b,c".split(",") menghasilkan daftar ["a", "b", "c"].',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'x = input()\nprint(x + "hai")',
+        options: ['Error', 'hai', 'xhai', 'Teks yang diketik diikuti "hai"'],
+        answer: 3,
+        explain:
+          'Teks + teks berarti menyambung. Jadi kalau user mengetik "satu", hasilnya "satuhai".',
+      },
     ],
   },
   {
@@ -252,8 +351,7 @@ export const QUIZ_PACKS: QuizPack[] = [
         code: 'nilai = 75\nif nilai >= 80:\n    print("A")\nelse:\n    print("B")',
         options: ['A', 'B', 'A B', 'Error'],
         answer: 1,
-        explain:
-          '75 tidak memenuhi nilai >= 80, jadi cabang else yang jalan dan mencetak "B".',
+        explain: '75 tidak memenuhi nilai >= 80, jadi cabang else yang jalan dan mencetak "B".',
       },
       {
         kind: 'concept',
@@ -333,12 +431,7 @@ export const QUIZ_PACKS: QuizPack[] = [
       {
         kind: 'concept',
         prompt: 'Mana penulisan kondisi yang benar?',
-        options: [
-          'if nilai = 10:',
-          'if nilai == 10:',
-          'if = 10 nilai:',
-          'if (10 == nilai:',
-        ],
+        options: ['if nilai = 10:', 'if nilai == 10:', 'if = 10 nilai:', 'if (10 == nilai:'],
         answer: 1,
         explain:
           'Perbandingan pakai dua tanda sama dengan (==). Satu tanda sama dengan itu assignment, dan kurung "(" tanpa ")" menyebabkan SyntaxError.',
@@ -351,6 +444,58 @@ export const QUIZ_PACKS: QuizPack[] = [
         answer: 1,
         explain:
           '72 gagal di kondisi pertama (>= 80) tapi lolos di kedua (>= 70), sehingga hasilnya "B".',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'nilai = 55\nif nilai > 50:\n    print("baik")',
+        options: ['baik', 'kurang', 'Tidak ada yang tercetak', 'Error'],
+        answer: 0,
+        explain:
+          'Syarat 55 > 50 terpenuhi, jadi program mencetak "baik". Tidak perlu ada else kalau hanya satu kondisi.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Mana penulisan indentasi yang benar di Python?',
+        options: [
+          'if x > 0:\n    print("ya")',
+          'if x > 0:\nprint("ya")',
+          'if x > 0: print("ya")',
+          'if x > 0:\n\t print("ya")',
+        ],
+        answer: 0,
+        explain:
+          'Baris di dalam blok harus indentasi. Empat spasi adalah standarnya. Opsi terakhir memakai tab dan spasi sekaligus, yang memicu TabError.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'nilai = 100\nif nilai <= 100:\n    print("buruk")\nelse:\n    print("baik")',
+        options: ['baik', 'buruk', 'keduanya', 'Error'],
+        answer: 1,
+        explain: '100 <= 100 bernilai benar, jadi cabang if yang jalan dan mencetak "buruk".',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa bedanya "or" dan "and" di Python?',
+        options: [
+          'or butuh semua syarat benar, and butuh salah satu',
+          'or cukup salah satu syarat benar, and butuh semua syarat benar',
+          'Keduanya sama saja',
+          'or hanya untuk angka, and hanya untuk teks',
+        ],
+        answer: 1,
+        explain:
+          '"or" bernilai benar kalau minimal satu syarat benar. "and" baru bernilai benar kalau semua syaratnya benar.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang tercetak kalau program ini dijalankan?',
+        code: 'nilai = 45\nif nilai < 0:\n    print("negatif")\nelif nilai == 0:\n    print("nol")\nelse:\n    print("positif")',
+        options: ['negatif', 'nol', 'positif', 'Error'],
+        answer: 2,
+        explain:
+          '45 bukan negatif dan bukan nol, jadi dua kondisi pertama gagal dan program masuk cabang else yang mencetak "positif".',
       },
     ],
   },
@@ -439,12 +584,7 @@ export const QUIZ_PACKS: QuizPack[] = [
       {
         kind: 'concept',
         prompt: 'Untuk membuat input khusus email, pakai apa?',
-        options: [
-          '<input type="text">',
-          '<input type="email">',
-          '<input type="url">',
-          '<email>',
-        ],
+        options: ['<input type="text">', '<input type="email">', '<input type="url">', '<email>'],
         answer: 1,
         explain:
           'type="email" memberi tampilan keyboard yang cocok di HP dan validasi kasar dari sisi browser.',
@@ -459,7 +599,63 @@ export const QUIZ_PACKS: QuizPack[] = [
           '<pics src="a.png">',
         ],
         answer: 1,
-        explain: 'Tag gambarnya <img>, dengan atribut src untuk lokasi file dan alt untuk teks alternatif.',
+        explain:
+          'Tag gambarnya <img>, dengan atribut src untuk lokasi file dan alt untuk teks alternatif.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Tag HTML apa yang dipakai untuk paragraf?',
+        options: ['<para>', '<p>', '<paragraph>', '<text>'],
+        answer: 1,
+        explain: 'Tag paragraf di HTML adalah <p>, ditulis dengan satu huruf p.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa gunanya atribut alt pada tag <img>?',
+        options: [
+          'Menentukan ukuran gambar',
+          'Memberi teks alternatif saat gambar gagal dimuat',
+          'Menyembunyikan gambar',
+          'Mengganti link gambar',
+        ],
+        answer: 1,
+        explain:
+          'alt berisi deskripsi singkat gambar. Browser menampilkannya kalau gambar gagal dimuat, dan pembaca layar membacanya untuk pengguna tunanetra.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Mana penulisan tautan yang benar?',
+        options: [
+          '<a src="https://contoh.com">Klik</a>',
+          '<a href="https://contoh.com">Klik</a>',
+          '<link href="https://contoh.com">Klik</link>',
+          '<a url="https://contoh.com">Klik</a>',
+        ],
+        answer: 1,
+        explain:
+          'Tag <a> memakai href untuk tujuan link. src bukan atribut yang valid di dalam <a>.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang ditampilkan browser?',
+        code: '<h1>Judul</h1>\n<p>Isi paragraf</p>',
+        options: [
+          'Hanya "Judul"',
+          'Hanya "Isi paragraf"',
+          '"Judul" lalu "Isi paragraf"',
+          'Keduanya dalam satu baris',
+        ],
+        answer: 2,
+        explain:
+          'h1 dan p adalah elemen blok, jadi masing-masing tampil di barisnya sendiri. h1 juga lebih besar dari p.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Tag HTML apa yang tepat untukemphasize teks dengan gaya tebal?',
+        options: ['<b>', '<strong>', '<bold>', '<thick>'],
+        answer: 1,
+        explain:
+          '<strong> dipakai untuk penekanan yang punya makna penting, bukan cuma tampilan. <b> hanya mengubah tampilan tebal.',
       },
     ],
   },
@@ -480,8 +676,7 @@ export const QUIZ_PACKS: QuizPack[] = [
           'Ukuran font paragraf',
         ],
         answer: 1,
-        explain:
-          'Properti color mengatur warna teks. Warna latar belakang pakai background-color.',
+        explain: 'Properti color mengatur warna teks. Warna latar belakang pakai background-color.',
       },
       {
         kind: 'output',
@@ -584,6 +779,69 @@ export const QUIZ_PACKS: QuizPack[] = [
         explain:
           'transition menganimasikan perubahan nilai, misalnya transisi warna saat hover. Efek hover itu sendiri yang kamu tentukan lewat :hover.',
       },
+      {
+        kind: 'output',
+        prompt: 'Apa yang terjadi kalau elemen ini diberi display: none?',
+        code: '.tersembunyi {\n  display: none;\n}',
+        options: [
+          'Elemen hilang sepenuhnya dari tampilan',
+          'Elemen jadi transparan',
+          'Elemen berubah warna',
+          'Elemen tetap tampil dengan ukuran nol',
+        ],
+        answer: 0,
+        explain:
+          'display: none menghapus elemen dari alur halaman sekaligus tidak menambah ruang kosong. visibility: hidden bedanya, elemen masih menyisakan ruang.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa gunanya properti border-radius?',
+        options: [
+          'Memberi garis tepi pada elemen',
+          'Membulatkan sudut-sudut border',
+          'Menambahkan bayangan di bawah elemen',
+          'Mengubah warna latar belakang',
+        ],
+        answer: 1,
+        explain:
+          'border-radius melengkungkan sudut border. Nilai besar membuat bentuknya jadi lingkaran, misalnya border-radius: 50%.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Mana yang benar untuk memberi jarak antar elemen 16px?',
+        code: '.kartu {\n  margin: 16px;\n}',
+        options: [
+          'margin: 16px, padding: 0px',
+          'margin: 0px, padding: 16px',
+          'margin: 16px, padding: 16px',
+          'margin: 0px, padding: 0px',
+        ],
+        answer: 0,
+        explain:
+          'margin: 16px berarti jarak 16px di keempat sisi. Padding tetap 0 karena tidak disebut.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa yang dilakukan justify-content: center pada container flex?',
+        options: [
+          'Menengahkan anak elemen secara horizontal',
+          'Menengahkan anak elemen secara vertikal',
+          'Membuat anak elemen sama besar',
+          'Menyusun anak elemen dalam kolom',
+        ],
+        answer: 0,
+        explain:
+          'justify-content mengatur tata letak sepanjang arah utama. Pada flex-direction: row (bawaan), center menengahkan anak secara horizontal.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Berapa lebar total kotak ini dengan box-sizing: border-box?',
+        code: '.kotak {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}',
+        options: ['200px', '250px', '300px', '150px'],
+        answer: 0,
+        explain:
+          'Dengan border-box, padding dan border dihitung di dalam width yang diminta. Jadi lebar total tetap 200px, bukan 200 + 40 + 10.',
+      },
     ],
   },
   {
@@ -657,8 +915,7 @@ export const QUIZ_PACKS: QuizPack[] = [
         code: 'const daftar = [1, 2, 3];\nconsole.log(daftar.length);',
         options: ['1', '2', '3', 'undefined'],
         answer: 2,
-        explain:
-          'length adalah jumlah elemen di array. Array [1, 2, 3] punya 3 elemen.',
+        explain: 'length adalah jumlah elemen di array. Array [1, 2, 3] punya 3 elemen.',
       },
       {
         kind: 'concept',
@@ -694,12 +951,126 @@ export const QUIZ_PACKS: QuizPack[] = [
         explain:
           '== melakukan konversi tipe otomatis, jadi "5" == 5 bisa bernilai benar. === membandingkan nilai dan tipe sekaligus, jadi lebih dapat diprediksi.',
       },
+      {
+        kind: 'output',
+        prompt: 'Apa yang dicetak ke console?',
+        code: 'const daftar = [1, 2];\ndaftar.push(3);\nconsole.log(daftar);',
+        options: ['[1, 2]', '[1, 2, 3]', '3', 'Error'],
+        answer: 1,
+        explain:
+          'push() menambahkan satu elemen di akhir array dan mengembalikan array itu sendiri.Jadi daftar berisi 1, 2, dan 3.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Apa gunanya template literal (backtick) di JavaScript?',
+        options: [
+          'Menyisipkan nilai variabel ke dalam teks',
+          'Menandai blok kode yang dikomentari',
+          'Mengganti seluruh isi file',
+          'Mengubah fungsi menjadi variabel',
+        ],
+        answer: 0,
+        explain:
+          'Template literal ditulis dengan backtick dan bisa menyisipkan nilai lewat ${nama}. Cocok untuk string panjang.',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang dicetak ke console?',
+        code: 'console.log(typeof "halo");',
+        options: ['text', 'string', 'str', '"halo"'],
+        answer: 1,
+        explain:
+          'typeof mengembalikan nama tipe dalam bentuk teks. Untuk teks nilainya "string", bukan "text".',
+      },
+      {
+        kind: 'output',
+        prompt: 'Apa yang dicetak ke console?',
+        code: 'function sapa(nama) {\n  return "Halo " + nama;\n}\nconsole.log(sapa("Sico"));',
+        options: ['Halo', 'Halo Sico', 'Sico', 'Error'],
+        answer: 1,
+        explain:
+          'Fungsi mengembalikan nilai dari return, jadi sapa("Sico") bernilai "Halo Sico" lalu dicetak.',
+      },
+      {
+        kind: 'concept',
+        prompt: 'Mana cara yang benar untuk memberi event handler pada tombol?',
+        options: [
+          'tombol.addEventListener("click", fungsi);',
+          'tombol.listen("click", fungsi);',
+          'tombol.on("click", fungsi);',
+          'tombol.event("click", fungsi);',
+        ],
+        answer: 0,
+        explain:
+          'addEventListener adalah cara standarmodern menambah event handler, dan bisa dipakai berkali-kali pada satu elemen.',
+      },
     ],
   },
 ];
 
+/** Ambang kelulusan quiz, dalam persen. */
+export const QUIZ_PASS_PCT = 70;
+
+/** Berapa soal yang dipakai per percobaan. */
+export const QUIZ_ATTEMPT_SIZE = 10;
+
+/**
+ * Pilih subset soal acak dari pool, sekaligus mengacak urutannya.
+ * Seed dipakai supaya hasilnya tetap sama selama satu percobaan walau
+ * komponen di-render ulang.
+ */
+export function pickQuestions(poolSize: number, attemptSize: number, seed: number): number[] {
+  const pool = Array.from({ length: poolSize }, (_, i) => i);
+  let a = seed >>> 0;
+  const rand = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Math.min(attemptSize, poolSize));
+}
+
 export const getQuizPack = (id: string | null | undefined) =>
   QUIZ_PACKS.find((p) => p.id === id) ?? null;
+
+/** Ringkasan jawaban satu percobaan. */
+export interface QuizScore {
+  /** Berapa soal yang sudah dijawab. */
+  answered: number;
+  /** Berapa yang dijawab benar. */
+  correct: number;
+  /** Persen benar terhadap jumlah soal dalam percobaan. */
+  pct: number;
+  /** Benar kalau persentasenya mencapai ambang kelulusan. */
+  passed: boolean;
+}
+
+/**
+ * Hitung skor dari jawaban yang tersimpan. `attempt` adalah indeks soal
+ * yang dipakai di percobaan ini; jawaban disimpan per indeks soal asli.
+ */
+export function scoreOf(
+  pack: QuizPack,
+  answers: Record<string, number>,
+  attempt: number[] | undefined,
+): QuizScore {
+  if (!attempt?.length) return { answered: 0, correct: 0, pct: 0, passed: false };
+  let answered = 0;
+  let correct = 0;
+  for (const qIndex of attempt) {
+    const picked = answers[qIndex];
+    if (picked === undefined) continue;
+    answered++;
+    if (picked === pack.questions[qIndex].answer) correct++;
+  }
+  const pct = Math.round((correct / attempt.length) * 100);
+  return { answered, correct, pct, passed: pct >= QUIZ_PASS_PCT };
+}
 
 /**_PACKS_ grouped per bahasa, dipakai di halaman daftar quiz. */
 export const packsOf = (lang: Lang) => QUIZ_PACKS.filter((p) => p.lang === lang);
