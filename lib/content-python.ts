@@ -22,7 +22,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Cara paling gampang bikin program ngomong',
     kw: 'print,tampil,output,cetak,teks,hello,komentar,nampilin,keluar di layar',
     text: '{{print()}} nulis apa aja ke terminal. Teks ditulis di dalam tanda kutip, angka boleh langsung. Jalankan aja, hasilnya langsung muncul di bawah.',
-    analogy: '{{print()}} itu speakernya program: semua yang kamu lempar ke situ keluar di layar, nggak disimpan.',
+    analogy:
+      '{{print()}} itu speakernya program: semua yang kamu lempar ke situ keluar di layar, nggak disimpan.',
     ex: [
       {
         t: 'Halo, Python',
@@ -38,7 +39,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Nulis catatan buat diri sendiri, kode tetap jalan',
     kw: 'comment,komentar,catatan,hash,tanda pagar,nonaktifkan,post-it,inget',
     text: 'Baris yang diawali {{#}} itu catatan, Python langsung skip. Jadi kamu bebas nulis pengingat buat diri sendiri tanpa bikin program error.',
-    analogy: 'komentar itu post-it kecil yang nempel di meja belajarmu: buat inget kamu sendiri, bukan buat orang lain.',
+    analogy:
+      'komentar itu post-it kecil yang nempel di meja belajarmu: buat inget kamu sendiri, bukan buat orang lain.',
     ex: [
       {
         t: 'Komentar di Python',
@@ -53,8 +55,9 @@ export const PY_LESSONS: RawLesson[] = [
     title: 'Variabel: nama buat nyimpen nilai',
     desc: 'Simpan nilai, ganti lagi kapan aja',
     kw: 'variabel,nama,simpan,nilai,assign,kotak,label,ganti',
-    text: 'Variabel itu nama yang nunjuk ke sebuah nilai. Tanda {{=}} berarti simpan, bukan sama kayak di matematika. Isinya boleh diganti kapan aja.',
-    analogy: 'variabel kayak kotak berlabel: isinya bisa kamu ganti, tapi labelnya tetap nempel di situ.',
+    text: 'Variabel itu nama yang nunjuk ke sebuah nilai. Tanda {{=}} berarti simpan, bukan sama kayak di matematika. Isinya boleh diganti kapan aja. Namanya harus mulai dari huruf atau garis bawah, lalu boleh diikuti angka, dan spasi atau tanda hubung tidak boleh dipakai.',
+    analogy:
+      'variabel kayak kotak berlabel: isinya bisa kamu ganti, tapi labelnya tetap nempel di situ.',
     ex: [
       {
         t: 'Simpan nilai, ganti lagi',
@@ -69,7 +72,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Bedain angka, teks, dan True/False',
     kw: 'tipe data,int,float,str,bool,angka,teks,operator,tambah,bagi,modulo,type,pangkat,jenis nilai',
     text: 'Tiap nilai punya jenis: {{int}} bulatan, {{float}} desimal, {{str}} teks, {{bool}} cuma {{True}} atau {{False}}. Operator hitungnya {{+ - * /}}, pangkat {{**}}, bagi bulat {{//}}, sisa bagi {{%}}.',
-    analogy: '{{int}} itu 3 bakso, {{float}} itu 3,5 bakso, {{str}} itu tulisan "3 bakso". Kelihatannya mirip, tapi buat dihitung beda jauh.',
+    analogy:
+      '{{int}} itu 3 bakso, {{float}} itu 3,5 bakso, {{str}} itu tulisan "3 bakso". Kelihatannya mirip, tapi buat dihitung beda jauh.',
     ex: [
       {
         t: 'Cek jenis nilai',
@@ -87,8 +91,9 @@ export const PY_LESSONS: RawLesson[] = [
     title: 'String dan f-string',
     desc: 'Olah teks, selipin variabel di kalimat',
     kw: 'string,teks,f-string,format,upper,lower,len,panjang,gabung,huruf besar,kalimat',
-    text: '{{str}} itu teks. Ada {{upper()}} buat huruf besar, {{lower()}} buat huruf kecil, {{len()}} buat ngitung panjang. f-string (huruf f di depan) bikin kamu selipin variabel ke dalam teks pakai kurung kurawal.',
-    analogy: 'f-string itu stiker nama: kalimatnya kamu nulis sekali, tapi nama yang ditempel bisa beda-bedakan tiap kali.',
+    text: '{{str}} itu teks. Ada {{upper()}} buat huruf besar, {{lower()}} buat huruf kecil, {{len()}} buat ngitung panjang. f-string (huruf f di depan) bikin kamu selipin variabel ke dalam teks pakai kurung kurawal. Tanda {{*}} di depan teks berarti mengulang teks itu sebanyak angka itu, jadi {{"a" * 3}} hasilnya {{"aaa"}}.',
+    analogy:
+      'f-string itu stiker nama: kalimatnya kamu nulis sekali, tapi nama yang ditempel bisa beda-bedakan tiap kali.',
     ex: [
       {
         t: 'Trik buat teks',
@@ -108,7 +113,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Ambil jawaban dari keyboard, program nunggu',
     kw: 'input,masukan,tanya,keyboard,interaktif,ketik,jawaban,kasir,nunggu',
     text: '{{input()}} nampilin pertanyaan, nunggu kamu ngetik, terus ngambal jawabannya. Hasilnya SELALU berupa teks ({{str}}), walau yang kamu ketik itu angka.',
-    analogy: 'programmu jadi kasir yang nanya, "nama siapa?" Kamu jawab, dia catat. Nggak bisa jawab sendiri.',
+    analogy:
+      'programmu jadi kasir yang nanya, "nama siapa?" Kamu jawab, dia catat. Nggak bisa jawab sendiri.',
     ex: [
       {
         t: 'Menyapa pengguna',
@@ -129,7 +135,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Ubah satu jenis data ke jenis lain',
     kw: 'konversi,type conversion,casting,int,float,str,ubah tipe,angka,teks,desimal,ganti mata uang',
     text: '{{int()}} ubah ke bilangan bulat, {{float()}} ke desimal, {{str()}} ke teks. Gabungan {{input()}} dan {{int()}} itu kunci bikin program interaktif yang bisa ngitung.',
-    analogy: 'konversi tipe kayak ganti mata uang: rupiah ke dolar, tampilannya beda tapi angkanya tetep sama.',
+    analogy:
+      'konversi tipe kayak ganti mata uang: rupiah ke dolar, tampilannya beda tapi angkanya tetep sama.',
     ex: [
       {
         t: 'Tiga pengubah paling sering dipake',
@@ -149,8 +156,9 @@ export const PY_LESSONS: RawLesson[] = [
     title: 'Operator perbandingan: ==, !=, >, <',
     desc: 'Bandingkan dua nilai, hasilnya True atau False',
     kw: 'perbandingan,comparison,sama dengan,tidak sama,lebih besar,lebih kecil,==,!=,bandingkan,adu',
-    text: 'Operator perbandingan ngeliat dua nilai lalu keluarannya {{True}} atau {{False}}. {{==}} berarti sama dengan, {{!=}} tidak sama, lalu {{>}} {{<}} {{>=}} {{<=}} buat lebih besar atau lebih kecil.',
-    analogy: 'ini adu tinggi badan: "kamu lebih tinggi dari aku?" Jawabannya ya atau tidak, nggak ada abu-abu.',
+    text: 'Operator perbandingan ngeliat dua nilai lalu keluarannya {{True}} atau {{False}}. {{==}} berarti sama dengan, {{!=}} tidak sama, lalu {{>}} {{<}} {{>=}} {{<=}} buat lebih besar atau lebih kecil. Bedakan {{==}} buat membandingkan dengan {{=}} buat nyimpan nilai.',
+    analogy:
+      'ini adu tinggi badan: "kamu lebih tinggi dari aku?" Jawabannya ya atau tidak, nggak ada abu-abu.',
     ex: [
       {
         t: 'Bandingkan dua nilai',
@@ -166,7 +174,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Gabung beberapa kondisi jadi satu',
     kw: 'logika,logical,and,or,not,dan,atau,bukan,gabung kondisi,boolean,syarat',
     text: '{{and}} benar kalau semuanya benar, {{or}} benar kalau salah satunya aja benar, {{not}} membalik {{True}} jadi {{False}} dan sebaliknya.',
-    analogy: 'syarat masuk kelas: harus punya kartu AND daftar bulan ini. Ada OR buat "atau udah bayar dulu".',
+    analogy:
+      'syarat masuk kelas: harus punya kartu AND daftar bulan ini. Ada OR buat "atau udah bayar dulu".',
     ex: [
       {
         t: 'And, or, not',
@@ -201,7 +210,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Ulangi kode tanpa nulis ulang',
     kw: 'for,while,loop,perulangan,range,ulang,iterasi,bolak-balik',
     text: '{{for}} ngulang blok kode buat tiap item, {{range(n)}} nghasilin angka dari 0 sampai n-1. {{while}} ngulang selama kondisinya masih bener.',
-    analogy: 'nyapu lantai: kamu bolak-balik sampai nggak ada debu lagi. Bedanya, program kamu bolak-balik sampai kondisinya berhenti.',
+    analogy:
+      'nyapu lantai: kamu bolak-balik sampai nggak ada debu lagi. Bedanya, program kamu bolak-balik sampai kondisinya berhenti.',
     ex: [
       {
         t: '{{for}} plus {{range}}',
@@ -220,7 +230,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Simpan banyak nilai dalam satu daftar',
     kw: 'list,daftar,array,append,len,index,isi,urutan,playlist',
     text: 'List itu daftar nilai di dalam kurung siku. Nomor urutannya (index) mulai dari 0, bukan 1. {{append}} nambah item di belakang, {{len}} ngasih jumlah item.',
-    analogy: 'list itu playlist lagu: ada nomor urut, dan kamu bisa nambah lagu baru di paling akhir.',
+    analogy:
+      'list itu playlist lagu: ada nomor urut, dan kamu bisa nambah lagu baru di paling akhir.',
     ex: [
       {
         t: 'Bikin list dan main-main',
@@ -235,7 +246,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'append, remove, pop, sort',
     kw: 'list,method,append,remove,pop,sort,insert,hapus,urutkan,tambah,reverse,rapi',
     text: 'List punya banyak method bawaan. {{append}} nambah item di belakang, {{remove}} hapus item berdasarkan nilainya, {{pop}} ambil sekaligus hapus (default yang terakhir), dan {{sort}} ngurutin isinya.',
-    analogy: 'method list itu tombol di rak kertas: ada tombol tambah, ambil, dan rapihin berdasar abjad.',
+    analogy:
+      'method list itu tombol di rak kertas: ada tombol tambah, ambil, dan rapihin berdasar abjad.',
     ex: [
       {
         t: 'Tambah, hapus, ambil',
@@ -254,7 +266,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Dua koleksi data lainnya',
     kw: 'tuple,set,himpunan,unik,tidak bisa diubah,immutable,duplikat,koleksi,absen',
     text: 'Tuple mirip list tapi gabisa diubah setelah dibikin (pakai kurung biasa). Set itu kumpulan nilai unik tanpa urutan (pakai kurung kurawal): nilai yang sama otomatis cuma disimpan sekali.',
-    analogy: 'tuple itu tanggal ulang tahun: sudah ya, ga bisa diganti. Set itu daftar hadir: satu nama cuma boleh muncul sekali, urutan nggak penting.',
+    analogy:
+      'tuple itu tanggal ulang tahun: sudah ya, ga bisa diganti. Set itu daftar hadir: satu nama cuma boleh muncul sekali, urutan nggak penting.',
     ex: [
       {
         t: 'Contoh tuple',
@@ -274,7 +287,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Simpen data lengkap satu hal',
     kw: 'dictionary,dict,kamus,kunci,nilai,key,value,pasangan,kurung kurawal,data',
     text: 'Dictionary nyimpen data berpasangan: kunci dan nilainya, ditulis dalam kurung kurawal. Ambil nilainya lewat kuncinya, mirip buka kamus.',
-    analogy: 'dictionary itu kamus: kata kunci di kiri, artinya di kanan. Mau cek "umur" tinggal buka halaman itu.',
+    analogy:
+      'dictionary itu kamus: kata kunci di kiri, artinya di kanan. Mau cek "umur" tinggal buka halaman itu.',
     ex: [
       {
         t: 'Simpen data, terus baca lagi',
@@ -289,7 +303,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'keys, values, items, get',
     kw: 'dictionary,dict,method,keys,values,items,get,kunci,nilai,kamus,baca',
     text: '{{keys()}} ngasih semua kunci, {{values()}} semua nilai, dan {{items()}} pasangan kunci dan nilainya (enak dipakai di {{for}}). {{get()}} ambil nilai tanpa error kalau kuncinya ternyata nggak ada.',
-    analogy: '{{get()}} itu nanya "nama kamu siapa?" yang kalau dijawab "ga ada" dia nggak panik, dia punya jawaban cadangan.',
+    analogy:
+      '{{get()}} itu nanya "nama kamu siapa?" yang kalau dijawab "ga ada" dia nggak panik, dia punya jawaban cadangan.',
     ex: [
       {
         t: 'Baca semua isi dictionary',
@@ -327,7 +342,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Memberi bahan ke fungsi',
     kw: 'parameter,argument,argumen,default,keyword,fungsi,kirim,bahan,pesan',
     text: 'Parameter itu nama bahan yang diminta fungsi (ditulis di kurung pas bikin). Argument itu nilai sungguhan yang kamu kirim waktu manggil. Parameter boleh ada nilai bawaan, argument boleh dikirim lewat namanya.',
-    analogy: 'pesan makanan: parameter itu pesanannya ("nasi goreng"), argument itu isi pesanannya ("level 3, pedas").',
+    analogy:
+      'pesan makanan: parameter itu pesanannya ("nasi goreng"), argument itu isi pesanannya ("level 3, pedas").',
     ex: [
       {
         t: 'Parameter yang punya nilai bawaan',
@@ -346,7 +362,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Balikin hasil supaya bisa dipakai lagi',
     kw: 'return,kembalikan,hasil,none,nilai balik,fungsi,balik,kembang',
     text: '{{print}} cuma nampilin, {{return}} ngirim hasil keluar dari fungsi biar bisa disimpan atau dipakai lagi. Begitu {{return}} jalan, fungsi langsung berhenti. Fungsi tanpa {{return}} ngasih {{None}} (artinya: nggak ada nilai).',
-    analogy: 'return itu kasir yang ngasih balik kembalian pas bayar: tanpa itu, belanjaan kamu cuma "dibeli", nggak sampai tangan.',
+    analogy:
+      'return itu kasir yang ngasih balik kembalian pas bayar: tanpa itu, belanjaan kamu cuma "dibeli", nggak sampai tangan.',
     ex: [
       {
         t: 'Fungsi yang ngasih nilai',
@@ -370,7 +387,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Di mana variabel bisa dipakai',
     kw: 'scope,lokal,global,local,variabel,jangkauan,global keyword,papan pengumuman',
     text: 'Variabel yang dibikin di dalam fungsi cuma hidup di fungsi itu (lokal). Variabel di luar semua fungsi bersifat global dan bisa dibaca dari mana aja. Kalau fungsi perlu MENGUBAH variabel global, tulis {{global}} di dalamnya.',
-    analogy: 'variabel lokal itu nota di dalam dompet yang kamu pegang: orang lain nggak bisa lihat. Yang global itu papan pengumuman kelas.',
+    analogy:
+      'variabel lokal itu nota di dalam dompet yang kamu pegang: orang lain nggak bisa lihat. Yang global itu papan pengumuman kelas.',
     ex: [
       {
         t: 'Lokal vs global',
@@ -395,7 +413,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Tangani error tanpa program mati',
     kw: 'try,except,finally,error,exception,tangkap,valueerror,zerodivisionerror,raise,jaring pengaman',
     text: 'Kalau satu baris bikin error, program langsung berhenti. Dengan {{try}} dan {{except}}, kamu nyoba kode yang berisiko sambil siapin rencana cadangan. {{finally}} selalu jalan di akhir, berhasil atau nggak.',
-    analogy: 'try-except itu jaring pengaman buat main seluncur: kalau jatuh, masih ada yang nyelametin sebelum PROGRAM mati total.',
+    analogy:
+      'try-except itu jaring pengaman buat main seluncur: kalau jatuh, masih ada yang nyelametin sebelum PROGRAM mati total.',
     ex: [
       {
         t: 'Tangkap error pakai try-except',
@@ -416,7 +435,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Pakai kode yang udah ditulis orang lain',
     kw: 'module,import,from,math,random,library,pustaka,paket,lemari alat',
     text: 'Module itu file berisi kode siap pakai. {{import}} nyambutnya ke programmu, lalu kamu manggil isinya lewat {{nama.module}}. Python udah punya banyak module bawaan, misalnya {{math}} buat hitungan dan {{random}} buat angka acak.',
-    analogy: 'module itu lemari alat: kamu nggak bikin obeng sendiri, tinggal ambil yang udah ada di lemari.',
+    analogy:
+      'module itu lemari alat: kamu nggak bikin obeng sendiri, tinggal ambil yang udah ada di lemari.',
     ex: [
       {
         t: 'Isi module math',
@@ -436,7 +456,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Bikin teks rapi: huruf besar, huruf kecil, buang spasi',
     kw: 'string method,upper,lower,strip,title,capitalize,replace,trim,spasi,huruf besar,huruf kecil,rapi,bersih,case',
     text: 'Teks di Python punya banyak method buat ngolah isinya. {{upper()}} jadi huruf besar semua, {{lower()}} huruf kecil semua, {{title()}} huruf awal tiap kata jadi besar, {{strip()}} buang spasi kosong di awal dan akhir, dan {{replace()}} ganti potongan teks. Semua method string nggak mengubah aslinya, tapi ngasih string baru, jadi hasilnya harus kamu simpan atau cetak.',
-    analogy: 'kayak ngetik ulang di keyboard sambil tahan shift: teks aslinya tetap nempel di kertas, kamu cuma nulis versi barunya.',
+    analogy:
+      'kayak ngetik ulang di keyboard sambil tahan shift: teks aslinya tetap nempel di kertas, kamu cuma nulis versi barunya.',
     ex: [
       {
         t: 'Ubah huruf',
@@ -476,7 +497,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Tampilan angka rapi pakai format spec di f-string',
     kw: 'format,ribuan,thousands,desimal,format spec,perataan,ratakan,kolom,placeholder,kurung kurawal,dua digit,f-string',
     text: 'f-string bisa dikasih instruksi format di dalam kurung kurawal, ditulis setelah tanda titik dua. Contoh: {{f"{harga:,}"}} buat pemisah ribuan, {{f"{nilai:.2f}"}} buat dua digit di belakang koma, {{f"{nama:>10}"}} buat rata kanan, dan {{f"{nama:<10}"}} buat rata kiri. Instruksi bisa digabung, misalnya {{f"{nilai:,.2f}"}} buat ribuan sekaligus dua desimal.',
-    analogy: 'kayak ngeprint struk: angkanya nggak berubah, tapi merapihin tampilan biar enak dibaca.',
+    analogy:
+      'kayak ngeprint struk: angkanya nggak berubah, tapi merapihin tampilan biar enak dibaca.',
     ex: [
       {
         t: 'Pemisah ribuan',
@@ -500,7 +522,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Bulatkan angka, plus ceil, floor, dan abs',
     kw: 'round,pembulatan,membulatkan,bulat,ceil,floor,abs,nilai mutlak,desimal,genap,bulat ke atas,bulat ke bawah',
     text: '{{round()}} membulatkan angka ke bilangan bulat terdekat, dan bisa diberi jumlah digit: {{round(3.14159, 2)}} hasilnya 3.14. Perhatiin, {{round()}} membulatkan ke angka genap kalau persis di tengah, jadi {{round(2.5)}} = 2 dan {{round(3.5)}} = 4. Kalau mau pasti ke atas atau ke bawah, pakai {{math.ceil()}} dan {{math.floor()}}, sedangkan {{abs()}} mengubah angka jadi nilai mutlak (nggak ada tanda minus).',
-    analogy: 'kayak nyusun dompet: sisa receh dibulatkan biar enak dihitung, dan jumlah uangnya selalu positif.',
+    analogy:
+      'kayak nyusun dompet: sisa receh dibulatkan biar enak dihitung, dan jumlah uangnya selalu positif.',
     ex: [
       {
         t: 'Membulatkan angka',
@@ -524,7 +547,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'sum, min, max, sorted, any, all',
     kw: 'sum,min,max,sorted,any,all,bawaan,builtin,fungsi bawaan,agregat,sort,filter,terbesar,terkecil,jumlah,rata rata',
     text: 'Python punya banyak fungsi bawaan yang bisa langsung dipanggil tanpa import. Yang paling sering kepake: {{sum()}} menjumlahkan isi list, {{min()}} dan {{max()}} cari yang terkecil dan terbesar, {{sorted()}} ngasih list baru yang udah keurutan tanpa mengubah list aslinya, {{any()}} bernilai True kalau ada satu saja isinya benar, dan {{all()}} True kalau semuanya benar. {{len()}} buat ngitung jumlah item sudah kamu kenal.',
-    analogy: 'kayak perkakas di laci kerja: udah tersedia, tinggal ambil, nggak perlu bikin sendiri.',
+    analogy:
+      'kayak perkakas di laci kerja: udah tersedia, tinggal ambil, nggak perlu bikin sendiri.',
     ex: [
       {
         t: 'Ringkasan angka',
@@ -548,7 +572,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Program yang nanya lalu ngerespon',
     kw: 'proyek,latihan,interaktif,input,sapa,f-string,ktp,umur,bot,ngobrol',
     text: 'Ini program interaktif pertamamu. Kita build selangkah demi selangkah, pakai {{input()}}, {{int()}}, f-string, dan {{if}} yang udah kamu pelajari.',
-    analogy: 'kamu bikin bot chat pertama: dia nanya dulu, baru jawab. Sama persis kayak ngobrol sama orang.',
+    analogy:
+      'kamu bikin bot chat pertama: dia nanya dulu, baru jawab. Sama persis kayak ngobrol sama orang.',
     ex: [
       {
         t: 'Langkah 1: nanya nama dulu',
@@ -572,7 +597,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Terima dua angka dan satu operator',
     kw: 'proyek,latihan,kalkulator,hitung,input,float,if,elif,try,except,hitung manual',
     text: 'Kita bikin kalkulator yang nerima dua angka dan satu operator. Kamu bakal ngegabungin {{input()}}, {{float()}}, {{if}} / {{elif}}, lalu bikinnya tahan salah ketik dengan {{try}} dan {{except}}.',
-    analogy: 'kalkulator HP tapi versinya kamu nulis sendiri: angka, tanda, sama hasil. Bedanya, kalkulator kamu nggak mau crash pas kamu ketik "abc".',
+    analogy:
+      'kalkulator HP tapi versinya kamu nulis sendiri: angka, tanda, sama hasil. Bedanya, kalkulator kamu nggak mau crash pas kamu ketik "abc".',
     ex: [
       {
         t: 'Langkah 1: kalkulator paling simpel',
@@ -593,7 +619,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Game dengan tebakan dan petunjuk',
     kw: 'proyek,latihan,game,tebak angka,random,while,break,input,perulangan,rahasia',
     text: 'Komputer milih angka rahasia, kamu tebak sampai benar. Proyek ini pakai {{random}}, {{while}}, {{break}}, dan perbandingan yang udah kamu pelajari.',
-    analogy: 'kamu bikin game arisan di kelas: semua orang nebak, komputer ngasih petunjuk "lebih besar" atau "lebih kecil" sampai ada yang jackpot.',
+    analogy:
+      'kamu bikin game arisan di kelas: semua orang nebak, komputer ngasih petunjuk "lebih besar" atau "lebih kecil" sampai ada yang jackpot.',
     ex: [
       {
         t: 'Langkah 1: game simpel',
@@ -614,7 +641,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Olah banyak angka sekaligus',
     kw: 'proyek,latihan,rata-rata,nilai,list,fungsi,sum,len,max,min,while,rekap',
     text: 'Kita hitung rata-rata, nilai tertinggi, dan nilai terendah dari sekumpulan angka. Proyek ini nggabungin list, fungsi, {{return}}, dan perulangan.',
-    analogy: 'kamu mau rekap nilai ujian sekelas: totalnya, rata-ratanya, siapa yang paling tinggi. Nah, program yang ngitung itu.',
+    analogy:
+      'kamu mau rekap nilai ujian sekelas: totalnya, rata-ratanya, siapa yang paling tinggi. Nah, program yang ngitung itu.',
     ex: [
       {
         t: 'Langkah 1: fungsi buat list yang udah ada',
@@ -635,7 +663,8 @@ export const PY_LESSONS: RawLesson[] = [
     desc: 'Program menu yang jalan terus',
     kw: 'proyek,latihan,todo,daftar tugas,menu,list,append,remove,while,enumerate,catatan',
     text: 'Program berbasis menu yang jalan terus sampai kamu pilih keluar. Kamu bakal pake list, {{append}}, {{pop}}, {{while}}, dan {{enumerate}} buat memberi nomor.',
-    analogy: 'kamu bikin aplikasi catatan sendiri di terminal: menu di depan, daftar tugas di belakang, tinggal pilih mau nambah apa.',
+    analogy:
+      'kamu bikin aplikasi catatan sendiri di terminal: menu di depan, daftar tugas di belakang, tinggal pilih mau nambah apa.',
     ex: [
       {
         t: 'Daftar tugas plus menu',

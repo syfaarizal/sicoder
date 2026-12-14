@@ -1,10 +1,12 @@
 const { chromium } = require('playwright');
+const fs = require('fs');
 const path = require('path');
 
 const BASE = 'http://localhost:3000';
 const OUT = path.resolve('shots/verify');
 
 (async () => {
+  fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   const p = await browser.newPage({ viewport: { width: 1280, height: 1400 } });
   const errs = [];
@@ -59,6 +61,11 @@ const OUT = path.resolve('shots/verify');
   // Quiz: lanjut ke soal berikutnya dan cek skor.
   await p.goto(BASE + '/quiz/web-css', { waitUntil: 'networkidle' });
   await p.waitForTimeout(600);
+  const mulai = p.getByRole('button', { name: /Mulai quiz|Lanjutkan quiz|Lihat hasil/ });
+  if (await mulai.count()) {
+    await mulai.first().click();
+    await p.waitForTimeout(500);
+  }
   const opts = p.locator('.mx-option');
   console.log('opsi quiz web-css:', await opts.count());
   await opts.first().click();

@@ -1,187 +1,400 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import ModuleShell from '@/components/ui/ModuleShell';
-import { QUIZ_PASS_PCT, type QuizPack, type QuizQuestion } from '@/lib/quiz';
+import {
+  DIFFICULTIES,
+  DIFFICULTY_LABEL,
+  QUIZ_PASS_PCT,
+  attemptSize,
+  pickAttempt,
+  resultOf,
+  type QuizPack,
+  type QuizQuestion,
+} from '@/lib/quiz';
 import { useQuiz } from '@/lib/useQuiz';
 
-const KIND_LABEL: Record<QuizQuestion['kind'], string> = {
-  output: 'Tebak output',
-  bug: 'Cari bug',
-  concept: 'Konsep',
-};
+type Phase = 'intro' | 'play' | 'result';
+
+function Crumb({ items }: { items: { label: string; href?: string }[] }) {
+  return (
+    <nav className="mx-crumb" aria-label="Breadcrumb">
+      {items.map((item, i) => (
+        <span key={item.label}>
+          {i > 0 && <span aria-hidden> › </span>}
+          {item.href ? (
+            <Link href={item.href}>{item.label}</Link>
+          ) : (
+            <span aria-current="page">{item.label}</span>
+          )}
+        </span>
+      ))}
+    </nav>
+  );
+}
 
 export default function QuizRunner({ pack }: { pack: QuizPack }) {
-  const { answers, attempts, ready, setAnswer, restart, ensureAttempt } = useQuiz();
-  const [index, setIndex] = useState(0);
+  const { ready, answers, attempts, answer, startAttempt } = useQuiz();
+  const [phase, setPhase] = useState<Phase>('intro');
+  const [cursor, setCursor] = useState(0);
+  const synced = useRef(false);
 
-  const attempt = attempts[pack.id];
-  const packAnswers = answers[pack.id] ?? {};
+  const attemptIds = attempts[pack.id];
+  const mine = answers[pack.id] ?? {};
 
-  // Paket yang belum punya percobaan dapat soal acak baru. Menunggu `ready`
-  // supaya attempt lama di localStorage tidak tertimpa saat state belum hydrate.
+  const questions = useMemo(() => {
+    const byId = new Map(pack.questions.map((q) => [q.id, q]));
+    return (attemptIds ?? []).flatMap((id) => {
+      const q = byId.get(id);
+      return q ? [q] : [];
+    });
+  }, [attemptIds, pack]);
+
+  const done = questions.length > 0 && questions.every((q) => mine[q.id] !== undefined);
+  const firstOpen = Math.max(
+    0,
+    questions.findIndex((q) => mine[q.id] === undefined),
+  );
+
+  // Setelah data lokal terbaca, buka hasil kalau percobaan terakhir sudah selesai.
   useEffect(() => {
-    if (!ready) return;
-    ensureAttempt(pack);
-  }, [ready, pack, ensureAttempt]);
+    if (!ready || synced.current) return;
+    synced.current = true;
+    if (done) setPhase('result');
+  }, [ready, done]);
 
-  if (!attempt || !attempt.length) {
+  function begin(ids: string[]) {
+    startAttempt(pack.id, ids);
+    setCursor(0);
+    setPhase('play');
+  }
+
+  function primary() {
+    if (done) return setPhase('result');
+    if (questions.length > 0) {
+      setCursor(firstOpen);
+      return setPhase('play');
+    }
+    begin(pickAttempt(pack));
+  }
+
+  const crumb = [
+    { label: 'Quiz', href: '/quiz' },
+    { label: pack.title, href: phase === 'intro' ? undefined : `/quiz/${pack.id}` },
+    ...(phase === 'intro' ? [] : [{ label: phase === 'play' ? 'Mengerjakan' : 'Hasil' }]),
+  ];
+
+  if (!ready) {
     return (
-      <ModuleShell wrap="mx-main">
-        <div style={{ width: '100%', maxWidth: 760, margin: '0 auto' }}>
-          <span className="mx-muted">Menyiapkan soal…</span>
-        </div>
+      <ModuleShell wrap="mx-quiz-wrap">
+        <Crumb items={crumb} />
+        <h1 className="mx-quiz-title">{pack.title}</h1>
       </ModuleShell>
     );
   }
 
-  const total = attempt.length;
-  const current = Math.min(index, total - 1);
+  return (
+    <ModuleShell wrap="mx-quiz-wrap">
+      <Crumb items={crumb} />
+      {phase === 'intro' && (
+        <Intro
+          pack={pack}
+          hasAttempt={questions.length > 0}
+          done={done}
+          onPrimary={primary}
+          onFresh={() => begin(pickAttempt(pack))}
+        />
+      )}
+      {phase === 'play' && questions.length > 0 && (
+        <Play
+          questions={questions}
+          chosen={mine}
+          cursor={cursor}
+          onAnswer={(q, choice) => answer(pack.id, q.id, choice)}
+          onNext={() =>
+            cursor + 1 < questions.length ? setCursor(cursor + 1) : setPhase('result')
+          }
+        />
+      )}
+      {phase === 'result' && questions.length > 0 && (
+        <Result
+          pack={pack}
+          ids={questions.map((q) => q.id)}
+          chosen={mine}
+          onRetry={begin}
+          onIntro={() => setPhase('intro')}
+        />
+      )}
+    </ModuleShell>
+  );
+}
 
-  // `attempt` memetakan posisi tampil -> indeks soal asli.
-  const questionIndex = attempt[current];
-  const question = pack.questions[questionIndex];
-  const picked = packAnswers[questionIndex] ?? null;
-  const answered = picked !== null;
+function Intro({
+  pack,
+  hasAttempt,
+  done,
+  onPrimary,
+  onFresh,
+}: {
+  pack: QuizPack;
+  hasAttempt: boolean;
+  done: boolean;
+  onPrimary: () => void;
+  onFresh: () => void;
+}) {
+  const size = attemptSize(pack);
+  return (
+    <>
+      <h1 className="mx-quiz-title">
+        {pack.title === 'Mastery Quiz' ? 'Mastery Quiz' : `Quiz ${pack.title}`}
+      </h1>
+      <p className="mx-quiz-lead">
+        {pack.lesson ? (
+          <>
+            Cek yang sudah kamu pelajari di pelajaran{' '}
+            <Link href={pack.lesson.href}>{pack.lesson.title}</Link>.{' '}
+          </>
+        ) : (
+          'Soal dari semua topik. '
+        )}
+        Setiap soal menjelaskan jawabannya, jadi jawaban yang salah pun tetap mengajarkan sesuatu.
+      </p>
+      <div className="mx-card mx-card-pad">
+        <div className="mx-intro-meta">
+          <span>≡ {size} soal, acak tiap percobaan</span>
+          <span>◷ Sekitar {Math.round(size * 0.8)} menit</span>
+          <span>✓ Umpan balik langsung</span>
+        </div>
+        <div className="mx-btn-row">
+          <button type="button" className="mx-btn" onClick={onPrimary}>
+            {done ? 'Lihat hasil' : hasAttempt ? 'Lanjutkan quiz' : 'Mulai quiz'}
+          </button>
+          {(done || hasAttempt) && (
+            <button type="button" className="mx-btn mx-btn-ghost" onClick={onFresh}>
+              Mulai dari awal
+            </button>
+          )}
+        </div>
+      </div>
+      {pack.covers.length > 0 && (
+        <>
+          <h2 className="mx-h2">Yang dibahas</h2>
+          <ul className="mx-covers">
+            {pack.covers.map((c) => (
+              <li key={c.label}>
+                <Link href={c.href}>{c.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
 
-  const answeredCount = attempt.filter((q) => packAnswers[q] !== undefined).length;
-  const correctCount = attempt.filter((q) => packAnswers[q] === pack.questions[q].answer).length;
-  const done = answeredCount === total;
-  const pct = total ? Math.round((correctCount / total) * 100) : 0;
-  const passed = pct >= QUIZ_PASS_PCT;
-
-  const choose = (i: number) => {
-    if (answered) return;
-    setAnswer(pack.id, questionIndex, i);
-  };
-
-  const next = () => setIndex((i) => Math.min(i + 1, total - 1));
-
-  /** Percobaan baru: jawaban lama dibuang dan soal diacak ulang. */
-  const retry = () => {
-    restart(pack);
-    setIndex(0);
-  };
+function Play({
+  questions,
+  chosen,
+  cursor,
+  onAnswer,
+  onNext,
+}: {
+  questions: QuizQuestion[];
+  chosen: Record<string, number>;
+  cursor: number;
+  onAnswer: (q: QuizQuestion, choice: number) => void;
+  onNext: () => void;
+}) {
+  const q = questions[cursor];
+  const picked = chosen[q.id];
+  const locked = picked !== undefined;
+  const correctCount = questions.filter((x) => chosen[x.id] === x.answer).length;
+  const last = cursor + 1 === questions.length;
 
   return (
-    <ModuleShell wrap="mx-main">
-      <Link href="/quiz">← Semua quiz</Link>
-
-      <div
-        style={{
-          width: '100%',
-          maxWidth: 760,
-          margin: '0 auto',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 18,
-        }}
-      >
-        <div className="mx-muted" style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span>
-            {pack.title} · Soal {current + 1} dari {total}
-          </span>
-          <span>
-            {correctCount} dari {total} benar
-          </span>
-        </div>
-
-        <div className="mx-steps" aria-hidden="true">
-          {attempt.map((qIndex, pos) => (
+    <>
+      <div className="mx-q-meta">
+        <span>
+          Soal {cursor + 1} dari {questions.length}
+        </span>
+        <span>Benar {correctCount}</span>
+      </div>
+      <div className="mx-steps" aria-hidden>
+        {questions.map((x, i) => {
+          const done = chosen[x.id] !== undefined;
+          return (
             <span
-              key={qIndex}
+              key={x.id}
               className="mx-step"
-              data-done={packAnswers[qIndex] !== undefined}
-              data-correct={packAnswers[qIndex] === pack.questions[qIndex].answer}
-              data-current={pos === current}
+              data-done={done}
+              data-correct={done ? chosen[x.id] === x.answer : undefined}
+              data-current={i === cursor}
             />
-          ))}
+          );
+        })}
+      </div>
+      <span className="mx-kicker">
+        {q.kind} · {DIFFICULTY_LABEL[q.difficulty]}
+      </span>
+      <h1 className="mx-q-title">{q.prompt}</h1>
+      {q.code && <pre className="mx-code">{q.code}</pre>}
+      <div className="mx-q-options" role="group" aria-label="Pilihan jawaban">
+        {q.options.map((opt, i) => {
+          const state = !locked
+            ? undefined
+            : i === q.answer
+              ? 'correct'
+              : i === picked
+                ? 'wrong'
+                : undefined;
+          return (
+            <button
+              key={opt}
+              type="button"
+              className="mx-option"
+              data-state={state}
+              disabled={locked}
+              aria-pressed={i === picked}
+              onClick={() => onAnswer(q, i)}
+            >
+              <span>{opt}</span>
+              <span className="mx-option-flag">
+                {state === 'correct' ? '✓ Benar' : state === 'wrong' ? '✗ Jawabanmu' : ''}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div aria-live="polite">
+        {locked && (
+          <div className="mx-card mx-explain" data-correct={picked === q.answer}>
+            <h3 className="mx-h3">{picked === q.answer ? 'Tepat!' : 'Belum tepat'}</h3>
+            <p className="mx-muted">{q.explanation}</p>
+            {q.review && <Link href={q.review.href}>Baca bagian {q.review.label}</Link>}
+          </div>
+        )}
+      </div>
+      <div className="mx-btn-row mx-btn-row-end">
+        <button type="button" className="mx-btn" disabled={!locked} onClick={onNext}>
+          {last ? 'Lihat hasil' : 'Soal berikutnya'}
+        </button>
+      </div>
+    </>
+  );
+}
+
+function Result({
+  pack,
+  ids,
+  chosen,
+  onRetry,
+  onIntro,
+}: {
+  pack: QuizPack;
+  ids: string[];
+  chosen: Record<string, number>;
+  onRetry: (ids: string[]) => void;
+  onIntro: () => void;
+}) {
+  const r = resultOf(pack, chosen, ids);
+  const wrongIds = r.questions.filter((x) => !x.correct).map((x) => x.question.id);
+  return (
+    <>
+      <h1 className="mx-quiz-title">Hasil Quiz</h1>
+      <div className="mx-card mx-card-pad mx-quiz-result" data-pass={r.passed}>
+        <div className="mx-result-head">
+          <div
+            className="mx-ring"
+            style={{ '--p': r.pct } as CSSProperties}
+            role="img"
+            aria-label={`Skor ${r.pct} persen`}
+          >
+            <span>{r.pct}%</span>
+          </div>
+          <div>
+            <h2 className="mx-h2">
+              {r.correct} dari {r.total} benar
+            </h2>
+            <p className="mx-muted">
+              {r.passed
+                ? 'Kamu lulus. Lanjut ke pelajaran berikutnya atau coba soal baru.'
+                : `Belum mencapai batas lulus ${QUIZ_PASS_PCT}%. Baca ulang bagian di bawah, lalu coba lagi.`}
+            </p>
+          </div>
         </div>
 
-        <span className="mx-kicker">{KIND_LABEL[question.kind]}</span>
-        <h1 className="mx-h2" style={{ fontSize: 28 }}>
-          {question.prompt}
-        </h1>
-
-        {question.code && <pre className="mx-code-inline">{question.code}</pre>}
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {question.options.map((opt, i) => {
-            let state: 'correct' | 'wrong' | undefined;
-            if (answered) {
-              if (i === question.answer) state = 'correct';
-              else if (i === picked) state = 'wrong';
-            }
+        <div className="mx-card mx-inset">
+          <h3 className="mx-h3">Per tingkat kesulitan</h3>
+          {DIFFICULTIES.filter((d) => r.byDifficulty[d].total > 0).map((d) => {
+            const { correct, total } = r.byDifficulty[d];
             return (
-              <button
-                key={i}
-                type="button"
-                className="mx-option"
-                data-state={state}
-                disabled={answered}
-                onClick={() => choose(i)}
-              >
-                <span>{opt}</span>
-                <span className="mx-option-flag">
-                  {state === 'correct' ? '✓ Benar' : state === 'wrong' ? '✗ Jawabanmu' : ''}
-                </span>
-              </button>
+              <div className="mx-diff-row" key={d} data-level={d}>
+                <span>{DIFFICULTY_LABEL[d]}</span>
+                <div className="mx-progress">
+                  <i style={{ width: `${(correct / total) * 100}%` }} />
+                </div>
+                <b>
+                  {correct}/{total}
+                </b>
+              </div>
             );
           })}
         </div>
 
-        {answered && (
-          <div className="mx-card" style={{ borderColor: 'var(--ok-line)' }}>
-            <h3 className="mx-h3">Penjelasan</h3>
-            <p className="mx-muted">{question.explain}</p>
+        {r.review.length > 0 && (
+          <div className="mx-card mx-review">
+            <h3 className="mx-h3">Bagian yang perlu diulang</h3>
+            <ul>
+              {r.review.map((x) => (
+                <li key={x.label}>
+                  <Link href={x.href}>{x.label}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 
-        {done ? (
-          <div className="mx-card mx-quiz-result" data-pass={passed}>
-            <span className="mx-kicker">Hasil</span>
-            <h3 className="mx-h3">{passed ? 'Lulus!' : 'Belum lulus'}</h3>
-            <p className="mx-muted">
-              {correctCount} dari {total} soal benar ({pct}%).{' '}
-              {passed
-                ? 'Kerja bagus, lanjutkan ke topik berikutnya.'
-                : `Butuh ${QUIZ_PASS_PCT}% untuk lulus — coba lagi dengan soal baru.`}
-            </p>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-              <button type="button" className="mx-btn mx-btn-ghost" onClick={retry}>
-                Ulangi dengan soal baru
-              </button>
-              <Link className="mx-btn" href="/quiz">
-                Lihat semua quiz
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <div
-            style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center' }}
+        <div className="mx-btn-row">
+          {wrongIds.length > 0 && (
+            <button type="button" className="mx-btn" onClick={() => onRetry(wrongIds)}>
+              Ulangi yang salah ({wrongIds.length})
+            </button>
+          )}
+          <button
+            type="button"
+            className="mx-btn mx-btn-ghost"
+            onClick={() => onRetry(pickAttempt(pack))}
           >
-            {answeredCount > 0 && (
-              <button type="button" className="mx-btn mx-btn-ghost" onClick={retry}>
-                Ulangi dengan soal baru
-              </button>
-            )}
-            {current > 0 && (
-              <button type="button" className="mx-btn mx-btn-ghost" onClick={() => setIndex(0)}>
-                Kembali ke awal
-              </button>
-            )}
-            {current === total - 1 ? (
-              <button type="button" className="mx-btn" disabled>
-                Jawab dulu
-              </button>
-            ) : (
-              <button type="button" className="mx-btn" disabled={!answered} onClick={next}>
-                Soal berikutnya
-              </button>
-            )}
-          </div>
-        )}
+            Soal baru
+          </button>
+          {pack.lesson ? (
+            <Link className="mx-btn mx-btn-ghost" href={pack.lesson.href}>
+              Tinjau pelajaran
+            </Link>
+          ) : (
+            <button type="button" className="mx-btn mx-btn-ghost" onClick={onIntro}>
+              Kembali ke intro
+            </button>
+          )}
+        </div>
+
+        <h2 className="mx-h3">Jawabanmu</h2>
+        <ol className="mx-answers">
+          {r.questions.map(({ question, correct }) => (
+            <li key={question.id} className="mx-answer-row">
+              <span
+                className="mx-answer-dot"
+                data-ok={correct}
+                aria-label={correct ? 'Benar' : 'Salah'}
+              >
+                {correct ? '✓' : '✗'}
+              </span>
+              <span className="mx-answer-text">{question.prompt}</span>
+              <span className="mx-answer-kind">{question.kind}</span>
+            </li>
+          ))}
+        </ol>
       </div>
-    </ModuleShell>
+    </>
   );
 }

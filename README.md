@@ -15,19 +15,20 @@ npm run format   # Prettier untuk seluruh project
 
 ## Rute
 
-| Rute                | Isi                                                                     |
-| ------------------- | ----------------------------------------------------------------------- |
-| `/`                 | Landing: pilih Web / Python, ringkasan modul, roadmap, langkah belajar  |
-| `/materi`           | Katalog materi + isi topik (bisa dicari, ada sidebar, progress per bab) |
-| `/modul/[slug]`     | Detail modul: `python` atau `web`                                       |
-| `/roadmap`          | Peta jalur belajar: Python Developer, Web Developer, Product Builder    |
-| `/quiz`             | Daftar paket soal                                                       |
-| `/quiz/[id]`        | _runner quiz_ (mis. `python-variabel`, `web-js`)                        |
-| `/challenge`        | Daftar tantangan ngoding                                                |
-| `/challenge/[id]`   | _runner challenge_ (mis. `c-sum`, `c-todo`)                             |
-| `/workspace/web`    | Workspace Web: tab HTML/CSS/JS, preview sandbox                         |
-| `/workspace/python` | Workspace Python: editor + terminal Pyodide                             |
-| `/about`            | Tentang SICODER + FAQ                                                   |
+| Rute                    | Isi                                                                     |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `/`                     | Landing: pilih Web / Python, ringkasan modul, roadmap, langkah belajar  |
+| `/materi`               | Katalog materi + isi topik (bisa dicari, ada sidebar, progress per bab) |
+| `/modul/[slug]`         | Detail modul: `python` atau `web`                                       |
+| `/modul/[slug]/[topic]` | Halaman topik: daftar pelajaran + link ke quiz topik tersebut           |
+| `/roadmap`              | Peta jalur belajar: Python Developer, Web Developer, Product Builder    |
+| `/quiz`                 | Daftar paket soal                                                       |
+| `/quiz/[id]`            | _runner quiz_ (mis. `python-variabel`, `web-js`)                        |
+| `/challenge`            | Daftar tantangan ngoding                                                |
+| `/challenge/[id]`       | _runner challenge_ (mis. `c-sum`, `c-todo`)                             |
+| `/workspace/web`        | Workspace Web: tab HTML/CSS/JS, preview sandbox                         |
+| `/workspace/python`     | Workspace Python: editor + terminal Pyodide                             |
+| `/about`                | Tentang SICODER + FAQ                                                   |
 
 Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani sebagai file statis.
 
@@ -40,6 +41,7 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | `app/page.tsx`                                           | Landing page                                                                                            |
 | `app/materi/page.tsx`                                    | Halaman materi: daftar per kategori, pencarian, isi topik                                               |
 | `app/modul/[slug]/page.tsx`                              | Detail modul (`python`, `web`)                                                                          |
+| `app/modul/[slug]/[topic]/page.tsx`                      | Halaman topik: daftar pelajaran di topik + link ke quiz-nya                                             |
 | `app/roadmap/page.tsx`                                   | Timeline jalur belajar                                                                                  |
 | `app/quiz/page.tsx`, `app/quiz/[id]/page.tsx`            | Katalog & runner quiz                                                                                   |
 | `app/challenge/page.tsx`, `app/challenge/[id]/page.tsx`  | Katalog & runner challenge                                                                              |
@@ -66,22 +68,26 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 
 ### Pustaka
 
-| Path                     | Isi                                                                                          |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| `lib/content.ts`         | Materi Web (52 topik) + helper `mk(...)`, kategori, urutan, pencarian                        |
-| `lib/content-python.ts`  | Materi Python (32 topik), kategori, urutan, baris "Setelah ini kamu bisa"                    |
-| `lib/quiz.ts`            | Bank soal: 6 paket / 60 soal                                                                 |
-| `lib/challenges.ts`      | Tantangan ngoding: 7 challenge / 15 test                                                     |
-| `lib/modules.ts`         | Metadata modul, section quiz, jalur roadmap                                                  |
-| `lib/challengeRunner.ts` | Harness pengujian challenge (Python & Web)                                                   |
-| `lib/pyRunner.ts`        | Runner Python bersama untuk contoh di materi (Web Worker terpisah dari workspace)            |
-| `lib/runner.ts`          | Runtime Web: bangun dokumen sandbox, gabung file tambahan, petakan lokasi error              |
-| `lib/format.ts`          | Prettier di browser (HTML, CSS, JS)                                                          |
-| `lib/ansi.ts`            | Model terminal mini: warna ANSI, clear screen, `\r`                                          |
-| `lib/errors.ts`          | Penjelasan error (Python dan JavaScript) dalam bahasa Indonesia sederhana untuk tab Problems |
-| `lib/themes.ts`          | Daftar tema editor (gelap dan terang), warna toolbar/terminal, pilihan font                  |
-| `lib/usePersistent.ts`   | Hook state di localStorage + definisi pengaturan editor                                      |
-| `lib/progress.ts`        | Topik yang sudah visited + perhitungan progres per bab                                       |
+| Path                       | Isi                                                                                          |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `lib/content.ts`           | Materi Web (52 topik) + helper `mk(...)`, kategori, urutan, pencarian                        |
+| `lib/content-python.ts`    | Materi Python (32 topik), kategori, urutan, baris "Setelah ini kamu bisa"                    |
+| `lib/quiz.ts`              | Skema & utilitas quiz: tipe soal, attempt acak, skor, hasil per tingkat kesulitan            |
+| `lib/quiz-packs.ts`        | Agregator bank soal (menggabungkan Python & Web)                                             |
+| `lib/quiz-packs-python.ts` | Bank soal Python: 3 paket / 46 soal                                                          |
+| `lib/quiz-packs-web.ts`    | Bank soal Web: 3 paket / 45 soal                                                             |
+| `lib/topics.ts`            | Definisi 6 topik modul: pelajaran yang dibahas + paket soal terkait                          |
+| `lib/challenges.ts`        | Tantangan ngoding: 7 challenge / 15 test                                                     |
+| `lib/modules.ts`           | Metadata modul, section quiz, jalur roadmap                                                  |
+| `lib/challengeRunner.ts`   | Harness pengujian challenge (Python & Web)                                                   |
+| `lib/pyRunner.ts`          | Runner Python bersama untuk contoh di materi (Web Worker terpisah dari workspace)            |
+| `lib/runner.ts`            | Runtime Web: bangun dokumen sandbox, gabung file tambahan, petakan lokasi error              |
+| `lib/format.ts`            | Prettier di browser (HTML, CSS, JS)                                                          |
+| `lib/ansi.ts`              | Model terminal mini: warna ANSI, clear screen, `\r`                                          |
+| `lib/errors.ts`            | Penjelasan error (Python dan JavaScript) dalam bahasa Indonesia sederhana untuk tab Problems |
+| `lib/themes.ts`            | Daftar tema editor (gelap dan terang), warna toolbar/terminal, pilihan font                  |
+| `lib/usePersistent.ts`     | Hook state di localStorage + definisi pengaturan editor                                      |
+| `lib/progress.ts`          | Topik yang sudah visited + perhitungan progres per bab                                       |
 
 ### Aset
 
@@ -152,11 +158,13 @@ Materi Python ditulis sebagai objek di `PY_LESSONS` pada `lib/content-python.ts`
 
 ## Quiz
 
-- 6 paket soal, 60 soal total: 3 paket Python (Variabel & Tipe Data, Input & Konversi, If / Else) dan 3 paket Web (HTML, CSS, JavaScript).
-- Jenis soal: **tebak output** dan **konsep**. Tipe **cari bug** sudah didukung di kode (`kind: 'bug'`) tapi belum dipakai — tinggal menambah soal dengan `kind: 'bug'`.
-- Setiap jawaban dicatat di `localStorage` (`sicoder:quiz`), jadi progress kelihatan di katalog dan tidak hilang saat reload.
+- 6 paket soal, 91 soal total: 3 paket Python (Variabel & Tipe Data, Input & Konversi, If / Else) dan 3 paket Web (HTML, CSS, JavaScript).
+- Tiap soal punya jenis (Tebak output / Pilihan ganda / Cari bug), tingkat kesulitan (Mudah/Sedang/Sulit), penjelasan, dan link ke bagian materi yang perlu diulang kalau jawabannya salah.
+- Tiap percobaan mengambil 10 soal acak dari paketnya; lulus kalau skornya minimal 70%.
+- Jawaban dan daftar soal percobaan disimpan di `localStorage` (`sicoder:quiz:v1`), jadi progress kelihatan di katalog dan tidak hilang saat reload. Data versi lama (`sicoder:quiz`) otomatis dimigrasikan.
+- Setiap paket punya halaman topik sendiri di `/modul/[lang]/[topic]`, yang memuat daftar pelajaran dan link balik ke quiz-nya.
 
-Menambah soal: tambah entri ke array `QUIZ_PACKS` di `lib/quiz.ts`.
+Menambah soal: tambah entri ke `PYTHON_PACKS` (`lib/quiz-packs-python.ts`) atau `WEB_PACKS` (`lib/quiz-packs-web.ts`), lalu daftarkan topiknya di `lib/topics.ts`.
 
 ## Challenge
 
@@ -224,7 +232,7 @@ Tiap masalah menampilkan: lokasi (`file:baris`), pesan asli, baris kode yang ber
 
 - **Landing page dirombak** mengikuti mockup "SICODER — Redesign Modul (Tema Gelap)": navbar pill, hero, langkah belajar, slot iklan, dan dekorasi. Semua kelas baru berawalan `lp-` di `app/landing.css`.
 - **Layar modul baru:** `/modul/[slug]`, `/roadmap`, `/quiz`, `/challenge`, plus `/about`. Halaman server (statis, tanpa JS) untuk katalog dan detail; runner client untuk yang butuh interaksi.
-- **Quiz:** 6 paket / 60 soal, tiga jenis (tebak output, cari bug, konsep). Jawaban tersimpan di `sicoder:quiz`.
+- **Quiz:** 6 paket / 91 soal, tiap soal punya jenis (tebak output, pilihan ganda, cari bug), tingkat kesulitan, penjelasan, dan link review ke materi. Jawaban tersimpan di `sicoder:quiz:v1`.
 - **Challenge:** 7 tantangan (5 Python, 2 Web) dengan pengujian otomatis lewat harness Python (`eval` + JSON) dan harness Web (iframe + `postMessage`).
 - **Progress:** topik yang sudah dibaca dicatat di `sicoder:visited` dan dipakai untuk bar progres per bab di halaman materi.
 - **Ilustrasi SVG** untuk tiap topik (HTML, CSS, JavaScript, Python) lewat `components/art/`.

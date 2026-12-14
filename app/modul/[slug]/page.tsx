@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import ModuleShell from '@/components/ui/ModuleShell';
 import { groupsOf, lessons, type Lang } from '@/lib/content';
 import { MODULES } from '@/lib/modules';
+import { TOPICS } from '@/lib/topics';
 
 export const metadata = { title: 'Detail modul | SICODER' };
 
@@ -20,16 +21,17 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const groups = groupsOf(lang);
   const all = lessons.filter((l) => l.lang === lang);
   const firstLesson = all[0];
+  const langTopics = TOPICS.filter((t) => t.lang === lang);
 
   return (
     <ModuleShell>
       <section className="mx-banner">
         <div className="mx-banner-body">
-          <Link href="/roadmap">
-            Roadmap {lang === 'python' ? 'Python' : 'Web'}: langkah 1
-          </Link>
+          <Link href="/roadmap">Roadmap {lang === 'python' ? 'Python' : 'Web'}: langkah 1</Link>
           <h1>{meta.name}</h1>
-          <p className="mx-muted">{meta.tagline} Belajar lewat contoh yang bisa langsung dijalankan.</p>
+          <p className="mx-muted">
+            {meta.tagline} Belajar lewat contoh yang bisa langsung dijalankan.
+          </p>
           {firstLesson && (
             <Link className="mx-btn" href={`/materi?lang=${lang}&lesson=${firstLesson.id}`}>
               Mulai pelajaran 1
@@ -96,9 +98,29 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         })}
       </div>
 
+      <h2 className="mx-h2">Topik dan quiz</h2>
+      <div className="mx-grid mx-grid-sm">
+        {langTopics.map((topic) => (
+          <Link
+            className="mx-card mx-card-row mx-topic-item"
+            href={`/modul/${lang}/${topic.slug}`}
+            key={topic.slug}
+          >
+            <span className="no">{topic.lessons.length}</span>
+            <span className="t">
+              <b>{topic.title}</b>
+              <span className="mx-muted"> · {topic.lessons.length} pelajaran</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+
       <div className="mx-card">
         <h3 className="mx-h3">Ujian akhir modul</h3>
         <p className="mx-muted">Nilai minimal 70% untuk dapat badge.</p>
+        <Link className="mx-btn mx-btn-ghost" href="/quiz/mastery">
+          Kerjakan Mastery Quiz
+        </Link>
       </div>
     </ModuleShell>
   );

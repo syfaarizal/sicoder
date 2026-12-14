@@ -27,7 +27,7 @@ export default function QuizView() {
       </p>
       <span className="mx-quiz-note">Skor tersimpan di browser ini · lulus di 70%</span>
 
-      <Link className="mx-mastery" href="/challenge">
+      <Link className="mx-mastery" href="/quiz/mastery">
         <span>
           <b>Mastery Quiz</b>
           <span className="mx-mastery-muted">
@@ -38,7 +38,7 @@ export default function QuizView() {
       </Link>
 
       {sections.map((section, index) => (
-        <section className="mx-quiz-section" data-accent={index % 3} key={section.id}>
+        <section className="mx-quiz-section" data-accent={section.accent} key={section.id}>
           <h2>
             <span className="mx-kicker mx-quiz-kicker">Bagian {index + 1}</span>
             {section.title}
@@ -55,7 +55,7 @@ export default function QuizView() {
                   <span className="mx-quiz-row-title">
                     <b>{pack.title}</b>
                     <span className="mx-quiz-muted">
-                      {count} soal per percobaan, sekitar {count} menit
+                      {count} soal, sekitar {Math.round(count * 0.8)} menit
                     </span>
                   </span>
                   {answered > 0 &&

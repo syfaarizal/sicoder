@@ -1,6 +1,3 @@
-/* ===== Design system untuk layar Modul (katalog, detail, quiz, challenge, roadmap) =====
-   Semua kelas berawalan mx-. Nilai diambil dari mockup "Redesign Modul (Tema Gelap)". */
-
 .mx-shell {
   position: relative;
   isolation: isolate;
@@ -122,21 +119,23 @@
   gap: 12px;
   --q-ac: var(--ac);
 }
-.mx-quiz-section[data-accent='1'] {
+.mx-quiz-section[data-accent='amber'] {
   --q-ac: #f5a524;
 }
-.mx-quiz-section[data-accent='2'] {
+.mx-quiz-section[data-accent='green'] {
   --q-ac: var(--ok-soft);
 }
 .mx-quiz-section h2 {
   margin: 0;
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .mx-quiz-kicker {
   margin-right: 8px;
 }
-.mx-quiz-list {
+/* Dipakai bersama .mx-card, jadi selektor digabung agar padding/gap
+   .mx-card tidak menimpa (urutan .mx-card di file ini lebih akhir). */
+.mx-card.mx-quiz-list {
   padding: 0;
   gap: 0;
   overflow: hidden;
@@ -697,4 +696,197 @@
   .mx-quiz-title {
     font-size: 34px;
   }
+}
+
+/* ---------- halaman topik ---------- */
+.mx-topic-item {
+  color: var(--ink);
+  text-decoration: none;
+}
+.mx-topic-item:hover {
+  border-color: var(--ac);
+}
+.mx-topic-item .no {
+  display: flex;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ac) 13%, transparent);
+  color: var(--ac);
+  font: 700 12px var(--font-sans);
+}
+.mx-topic-item .t {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- alur quiz: intro, mengerjakan, hasil ---------- */
+.mx-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.mx-crumb a {
+  color: var(--mute);
+}
+.mx-crumb a:hover {
+  color: var(--ac);
+}
+.mx-intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+.mx-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mx-btn-row-end {
+  justify-content: flex-end;
+}
+.mx-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mx-covers {
+  columns: 2 220px;
+  margin: 0;
+  padding-left: 20px;
+  line-height: 2;
+}
+.mx-q-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mute);
+  font-size: 14px;
+}
+.mx-q-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mx-q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mx-explain[data-correct='true'] {
+  border-color: var(--ok-line);
+}
+.mx-explain[data-correct='false'] {
+  border-color: var(--ac);
+}
+.mx-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.mx-ring {
+  display: grid;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--ac) calc(var(--p) * 1%), var(--line) 0);
+}
+.mx-ring > span {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sf);
+  font-size: 24px;
+  font-weight: 800;
+}
+.mx-quiz-result[data-pass='true'] .mx-ring {
+  background: conic-gradient(var(--ok-soft) calc(var(--p) * 1%), var(--line) 0);
+}
+.mx-card.mx-inset {
+  background: var(--bg);
+}
+.mx-diff-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.mx-diff-row > span {
+  width: 70px;
+}
+.mx-diff-row > .mx-progress {
+  flex: 1;
+  height: 8px;
+}
+.mx-diff-row > b {
+  width: 36px;
+  text-align: right;
+}
+.mx-diff-row[data-level='mudah'] .mx-progress > i {
+  background: var(--ok-soft);
+}
+.mx-diff-row[data-level='sedang'] .mx-progress > i {
+  background: #f5a524;
+}
+.mx-card.mx-review {
+  border-color: color-mix(in srgb, #f5a524 45%, var(--line));
+  background: color-mix(in srgb, #f5a524 9%, var(--sf));
+}
+.mx-review h3 {
+  color: #f5c451;
+}
+.mx-review ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+.mx-answers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.mx-answer-row:first-child {
+  border-top: 0;
+}
+.mx-answer-dot {
+  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--banner);
+  color: var(--ac-soft);
+  font-size: 12px;
+}
+.mx-answer-dot[data-ok='true'] {
+  background: var(--ok-bg);
+  color: var(--ok-soft);
+}
+.mx-answer-text {
+  flex: 1;
+  min-width: 0;
+}
+.mx-answer-kind {
+  flex: none;
+  color: var(--mute);
+  font-size: 12px;
 }

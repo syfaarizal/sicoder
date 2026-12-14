@@ -37,18 +37,32 @@ const ROUTES = [
     const status = resp ? resp.status() : 0;
     const name = r === '/' ? 'home' : r.replace(/\//g, '_').slice(1);
     await p.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
-    const h1 = await p.locator('h1').first().textContent().catch(() => null);
+    const h1 = await p
+      .locator('h1')
+      .first()
+      .textContent()
+      .catch(() => null);
     console.log(`${r} -> ${status} | h1="${(h1 || '').trim().slice(0, 50)}"`);
   }
 
   // Interaksi: quiz menjawab satu soal.
   await p.goto(BASE + '/quiz/python-variabel', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(600);
+  // Halaman quiz buka di fase intro; mulai dulu sebelum opsi soal muncul.
+  const mulai = p.getByRole('button', { name: /Mulai quiz|Lanjutkan quiz|Lihat hasil/ });
+  if (await mulai.count()) {
+    await mulai.first().click();
+    await p.waitForTimeout(500);
+  }
   const opts = p.locator('.mx-option');
   const nOpts = await opts.count();
   if (nOpts > 0) {
     await opts.first().click();
     await p.waitForTimeout(300);
-    const nextDisabled = await p.locator('button', { hasText: 'Soal berikutnya' }).first().isDisabled();
+    const nextDisabled = await p
+      .locator('button', { hasText: 'Soal berikutnya' })
+      .first()
+      .isDisabled();
     console.log(`quiz: ${nOpts} opsi, tombol "Soal berikutnya" disabled=${nextDisabled}`);
     await p.screenshot({ path: path.join(OUT, 'quiz-answered.png'), fullPage: true });
   } else {

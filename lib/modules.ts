@@ -61,11 +61,13 @@ export interface QuizSection {
   id: string;
   title: string;
   lang: Lang;
+  /** Warna aksen badge nomor, mengikuti mockup "Daftar quiz". */
+  accent: 'rose' | 'amber' | 'green';
 }
 
 export const QUIZ_SECTIONS: QuizSection[] = [
-  { id: 'dasar-python', title: 'Dasar Python', lang: 'python' },
-  { id: 'dasar-web', title: 'Dasar Web', lang: 'web' },
+  { id: 'dasar-python', title: 'Dasar Python', lang: 'python', accent: 'rose' },
+  { id: 'dasar-web', title: 'Dasar Web', lang: 'web', accent: 'green' },
 ];
 
 export interface RoadmapTrack {

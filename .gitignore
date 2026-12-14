@@ -4,3 +4,16 @@ next-env.d.ts
 *.tsbuildinfo
 CLAUDE.md
 .claude
+
+# screenshot hasil generate (script Playwright), bukan sumber
+shots/
+
+# python bytecode
+__pycache__/
+*.pyc
+
+# script scratch
+scripts/probe_*.cjs
+scripts/diff_ref_impl.cjs
+scripts/shot_check.cjs
+scripts/shot_now.cjs

@@ -20,17 +20,27 @@ const OUT = path.resolve('shots/quiz-redesign');
   // isi skor supaya baris percent terlihat
   await p.evaluate(() => {
     localStorage.setItem(
-      'sicoder:quiz:attempt',
+      'sicoder:quiz:v1',
       JSON.stringify({
-        'python-variabel': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
-        'web-css': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
-      }),
-    );
-    localStorage.setItem(
-      'sicoder:quiz',
-      JSON.stringify({
-        'python-variabel': { 0: 1, 1: 1, 2: 0, 3: 2, 4: 1, 5: 0, 6: 1, 7: 1, 8: 1, 9: 0 },
-        'web-css': { 0: 1 },
+        attempts: {
+          'python-variabel': ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'],
+          'web-css': ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'],
+        },
+        answers: {
+          'python-variabel': {
+            q1: 1,
+            q2: 1,
+            q3: 0,
+            q4: 2,
+            q5: 1,
+            q6: 0,
+            q7: 1,
+            q8: 1,
+            q9: 1,
+            q10: 0,
+          },
+          'web-css': { q1: 1 },
+        },
       }),
     );
   });

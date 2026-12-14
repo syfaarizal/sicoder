@@ -79,7 +79,8 @@ export const lessons: Lesson[] = [
     ],
     {
       tip: 'Di editor ini kamu cuma perlu nulis isi halamannya. Tag {{<html>}}, {{<head>}}, sama {{<body>}} udah diurus otomatis.',
-      analogy: 'HTML itu blueprint rumah: yang penting kerangkanya bener dulu, cat dan furnitur bisa belakangan.',
+      analogy:
+        'HTML itu blueprint rumah: yang penting kerangkanya bener dulu, cat dan furnitur bisa belakangan.',
     },
   ),
   mk(
@@ -96,7 +97,8 @@ export const lessons: Lesson[] = [
       },
     ],
     {
-      analogy: 'Kayak nulis di koran: judul besar buat Lead, paragraf buat isi, dan penekanan biar yang penting keliatan.',
+      analogy:
+        'Kayak nulis di koran: judul besar buat Lead, paragraf buat isi, dan penekanan biar yang penting keliatan.',
     },
   ),
   mk(
@@ -113,7 +115,8 @@ export const lessons: Lesson[] = [
       },
     ],
     {
-      analogy: 'Kayak daftar belanjaan: ada yang pakai titik, ada yang nomor urut, sama-sama buat nandain butir.',
+      analogy:
+        'Kayak daftar belanjaan: ada yang pakai titik, ada yang nomor urut, sama-sama buat nandain butir.',
     },
   ),
   mk(
@@ -135,7 +138,8 @@ export const lessons: Lesson[] = [
       },
     ],
     {
-      analogy: 'Kayak nempel stiker di olin: {{href}} itu alamat tujuan, {{alt}} tulisan kecil biar orang ngerti stikernya apa.',
+      analogy:
+        'Kayak nempel stiker di olin: {{href}} itu alamat tujuan, {{alt}} tulisan kecil biar orang ngerti stikernya apa.',
     },
   ),
   mk(
@@ -152,7 +156,8 @@ export const lessons: Lesson[] = [
       },
     ],
     {
-      analogy: 'Kayak form pelanggan di kantin: ada kotaknya, ada tombolnya, ada tulisan kecil yang jelasin buat apa.',
+      analogy:
+        'Kayak form pelanggan di kantin: ada kotaknya, ada tombolnya, ada tulisan kecil yang jelasin buat apa.',
     },
   ),
   mk(
@@ -170,7 +175,8 @@ export const lessons: Lesson[] = [
       },
     ],
     {
-      analogy: 'Kayak nyimpen barang di kardus: {{class}} itu label "kode", {{id}} nomor seri yang cuma satu di dunia.',
+      analogy:
+        'Kayak nyimpen barang di kardus: {{class}} itu label "kode", {{id}} nomor seri yang cuma satu di dunia.',
     },
   ),
   mk(
@@ -187,7 +193,8 @@ export const lessons: Lesson[] = [
       },
     ],
     {
-      analogy: 'Kayak jadwal pelajaran: baris = jam, kolom = mapel, sel = pertemuan kamu sama mapel itu.',
+      analogy:
+        'Kayak jadwal pelajaran: baris = jam, kolom = mapel, sel = pertemuan kamu sama mapel itu.',
     },
   ),
   mk(
@@ -244,7 +251,8 @@ export const lessons: Lesson[] = [
     ],
     {
       tip: 'Pakai tag semantik buat kerangka halaman. Kalau cuma mau bikin kotak, div masih aman.',
-      analogy: 'Kayak labeli lemari kos: lemari atas buat jaket, lemari bawah buat sepatu — biar nggak salah ambil.',
+      analogy:
+        'Kayak labeli lemari kos: lemari atas buat jaket, lemari bawah buat sepatu — biar nggak salah ambil.',
     },
   ),
   mk(
@@ -283,7 +291,8 @@ export const lessons: Lesson[] = [
     ],
     {
       tip: 'alt di img itu bukan opsional. Kalau gambar gagal dimuat, alt yang menjelaskan isi gambarnya.',
-      analogy: 'Kayak properties file di laptop: sama-sama punya nama, tapi tiap tipe file punya isian sendiri yang kepake.',
+      analogy:
+        'Kayak properties file di laptop: sama-sama punya nama, tapi tiap tipe file punya isian sendiri yang kepake.',
     },
   ),
   mk(
@@ -333,7 +342,8 @@ export const lessons: Lesson[] = [
     ],
     {
       tip: 'Pakai label untuk setiap input. Selain menulis lebih jelas, klik teksnya langsung memcursor ke isian.',
-      analogy: 'Kayak formulir pendaftaran: tiap kotak ada labelnya, dan ada nama field supaya datanya nggak ketuker.',
+      analogy:
+        'Kayak formulir pendaftaran: tiap kotak ada labelnya, dan ada nama field supaya datanya nggak ketuker.',
     },
   ),
   mk(
@@ -375,7 +385,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'type="button" buat tombol yang cuma pemicu JavaScript. Kalau dibiarkan submit, form-nya keburu terkirim.',
-      analogy: 'Kayak tombol di lift: satu naik, satu turun, dan ada tombol RESET buat mulai dari awal.',
+      analogy:
+        'Kayak tombol di lift: satu naik, satu turun, dan ada tombol RESET buat mulai dari awal.',
     },
   ),
   mk(
@@ -405,7 +416,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Taruh video atau audio di server sendiri supaya file-nya nggak hilang.',
-      analogy: 'Kayak pemutar DVD: pencet play, terus dia sendiri yang pilih format paling cocok di perangkat kamu.',
+      analogy:
+        'Kayak pemutar DVD: pencet play, terus dia sendiri yang pilih format paling cocok di perangkat kamu.',
     },
   ),
 
@@ -425,7 +437,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak nyari orang di kelas: sebut nama (id), sebut nama panggilan satu angkatan (class), atau panggil semua yang di kelas itu (tag).',
+      analogy:
+        'Kayak nyari orang di kelas: sebut nama (id), sebut nama panggilan satu angkatan (class), atau panggil semua yang di kelas itu (tag).',
     },
   ),
   mk(
@@ -443,7 +456,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak ngecat kamar: warnanya bisa kamu sebut namanya, pakai kode warna, atau campur sendiri dari komponen RGB.',
+      analogy:
+        'Kayak ngecat kamar: warnanya bisa kamu sebut namanya, pakai kode warna, atau campur sendiri dari komponen RGB.',
     },
   ),
   mk(
@@ -461,7 +475,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak nge-setel koran: ukuran kertas, tebal tulisan, dan jarak antar baris biar enak dibaca.',
+      analogy:
+        'Kayak nge-setel koran: ukuran kertas, tebal tulisan, dan jarak antar baris biar enak dibaca.',
     },
   ),
   mk(
@@ -487,7 +502,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Pakai px untuk yang harus pas (tebal garis, ukuran ikon). Pakai rem atau % untuk yang ikut menyesuaikan tampilan.',
-      analogy: 'Kayak nyukur panjang: cm itu buat yang fix, "%" buat yang ikut turname, "rem" buat yang ngikutin ukuran huruf body.',
+      analogy:
+        'Kayak nyukur panjang: cm itu buat yang fix, "%" buat yang ikut turname, "rem" buat yang ngikutin ukuran huruf body.',
     },
   ),
   mk(
@@ -513,7 +529,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: '!important memaksa sebuah aturan menang apa pun saingannya. Simpan untuk keadaan mendesak saja, karena susah dibalik.',
-      analogy: 'Kayak aturan di kos: nama lengkap (id) lebih ngaku daripada nama panggilan (class), dan lebih ngaku lagi daripada "semua penghuni" (tag).',
+      analogy:
+        'Kayak aturan di kos: nama lengkap (id) lebih ngaku daripada nama panggilan (class), dan lebih ngaku lagi daripada "semua penghuni" (tag).',
     },
   ),
   mk(
@@ -539,7 +556,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Variabel juga bisa dipakai untuk hal lain: {{--jarak: 12px}} lalu dipakai di banyak property {{padding}} dan {{margin}}.',
-      analogy: 'Kayak setelan warna utama di aplikasi HP: ganti sekali di pengaturan, semua tema ikut berubah.',
+      analogy:
+        'Kayak setelan warna utama di aplikasi HP: ganti sekali di pengaturan, semua tema ikut berubah.',
     },
   ),
   mk(
@@ -588,7 +606,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak jarak antar meja di kantin: mejanya nggak ikut geser, cuma ruangnya yang dipisah.',
+      analogy:
+        'Kayak jarak antar meja di kantin: mejanya nggak ikut geser, cuma ruangnya yang dipisah.',
     },
   ),
   mk(
@@ -606,7 +625,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak bingkai foto: garisnya bisa tebal atau tipis, dan bisa dibikin melengkung biar kekinian.',
+      analogy:
+        'Kayak bingkai foto: garisnya bisa tebal atau tipis, dan bisa dibikin melengkung biar kekinian.',
     },
   ),
   mk(
@@ -615,7 +635,7 @@ form.addEventListener("submit", (e) => {
     'Lebar dan tinggi',
     'width, height, max-width',
     'width,height,lebar,tinggi,ukuran,max-width,persen,px,ukuran kotak',
-    `{{width}} ngatur lebar, {{height}} tinggi. Satuannya bisa {{px}} (piksel tetap) atau {{%}} (persen dari pembungkusnya). {{max-width}} berguna biar kotak nggak lebih lebar dari batas tertentu.`,
+    `{{width}} ngatur lebar, {{height}} tinggi. Satuannya bisa {{px}} (piksel tetap) atau {{%}} (persen dari pembungkusnya). {{max-width}} berguna biar kotak nggak lebih lebar dari batas tertentu. Berapa lebar total kotaknya tergantung {{box-sizing}}: {{content-box}} (bawaan) menghitung padding dan border di luar {{width}}, sedangkan {{border-box}} menghitungnya di dalam {{width}} sehingga lebar totalnya tetap sama.`,
     [
       {
         t: 'Atur ukuran',
@@ -650,7 +670,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Overflow: hidden sering dipakai bareng border-radius supaya isi tidak keluar dari sudut yang membulat.',
-      analogy: 'Kayak aquarium yang airnya meluap: bisa dibohongi, dipotong, atau dibikin ada pasangannya biar bisa dipeluk.',
+      analogy:
+        'Kayak aquarium yang airnya meluap: bisa dibohongi, dipotong, atau dibikin ada pasangannya biar bisa dipeluk.',
     },
   ),
   mk(
@@ -668,7 +689,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak furnitur kamar: ada yang penuh (kasur), ada yang nempel di pinggir (poster), ada yang dibongkar (none).',
+      analogy:
+        'Kayak furnitur kamar: ada yang penuh (kasur), ada yang nempel di pinggir (poster), ada yang dibongkar (none).',
     },
   ),
   mk(
@@ -692,7 +714,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak antrean di loket: orang-orang dijejer, kamu atur dari kiri ke kanan dan dari atas ke bawah.',
+      analogy:
+        'Kayak antrean di loket: orang-orang dijejer, kamu atur dari kiri ke kanan dan dari atas ke bawah.',
     },
   ),
   mk(
@@ -718,7 +741,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'flex: 1 artinya grow 1, shrink 1, basis 0. Semua item dengan flex: 1 membagi ruang sama rata.',
-      analogy: 'Kayak ngisi kardus: mau ditumpuk ke atas atau dijejer ke samping, dan tiap kardus bisa gum elastis.',
+      analogy:
+        'Kayak ngisi kardus: mau ditumpuk ke atas atau dijejer ke samping, dan tiap kardus bisa gum elastis.',
     },
   ),
   mk(
@@ -744,7 +768,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Butuh jumlah kolom banyak? Tulis {{repeat(3, 1fr)}} sebagai gantinya menulis {{1fr 1fr 1fr}}.',
-      analogy: 'Kayak mikirin denah rumah: kamu bagi kamar-kamar dalam baris dan kolom, tiap kamar dapet porsi luas yang beda.',
+      analogy:
+        'Kayak mikirin denah rumah: kamu bagi kamar-kamar dalam baris dan kolom, tiap kamar dapet porsi luas yang beda.',
     },
   ),
   mk(
@@ -762,7 +787,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak nempel stiker di jendela: stiker relative nempel di kertas, stiker absolute nempel di kaca depan mobil.',
+      analogy:
+        'Kayak nempel stiker di jendela: stiker relative nempel di kertas, stiker absolute nempel di kaca depan mobil.',
     },
   ),
   mk(
@@ -807,7 +833,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak tombol elevator yang ngeluarin cahaya pas kamu sentuh — ada feedback, bukan cuma diam.',
+      analogy:
+        'Kayak tombol elevator yang ngeluarin cahaya pas kamu sentuh — ada feedback, bukan cuma diam.',
     },
   ),
   mk(
@@ -833,7 +860,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Pseudo-element (dua tanda titik dua) beda: ::before dan ::after menyisipkan isi tiruan, misalnya buat ikon.',
-      analogy: 'Kayak orang yang mukanya berubah sesuai suasana: lagi disorot (hover), lagi fokus ngomong (focus), lagi diteken (active).',
+      analogy:
+        'Kayak orang yang mukanya berubah sesuai suasana: lagi disorot (hover), lagi fokus ngomong (focus), lagi diteken (active).',
     },
   ),
 
@@ -853,7 +881,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Kalau kodemu terasa nggak jalan, taruh console.log di beberapa tempat buat lihat nilainya.',
-      analogy: 'Kayak ngintip isi laci sebelum nutup: bukan buat dipamerin, cuma buat kamu sendiri yang mau cek ada atau nggak.',
+      analogy:
+        'Kayak ngintip isi laci sebelum nutup: bukan buat dipamerin, cuma buat kamu sendiri yang mau cek ada atau nggak.',
     },
   ),
   mk(
@@ -862,7 +891,7 @@ form.addEventListener("submit", (e) => {
     'Variabel: let dan const',
     'Nyimpen nilai',
     'variabel,let,const,var,simpan,nilai,nama,wadah',
-    `Variabel itu wadah bernama buat nyimpen nilai. Pakai {{const}} buat nilai yang nggak akan diganti, {{let}} buat nilai yang bisa berubah. Tanda {{=}} artinya simpan nilai di kanan ke nama di kiri.`,
+    `Variabel itu wadah bernama buat nyimpen nilai. Pakai {{const}} buat nilai yang nggak akan diganti, {{let}} buat nilai yang bisa berubah. Tanda {{=}} artinya simpan nilai di kanan ke nama di kiri. Buat nambah tanpa nulis ulang, ada operator gabungan seperti {{+=}} yang sama dengan {{x = x + 3}}.`,
     [
       {
         t: 'const dan let',
@@ -870,7 +899,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak kotak berlabel di lemari: const = isinya selamanya, let = boleh dibongkar dan diisi ulang.',
+      analogy:
+        'Kayak kotak berlabel di lemari: const = isinya selamanya, let = boleh dibongkar dan diisi ulang.',
     },
   ),
   mk(
@@ -879,7 +909,7 @@ form.addEventListener("submit", (e) => {
     'Tipe data dan operator',
     'String, number, boolean, dan hitung-hitungan',
     'tipe data,string,number,angka,boolean,operator,tambah,kurang,kali,bagi,typeof,teks,gabung,hitung',
-    `Nilai punya jenis. {{String}} itu teks (pakai tanda kutip), {{number}} itu angka, {{boolean}} itu {{true}} atau {{false}}. Operator {{+ - * /}} dipakai buat ngitung. Kalau {{+}} dipakai pada teks, hasilnya nggabungin teks.`,
+    `Nilai punya jenis. {{String}} itu teks (pakai tanda kutip), {{number}} itu angka, {{boolean}} itu {{true}} atau {{false}}. Operator {{+ - * /}} dipakai buat ngitung. Kalau {{+}} dipakai pada teks, hasilnya nggabungin teks. Teks panjang bisa ditulis pakai backtick (template literal), lalu nilai disisipkan di dalam kurung kurawal yang diawali tanda dolar, misalnya \${nama}.`,
     [
       {
         t: 'Jenis-jenis nilai',
@@ -891,7 +921,8 @@ form.addEventListener("submit", (e) => {
       },
     ],
     {
-      analogy: 'Kayak pisau di dapur: ada yang buat motong daging, ada yang buat motong kertas. Dicampur-campur hasilnya aneh.',
+      analogy:
+        'Kayak pisau di dapur: ada yang buat motong daging, ada yang buat motong kertas. Dicampur-campur hasilnya aneh.',
     },
   ),
   mk(
@@ -946,7 +977,8 @@ tombol.addEventListener("click", () => {
     ],
     {
       tip: 'prompt() mengembalikan null kalau kotak isiannya ditutup, jadi cek dulu sebelum memakainya.',
-      analogy: 'Kayak kasir nanya: "Mau bayar?" (confirm), "Nama siapa?" (prompt), "Terima kasih!" (alert).',
+      analogy:
+        'Kayak kasir nanya: "Mau bayar?" (confirm), "Nama siapa?" (prompt), "Terima kasih!" (alert).',
     },
   ),
   mk(
@@ -976,7 +1008,8 @@ console.log(nilai != 78);  // false`,
     ],
     {
       tip: 'Selalu pakai === dan !==. Dua tanda sama dengan sering bikin bug yang susah dicari.',
-      analogy: 'Kayak ngecek ID di gerbang: yang sama persis boleh lewat, yang nomornya kebetulan sama tapi beda jenis tetap ditolak.',
+      analogy:
+        'Kayak ngecek ID di gerbang: yang sama persis boleh lewat, yang nomornya kebetulan sama tapi beda jenis tetap ditolak.',
     },
   ),
   mk(
@@ -1032,7 +1065,8 @@ console.log(!(20 > 17));  // kebalikan dari hasil perbandingan`,
       },
     ],
     {
-      analogy: 'Kayak ujian: kalau nilainya memenuhi syarat, baru lanjut; kalau nggak, jalur lain yang dipilih.',
+      analogy:
+        'Kayak ujian: kalau nilainya memenuhi syarat, baru lanjut; kalau nggak, jalur lain yang dipilih.',
     },
   ),
   mk(
@@ -1067,7 +1101,8 @@ console.log("Selesai");`,
     ],
     {
       tip: 'for untuk jumlah perulangan yang sudah jelas, while untuk yang bergantung pada kondisi.',
-      analogy: 'Kayak jalanin ojek online: tiap kali belok kamu cek "masih lanjut nggak?" — ya lanjut, nggak ya berhenti.',
+      analogy:
+        'Kayak jalanin ojek online: tiap kali belok kamu cek "masih lanjut nggak?" — ya lanjut, nggak ya berhenti.',
     },
   ),
   mk(
@@ -1139,7 +1174,8 @@ console.log(pesan("Sari"));`,
     ],
     {
       tip: 'Arrow function (a, b) => a * b adalah cara penulisan singkat untuk function dengan satu return.',
-      analogy: 'Kayak resep rahasia: bahan dan langkahnya ditulis sekali, tinggal dieksekusi kapan aja.',
+      analogy:
+        'Kayak resep rahasia: bahan dan langkahnya ditulis sekali, tinggal dieksekusi kapan aja.',
     },
   ),
   mk(
@@ -1172,7 +1208,8 @@ console.log(greet());        // "Halo, Teman!"`,
     ],
     {
       tip: 'Beri nilai bawaan untuk parameter yang jarang diisi, supaya pemanggil tidak perlu mengingat urutan argumen.',
-      analogy: 'Kayak order ojol: parameter itu kolom yang harus diisi (nasi, sambal), argumen isi pesanannya.',
+      analogy:
+        'Kayak order ojol: parameter itu kolom yang harus diisi (nasi, sambal), argumen isi pesanannya.',
     },
   ),
   mk(
@@ -1213,7 +1250,8 @@ console.log(cekUmur(20));  // "Dewasa"`,
     ],
     {
       tip: 'Satu fungsi idealnya punya satu jalur return. Kalau butuh beberapa, pisahkan fungsinya.',
-      analogy: 'Kayak ojol yang diantar ke meja: pesanannya udah ketemu, jadi driver nggak perlu jalan lagi.',
+      analogy:
+        'Kayak ojol yang diantar ke meja: pesanannya udah ketemu, jadi driver nggak perlu jalan lagi.',
     },
   ),
   mk(
@@ -1250,7 +1288,8 @@ console.log(typeof khusus);  // "undefined", sudah di luar blok`,
     ],
     {
       tip: 'Kalau variabel dalam fungsi dan variabel global punya nama sama, yang di dalam fungsi yang menang.',
-      analogy: 'Kayak obrolan di grup WhatsApp: pesan di grup kecil cuma keliatan di situ, yang di grup besar keliatan semua orang.',
+      analogy:
+        'Kayak obrolan di grup WhatsApp: pesan di grup kecil cuma keliatan di situ, yang di grup besar keliatan semua orang.',
     },
   ),
   mk(
@@ -1284,7 +1323,8 @@ console.log(campuran[2]);  // true`,
     ],
     {
       tip: 'Index dimulai dari 0, jadi elemen terakhir dari array sepanjang 5 ada di index 4.',
-      analogy: 'Kayak loker sekolah: nomornya mulai dari 0, jadi loker pertama bukan nomor 1 tapi nomor 0.',
+      analogy:
+        'Kayak loker sekolah: nomornya mulai dari 0, jadi loker pertama bukan nomor 1 tapi nomor 0.',
     },
   ),
   mk(
@@ -1320,7 +1360,8 @@ console.log(kaliDua);`,
     ],
     {
       tip: 'map, filter, dan forEach selalu mengembalikan array baru, jadi array aslinya tidak berubah.',
-      analogy: 'Kayak nyusun playlist: tambah lagu di akhir, hapus lagu pertama, atau biarin shuffle nentuin urutannya.',
+      analogy:
+        'Kayak nyusun playlist: tambah lagu di akhir, hapus lagu pertama, atau biarin shuffle nentuin urutannya.',
     },
   ),
   mk(
@@ -1361,7 +1402,8 @@ console.log(siswa.sapa());`,
     ],
     {
       tip: 'this di dalam method berarti object itu sendiri, jadi this.nama adalah nilai properti nama.',
-      analogy: 'Kayak kartu identitas: ada nama (kunci) dan ada isinya (nilai), tinggal buka buat lihat.',
+      analogy:
+        'Kayak kartu identitas: ada nama (kunci) dan ada isinya (nilai), tinggal buka buat lihat.',
     },
   ),
   mk(
@@ -1381,7 +1423,8 @@ console.log(siswa.sapa());`,
     ],
     {
       tip: 'Topik berikutnya membahas cara mencari elemen dan cara mengubah teks, atribut, class, serta gayanya.',
-      analogy: 'Kayak pohon hidup yang bisa kamu sentuh: awalnya cuma gambar di kertas, sekarang bisa dicabut, dipindah, diganti.',
+      analogy:
+        'Kayak pohon hidup yang bisa kamu sentuh: awalnya cuma gambar di kertas, sekarang bisa dicabut, dipindah, diganti.',
     },
   ),
   mk(
@@ -1415,7 +1458,8 @@ semua.forEach((item, i) => {
     ],
     {
       tip: 'Selector querySelectorAll memakai cara penulisan yang sama dengan CSS: tag, .class, atau #id.',
-      analogy: 'Kayak nyari teman di kelas: ada yang dipanggil nama (id), ada yang dicari dari cirinya (class), ada yang dicek semua (querySelectorAll).',
+      analogy:
+        'Kayak nyari teman di kelas: ada yang dipanggil nama (id), ada yang dicari dari cirinya (class), ada yang dicek semua (querySelectorAll).',
     },
   ),
   mk(
@@ -1452,7 +1496,8 @@ kotak.style.borderRadius = "8px";`,
     ],
     {
       tip: 'Kotak yang dibuat JavaScript bisa dihapus dengan remove(), dan ditambahkan ke halaman dengan append().',
-      analogy: 'Kayak ngedit naskah: kamu bisa ganti teksnya (textContent) atau benerin format markup-nya (innerHTML) — tapi beware kalau isinya dari orang lain.',
+      analogy:
+        'Kayak ngedit naskah: kamu bisa ganti teksnya (textContent) atau benerin format markup-nya (innerHTML) — tapi beware kalau isinya dari orang lain.',
     },
   ),
   mk(
@@ -1472,7 +1517,8 @@ kotak.style.borderRadius = "8px";`,
     ],
     {
       tip: 'Satu elemen bisa punya beberapa listener, satu untuk tiap jenis event.',
-      analogy: 'Kayak kasir yang nungguin tombol "bayar": belum ada yang ditekan dia diem, ditekan barus dia gerak.',
+      analogy:
+        'Kayak kasir yang nungguin tombol "bayar": belum ada yang ditekan dia diem, ditekan barus dia gerak.',
     },
   ),
 
@@ -1515,7 +1561,8 @@ form.addEventListener("submit", (e) => {
     ],
     {
       tip: 'Gunakan e.target.value buat mengambil isi input, dan e.preventDefault() buat menahan submit bawaan.',
-      analogy: 'Kayak kasir yang nggak cuma nunggu tombol bayar, tapi juga ngerti orang mau ganti ukuran dulu sebelum bayar.',
+      analogy:
+        'Kayak kasir yang nggak cuma nunggu tombol bayar, tapi juga ngerti orang mau ganti ukuran dulu sebelum bayar.',
     },
   ),
 ];
