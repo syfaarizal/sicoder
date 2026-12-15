@@ -22,9 +22,7 @@ export default function AdSlot({
       {empty ? (
         <>
           <MegaphoneIcon className="lp-ad-icon" />
-          <p className="lp-ad-text">
-            Ads Here
-          </p>
+          <p className="lp-ad-text">Ads Here</p>
           <span className="lp-ad-rule" />
           <PixelCluster cells={PIXELS_BL} size={12} className="lp-px-ad" />
         </>

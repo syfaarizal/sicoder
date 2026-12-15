@@ -12,8 +12,7 @@ export function useVisitedLessons() {
   const [state, setState] = usePersistent<VisitedState>('sicoder:visited', { ids: [] });
   const ids = state.ids ?? [];
   const markVisited = useCallback(
-    (id: string) =>
-      setState((s) => (s.ids?.includes(id) ? s : { ids: [...(s.ids ?? []), id] })),
+    (id: string) => setState((s) => (s.ids?.includes(id) ? s : { ids: [...(s.ids ?? []), id] })),
     [setState],
   );
   return { ids, markVisited };

@@ -22,7 +22,14 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={32} y={36} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         {'<html>'}
       </text>
-      <text x={288} y={36} textAnchor="end" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={288}
+        y={36}
+        textAnchor="end"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'</html>'}
       </text>
       <rect
@@ -39,7 +46,14 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={52} y={64} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         {'<body>'}
       </text>
-      <text x={268} y={64} textAnchor="end" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={268}
+        y={64}
+        textAnchor="end"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'</body>'}
       </text>
       <rect
@@ -55,7 +69,14 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={70} y={92} fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
         {'<p>'}
       </text>
-      <text x={250} y={92} textAnchor="end" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={250}
+        y={92}
+        textAnchor="end"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'</p>'}
       </text>
       <text x={70} y={116} fill="var(--mute)" fontSize={12}>
@@ -189,7 +210,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={229} y={35} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={229}
+        y={35}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'href="sicoder.id"'}
       </text>
       <rect
@@ -203,8 +231,21 @@ export const ART_HTML: Record<string, ArtFn> = {
         strokeWidth={1.5}
       />
       <circle cx={44} cy={110} r={6} fill="var(--ac)" fillOpacity={0.35} />
-      <polygon points="36,144 66,114 92,144" fill="var(--ac)" fillOpacity={0.2} stroke="var(--ac)" strokeWidth={1.5} strokeLinejoin="round" />
-      <path d="M108 123 L 150 123" fill="none" stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" />
+      <polygon
+        points="36,144 66,114 92,144"
+        fill="var(--ac)"
+        fillOpacity={0.2}
+        stroke="var(--ac)"
+        strokeWidth={1.5}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M108 123 L 150 123"
+        fill="none"
+        stroke="var(--ac)"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
       <path d="M150 123 l -7 -4 l 0 8 z" fill="var(--ac)" />
       <rect
         x={156}
@@ -217,7 +258,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={229} y={127} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={229}
+        y={127}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'src="logo.png"'}
       </text>
     </svg>
@@ -243,7 +291,15 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={42} y={83} fill="var(--mute)" fontSize={11}>
         Aldo
       </text>
-      <line x1={74} y1={68} x2={74} y2={88} stroke="var(--ac)" strokeWidth={1.5} strokeLinecap="round" />
+      <line
+        x1={74}
+        y1={68}
+        x2={74}
+        y2={88}
+        stroke="var(--ac)"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
       <rect
         x={198}
         y={60}
@@ -281,11 +337,18 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={36} y={48} fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
         {'<div>'}
       </text>
-      <text x={284} y={48} textAnchor="end" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={284}
+        y={48}
+        textAnchor="end"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'</div>'}
       </text>
       <text x={44} y={80} fill="var(--mute)" fontSize={13}>
-       Halo
+        Halo
       </text>
       <rect
         x={80}
@@ -331,31 +394,97 @@ export const ART_HTML: Record<string, ArtFn> = {
       <line x1={202} y1={38} x2={202} y2={138} stroke="var(--line)" strokeWidth={1.5} />
       <line x1={34} y1={68} x2={286} y2={68} stroke="var(--line)" strokeWidth={1.5} />
       <line x1={34} y1={103} x2={286} y2={103} stroke="var(--line)" strokeWidth={1.5} />
-      <text x={76} y={58} textAnchor="middle" fill="var(--ac)" fontSize={11} fontWeight={700} fontFamily="var(--font-mono)">
+      <text
+        x={76}
+        y={58}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontWeight={700}
+        fontFamily="var(--font-mono)"
+      >
         {'<th>'}
       </text>
-      <text x={160} y={58} textAnchor="middle" fill="var(--ac)" fontSize={11} fontWeight={700} fontFamily="var(--font-mono)">
+      <text
+        x={160}
+        y={58}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontWeight={700}
+        fontFamily="var(--font-mono)"
+      >
         {'<th>'}
       </text>
-      <text x={244} y={58} textAnchor="middle" fill="var(--ac)" fontSize={11} fontWeight={700} fontFamily="var(--font-mono)">
+      <text
+        x={244}
+        y={58}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontWeight={700}
+        fontFamily="var(--font-mono)"
+      >
         {'<th>'}
       </text>
-      <text x={76} y={91} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={76}
+        y={91}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<td>'}
       </text>
-      <text x={160} y={91} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={160}
+        y={91}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<td>'}
       </text>
-      <text x={244} y={91} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={244}
+        y={91}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<td>'}
       </text>
-      <text x={76} y={126} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={76}
+        y={126}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<td>'}
       </text>
-      <text x={160} y={126} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={160}
+        y={126}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<td>'}
       </text>
-      <text x={244} y={126} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={244}
+        y={126}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<td>'}
       </text>
     </svg>
@@ -388,7 +517,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--line)"
         strokeWidth={1.5}
       />
-      <text x={229} y={44} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={229}
+        y={44}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<nav>'}
       </text>
       <rect
@@ -415,7 +551,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={107} y={115} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={107}
+        y={115}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<section>'}
       </text>
       <rect
@@ -429,7 +572,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={217} y={115} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={217}
+        y={115}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'<section>'}
       </text>
       <rect
@@ -463,7 +613,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={48} y={41} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={48}
+        y={41}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         href
       </text>
       <rect
@@ -477,7 +634,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={118} y={41} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={118}
+        y={41}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         src
       </text>
       <rect
@@ -491,7 +655,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={185} y={41} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={185}
+        y={41}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         alt
       </text>
       <rect
@@ -505,7 +676,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={1.5}
       />
-      <text x={257} y={41} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={257}
+        y={41}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         title
       </text>
       <line x1={48} y1={48} x2={120} y2={92} stroke="var(--line)" strokeWidth={1.5} />
@@ -522,7 +700,14 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--ac)"
         strokeWidth={2}
       />
-      <text x={160} y={119} textAnchor="middle" fill="var(--ac)" fontSize={12} fontFamily="var(--font-mono)">
+      <text
+        x={160}
+        y={119}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={12}
+        fontFamily="var(--font-mono)"
+      >
         {'<a href="...">'}
       </text>
     </svg>
@@ -534,28 +719,64 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={18} y={24} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         text
       </text>
-      <rect x={18} y={30} width={128} height={26} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.5} />
+      <rect
+        x={18}
+        y={30}
+        width={128}
+        height={26}
+        rx={4}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
       <text x={28} y={47} fill="var(--mute)" fontSize={11}>
         halo
       </text>
       <text x={166} y={24} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         password
       </text>
-      <rect x={166} y={30} width={136} height={26} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.5} />
+      <rect
+        x={166}
+        y={30}
+        width={136}
+        height={26}
+        rx={4}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
       <text x={176} y={47} fill="var(--mute)" fontSize={11}>
         ••••
       </text>
       <text x={18} y={76} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         number
       </text>
-      <rect x={18} y={82} width={128} height={26} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.5} />
+      <rect
+        x={18}
+        y={82}
+        width={128}
+        height={26}
+        rx={4}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
       <text x={28} y={99} fill="var(--mute)" fontSize={11}>
         42
       </text>
       <text x={166} y={76} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         textarea
       </text>
-      <rect x={166} y={82} width={136} height={38} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.5} />
+      <rect
+        x={166}
+        y={82}
+        width={136}
+        height={38}
+        rx={4}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
       <line x1={176} y1={94} x2={250} y2={94} stroke="var(--line)" strokeWidth={1} />
       <line x1={176} y1={106} x2={250} y2={106} stroke="var(--line)" strokeWidth={1} />
       <text x={18} y={140} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
@@ -567,8 +788,24 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={166} y={140} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         select
       </text>
-      <rect x={166} y={146} width={136} height={26} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.5} />
-      <path d="M286 156 l 5 5 l 5 -5" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      <rect
+        x={166}
+        y={146}
+        width={136}
+        height={26}
+        rx={4}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
+      <path
+        d="M286 156 l 5 5 l 5 -5"
+        fill="none"
+        stroke="var(--mute)"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   ),
 
@@ -600,7 +837,14 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={67} y={76} textAnchor="middle" fill="var(--ac)" fontSize={12} fontWeight={600}>
         Kirim
       </text>
-      <text x={67} y={106} textAnchor="middle" fill="var(--ac)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={67}
+        y={106}
+        textAnchor="middle"
+        fill="var(--ac)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         submit
       </text>
       <rect
@@ -616,7 +860,14 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={160} y={76} textAnchor="middle" fill="var(--mute)" fontSize={12}>
         Reset
       </text>
-      <text x={160} y={106} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={160}
+        y={106}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         reset
       </text>
       <rect
@@ -632,10 +883,24 @@ export const ART_HTML: Record<string, ArtFn> = {
       <text x={253} y={76} textAnchor="middle" fill="var(--mute)" fontSize={12}>
         Batal
       </text>
-      <text x={253} y={106} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={253}
+        y={106}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         button
       </text>
-      <text x={160} y={132} textAnchor="middle" fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
+      <text
+        x={160}
+        y={132}
+        textAnchor="middle"
+        fill="var(--mute)"
+        fontSize={11}
+        fontFamily="var(--font-mono)"
+      >
         {'type="..."'}
       </text>
     </svg>
@@ -655,16 +920,53 @@ export const ART_HTML: Record<string, ArtFn> = {
         stroke="var(--line)"
         strokeWidth={1.5}
       />
-      <circle cx={58} cy={82} r={18} fill="var(--ac)" fillOpacity={0.15} stroke="var(--ac)" strokeWidth={2} />
+      <circle
+        cx={58}
+        cy={82}
+        r={18}
+        fill="var(--ac)"
+        fillOpacity={0.15}
+        stroke="var(--ac)"
+        strokeWidth={2}
+      />
       <polygon points="53,73 53,91 70,82" fill="var(--ac)" />
-      <rect x={92} y={78} width={168} height={8} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.5} />
-      <line x1={92} y1={82} x2={152} y2={82} stroke="var(--ac)" strokeWidth={8} strokeLinecap="round" />
+      <rect
+        x={92}
+        y={78}
+        width={168}
+        height={8}
+        rx={4}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
+      <line
+        x1={92}
+        y1={82}
+        x2={152}
+        y2={82}
+        stroke="var(--ac)"
+        strokeWidth={8}
+        strokeLinecap="round"
+      />
       <text x={92} y={104} fill="var(--mute)" fontSize={11} fontFamily="var(--font-mono)">
         00:12 / 03:40
       </text>
       <polygon points="258,72 258,92 270,92 280,102 280,62 270,72" fill="var(--mute)" />
-      <path d="M284 74 q 5 8 0 16" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" />
-      <path d="M290 68 q 7 14 0 28" fill="none" stroke="var(--mute)" strokeWidth={1.5} strokeLinecap="round" />
+      <path
+        d="M284 74 q 5 8 0 16"
+        fill="none"
+        stroke="var(--mute)"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+      <path
+        d="M290 68 q 7 14 0 28"
+        fill="none"
+        stroke="var(--mute)"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
     </svg>
   ),
 };

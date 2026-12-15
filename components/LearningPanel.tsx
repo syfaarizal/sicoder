@@ -75,12 +75,16 @@ export default function LearningPanel({
                 <b>
                   <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
                 </b>
-                <small><RichText text={l.desc} /></small>
+                <small>
+                  <RichText text={l.desc} />
+                </small>
               </button>
             ))}
           </div>
           {results.length === 0 && (
-            <p className="materi-empty">Belum nemu materi buat &quot;{q}&quot;. Coba kata lain, siapa tahu lebih cocok.</p>
+            <p className="materi-empty">
+              Belum nemu materi buat &quot;{q}&quot;. Coba kata lain, siapa tahu lebih cocok.
+            </p>
           )}
         </>
       ) : (
@@ -97,7 +101,9 @@ export default function LearningPanel({
                     <b>
                       <span className="no">{lessonNo(l)}.</span> <RichText text={l.title} />
                     </b>
-                    <small><RichText text={l.desc} /></small>
+                    <small>
+                      <RichText text={l.desc} />
+                    </small>
                   </button>
                 ))}
             </div>

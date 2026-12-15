@@ -3,18 +3,46 @@ import type { CSSProperties } from 'react';
 type Cell = [col: number, row: number, alpha: number];
 
 export const PIXELS_TL: Cell[] = [
-  [0, 0, 0.9], [1, 0, 0.5], [3, 0, 0.85], [4, 0, 0.55],
-  [0, 1, 0.6], [1, 1, 1], [2, 1, 0.45], [4, 1, 0.7],
-  [0, 2, 0.85], [2, 2, 0.7], [3, 2, 0.3], [1, 3, 0.5], [0, 4, 0.4],
+  [0, 0, 0.9],
+  [1, 0, 0.5],
+  [3, 0, 0.85],
+  [4, 0, 0.55],
+  [0, 1, 0.6],
+  [1, 1, 1],
+  [2, 1, 0.45],
+  [4, 1, 0.7],
+  [0, 2, 0.85],
+  [2, 2, 0.7],
+  [3, 2, 0.3],
+  [1, 3, 0.5],
+  [0, 4, 0.4],
 ];
 export const PIXELS_TR: Cell[] = [
-  [4, 0, 0.9], [3, 0, 0.55], [1, 0, 0.85], [0, 0, 0.5],
-  [4, 1, 0.6], [3, 1, 1], [2, 1, 0.45], [0, 1, 0.7],
-  [4, 2, 0.85], [2, 2, 0.7], [1, 2, 0.3], [3, 3, 0.5], [4, 4, 0.4],
+  [4, 0, 0.9],
+  [3, 0, 0.55],
+  [1, 0, 0.85],
+  [0, 0, 0.5],
+  [4, 1, 0.6],
+  [3, 1, 1],
+  [2, 1, 0.45],
+  [0, 1, 0.7],
+  [4, 2, 0.85],
+  [2, 2, 0.7],
+  [1, 2, 0.3],
+  [3, 3, 0.5],
+  [4, 4, 0.4],
 ];
 export const PIXELS_BL: Cell[] = [
-  [2, 0, 0.45], [1, 1, 0.8], [3, 1, 0.6], [0, 2, 0.5], [2, 2, 0.9],
-  [4, 2, 0.4], [1, 3, 0.7], [3, 3, 0.5], [0, 4, 0.35], [2, 4, 0.8],
+  [2, 0, 0.45],
+  [1, 1, 0.8],
+  [3, 1, 0.6],
+  [0, 2, 0.5],
+  [2, 2, 0.9],
+  [4, 2, 0.4],
+  [1, 3, 0.7],
+  [3, 3, 0.5],
+  [0, 4, 0.35],
+  [2, 4, 0.8],
 ];
 
 export function PixelCluster({
@@ -56,7 +84,12 @@ export function PixelCluster({
 
 function EdgeLines({ className }: { className: string }) {
   return (
-    <svg className={`lp-edge ${className}`} viewBox="0 0 380 90" aria-hidden="true" focusable="false">
+    <svg
+      className={`lp-edge ${className}`}
+      viewBox="0 0 380 90"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path className="lp-edge-fill" d="M0 22H118L158 48H0Z" />
       <path className="lp-edge-line" d="M118 22 158 48H292L326 72H0" />
       <path className="lp-edge-faint" d="M0 84H380" />

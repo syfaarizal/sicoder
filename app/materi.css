@@ -1,0 +1,514 @@
+/* ---------- Halaman baca materi (mockup "3. Pelajaran (materi)") ---------- */
+.mt-cols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+.mt-side {
+  flex: 1;
+  min-width: 220px;
+  max-width: 250px;
+  position: sticky;
+  top: 16px;
+}
+.mt-article {
+  flex: 1;
+  min-width: 300px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.mt-aside {
+  flex: 1;
+  min-width: 200px;
+  max-width: 220px;
+  position: sticky;
+  top: 16px;
+}
+
+/* ---------- daftar bab di kiri ---------- */
+.mt-back {
+  font-size: 14px;
+}
+.mt-progress {
+  margin: 12px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mt-progress-label {
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mt-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.mt-bar > i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ac);
+}
+.mt-bab-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.mt-bab-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mt-bab-item:hover {
+  background: var(--sf);
+}
+.mt-bab-item[aria-current='page'] {
+  color: var(--ac-soft);
+  background: #2a1218;
+  font-weight: 600;
+}
+.mt-bab-check {
+  width: 18px;
+  color: var(--ok-soft);
+}
+
+/* ---------- artikel ---------- */
+.mt-crumb {
+  color: var(--mute);
+  font-size: 14px;
+}
+.mt-title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.mt-p {
+  margin: 0;
+  line-height: 1.75;
+}
+.mt-h2 {
+  margin: 12px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  scroll-margin-top: 24px;
+}
+.mt-k {
+  font: 13px var(--font-mono);
+  color: var(--ac);
+}
+.mt-muted {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mt-h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.mt-kicker {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ac);
+}
+
+/* ---------- kartu kode ---------- */
+.mt-code-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mt-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 16px;
+  background: var(--sf);
+  color: var(--mute);
+  font-size: 14px;
+}
+.mt-code-file {
+  font: 13px var(--font-mono);
+}
+.mt-code-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.mt-code-tab {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  padding: 2px 8px;
+  color: var(--mute);
+  font: 13px var(--font-mono);
+}
+.mt-code-tab[aria-selected='true'] {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.mt-code-body {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--code-bg);
+  color: #f1f2f4;
+  font: 14px/1.7 var(--font-mono);
+}
+.mt-code-edit {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 0;
+  background: var(--code-bg);
+  color: #f1f2f4;
+  font: 14px/1.7 var(--font-mono);
+  padding: 16px;
+  resize: vertical;
+}
+.mt-code-edit:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ac);
+}
+.mt-out-head {
+  padding: 6px 16px;
+  background: var(--sf);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 12px;
+}
+.mt-out {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ok-soft);
+  font: 13px/1.7 var(--font-mono);
+  padding: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.mt-out-err {
+  color: var(--err);
+}
+.mt-out-dim {
+  color: var(--mute);
+}
+.mt-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.mt-input-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sf);
+  color: var(--ink);
+  padding: 8px 12px;
+  font: 13px var(--font-mono);
+}
+
+/* ---------- tombol ---------- */
+.mt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ac-strong);
+  color: #fff;
+  font: 600 15px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.mt-btn:hover {
+  background: var(--ac-strong-hover);
+  color: #fff;
+}
+.mt-btn-sm {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+.mt-btn-mid {
+  min-height: 40px;
+}
+.mt-btn-ghost {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.mt-btn-ghost:hover {
+  background: var(--sf);
+  color: var(--ac);
+}
+
+/* ---------- callout tips / catatan ---------- */
+.mt-tip {
+  border-left: 3px solid var(--ac);
+  background: var(--sf);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  line-height: 1.7;
+}
+.mt-note {
+  border-left: 3px solid var(--ac);
+  background: var(--sf);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  line-height: 1.6;
+}
+.mt-tip-label {
+  color: var(--ac);
+}
+
+/* ---------- tabel ---------- */
+.mt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 480px;
+}
+.mt-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--mute);
+  background: var(--sf);
+  font-weight: 600;
+}
+.mt-table td {
+  padding: 10px 14px;
+  vertical-align: top;
+}
+.mt-table tr + tr td {
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- kartu umum ---------- */
+.mt-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--sf);
+}
+.mt-card-accent {
+  border-color: var(--banner-line);
+  background: var(--banner);
+}
+.mt-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.mt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.mt-card-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+.mt-card-link:hover {
+  color: var(--ink);
+  border-color: var(--ac);
+}
+
+/* ---------- daftar ringkasan ---------- */
+.mt-list {
+  line-height: 2;
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* ---------- hasil test ---------- */
+.mt-tests {
+  gap: 6px;
+}
+.mt-test-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.mt-test-row + .mt-test-row {
+  border-top: 1px solid var(--line);
+}
+.mt-test-expr {
+  font: 13px var(--font-mono);
+}
+.mt-test-status {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mt-test-status[data-pass='true'] {
+  color: var(--ok-soft);
+}
+.mt-test-status[data-pass='false'] {
+  color: var(--err);
+}
+
+/* ---------- latihan ---------- */
+.mt-exercise {
+  gap: 14px;
+}
+.mt-exercise-title {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.mt-exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mt-ok {
+  border: 1px solid var(--ok-line);
+  background: var(--ok-bg);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--ok-soft);
+  font-weight: 600;
+}
+
+/* ---------- tombol di dalam editor ---------- */
+.mt-hint {
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- panel tombol di bawah ---------- */
+.mt-sticky {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  background: #15141af2;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.mt-sticky-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- daftar isi di kanan ---------- */
+.mt-toc-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mt-toc-title {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+.mt-toc {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.mt-toc a {
+  display: block;
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}
+.mt-toc a[aria-current='true'] {
+  border-left-color: var(--ac);
+  color: var(--ink);
+}
+
+/* ---------- tombol umpan balik ---------- */
+.mt-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+  align-items: center;
+  text-align: center;
+}
+.mt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.mt-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px var(--font-sans);
+}
+.mt-pill:hover {
+  border-color: var(--ac);
+}
+.mt-pill[aria-pressed='true'] {
+  border-color: var(--ac);
+  background: var(--banner);
+}
+
+@media (max-width: 900px) {
+  .mt-side,
+  .mt-aside {
+    position: static;
+    max-width: none;
+    width: 100%;
+  }
+}

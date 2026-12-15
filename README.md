@@ -39,7 +39,7 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | Path                                                     | Isi                                                                                                     |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `app/page.tsx`                                           | Landing page                                                                                            |
-| `app/materi/page.tsx`                                    | Halaman materi: daftar per kategori, pencarian, isi topik                                               |
+| `app/materi/page.tsx`                                    | Halaman materi: katalog per kategori + mode baca bab (`?bab=`)                                          |
 | `app/modul/[slug]/page.tsx`                              | Detail modul (`python`, `web`)                                                                          |
 | `app/modul/[slug]/[topic]/page.tsx`                      | Halaman topik: daftar pelajaran di topik + link ke quiz-nya                                             |
 | `app/roadmap/page.tsx`                                   | Timeline jalur belajar                                                                                  |
@@ -61,6 +61,7 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | `components/RichText.tsx`                                | Teks dengan penanda `{{kode}}` yang dirender sebagai `<code>`                                           |
 | `components/TerminalView.tsx`                            | Terminal: warna ANSI, clear screen, `\r`, kolom input inline                                            |
 | `components/quiz/QuizRunner.tsx`                         | Runner quiz: soal, opsi, progres jawaban                                                                |
+| `components/materi/`                                     | Mode baca bab: daftar bab, artikel, kartu kode runnable, latihan, daftar isi                            |
 | `components/challenge/ChallengeRunner.tsx`               | Runner challenge: editor, Submit, daftar hasil test, preview                                            |
 | `components/landing/`                                    | Komponen landing page: navbar, hero, dekorasi, ikon, slot iklan                                         |
 | `components/art/`                                        | Ilustrasi SVG per topik (HTML, CSS, JavaScript, Python)                                                 |
@@ -88,6 +89,8 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | `lib/themes.ts`            | Daftar tema editor (gelap dan terang), warna toolbar/terminal, pilihan font                  |
 | `lib/usePersistent.ts`     | Hook state di localStorage + definisi pengaturan editor                                      |
 | `lib/progress.ts`          | Topik yang sudah visited + perhitungan progres per bab                                       |
+| `lib/materi.ts`            | Model bab materi: bab generik dari pelajaran, crumb, quiz, bab berikutnya                    |
+| `lib/materi-content.ts`    | Isi khusus per bab (ditulis manual, memakai blok paragraf/kode/tabel/tip)                    |
 
 ### Aset
 
@@ -104,6 +107,7 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | ----------------- | ------------------------------------------------------- |
 | `app/globals.css` | Token warna, font, dan gaya dasar (dark theme tunggal)  |
 | `app/modules.css` | Design system layar modul — semua kelas berawalan `mx-` |
+| `app/materi.css`  | Mode baca bab materi — semua kelas berawalan `mt-`      |
 | `app/landing.css` | Landing page — semua kelas berawalan `lp-`              |
 
 Tailwind dipakai di komponen workspace dan landing. Layar modul (modul, roadmap, quiz, challenge) memakai CSS biasa dengan prefiks `mx-` supaya dua bahasa visual itu tidak saling menabrak.
@@ -230,6 +234,7 @@ Tiap masalah menampilkan: lokasi (`file:baris`), pesan asli, baris kode yang ber
 
 ### v0.10
 
+- **Mode baca bab materi:** `/materi?lang=<python|web>&bab=<id>` dengan tiga kolom (daftar bab, artikel, daftar isi). Isi bab generik dibangun otomatis dari pelajaran (`lib/materi.ts`), bab khusus ditulis manual (`lib/materi-content.ts`). Kode di artikel bisa langsung di-Run, latihan di akhir bab otomatis dinilai lewat harness challenge yang sama dengan halaman challenge.
 - **Landing page dirombak** mengikuti mockup "SICODER — Redesign Modul (Tema Gelap)": navbar pill, hero, langkah belajar, slot iklan, dan dekorasi. Semua kelas baru berawalan `lp-` di `app/landing.css`.
 - **Layar modul baru:** `/modul/[slug]`, `/roadmap`, `/quiz`, `/challenge`, plus `/about`. Halaman server (statis, tanpa JS) untuk katalog dan detail; runner client untuk yang butuh interaksi.
 - **Quiz:** 6 paket / 91 soal, tiap soal punya jenis (tebak output, pilihan ganda, cari bug), tingkat kesulitan, penjelasan, dan link review ke materi. Jawaban tersimpan di `sicoder:quiz:v1`.

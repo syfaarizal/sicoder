@@ -96,10 +96,7 @@ export function runPythonCode(code: string, timeoutMs = 60000): Promise<PythonRu
 }
 
 /** Jalankan test Python: kode user dijalankan, lalu tiap ekspresi test dievaluasi. */
-export async function runPythonTests(
-  code: string,
-  tests: ChallengeTest[],
-): Promise<TestResult[]> {
+export async function runPythonTests(code: string, tests: ChallengeTest[]): Promise<TestResult[]> {
   const run = await runPythonCode(code + pythonHarness(tests));
   const at = run.output.indexOf(MARK);
   if (at < 0) {

@@ -14,9 +14,7 @@ export default function ChallengeView() {
   const [filter, setFilter] = useState('Semua');
 
   const tags = ['Semua', ...Array.from(new Set(CHALLENGE_TASKS.flatMap((c) => c.tags)))];
-  const rows = CHALLENGE_TASKS.filter(
-    (c) => filter === 'Semua' || c.tags.includes(filter),
-  );
+  const rows = CHALLENGE_TASKS.filter((c) => filter === 'Semua' || c.tags.includes(filter));
   const today = CHALLENGE_TASKS.find((c) => c.id === 'c-reverse') ?? CHALLENGE_TASKS[0];
 
   const doneOf = (level: string) =>

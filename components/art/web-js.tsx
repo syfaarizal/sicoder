@@ -89,23 +89,59 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-variabel': () => (
     <Frame title="Variabel menyimpan nilai yang bisa diganti">
-      <rect x={22} y={26} width={112} height={46} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={22}
+        y={26}
+        width={112}
+        height={46}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={78} y={54} fill="var(--ac)">
         nama
       </Code>
       <path d="M78 72 L78 96" stroke="var(--ac)" />
       <path d="M72 92 L78 100 L84 92" stroke="var(--ac)" />
-      <rect x={33} y={100} width={90} height={38} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={33}
+        y={100}
+        width={90}
+        height={38}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={78} y={124} fill="var(--ac)">
         Sari
       </Code>
-      <rect x={176} y={100} width={62} height={38} rx={6} stroke="var(--line)" strokeWidth={1.5} opacity={0.55} />
-      <Code x={207} y={124} fill="var(--mute)" >
+      <rect
+        x={176}
+        y={100}
+        width={62}
+        height={38}
+        rx={6}
+        stroke="var(--line)"
+        strokeWidth={1.5}
+        opacity={0.55}
+      />
+      <Code x={207} y={124} fill="var(--mute)">
         Sari
       </Code>
       <path d="M240 119 L264 119" stroke="var(--line)" strokeWidth={1.5} />
       <path d="M260 114 L268 119 L260 124" stroke="var(--line)" strokeWidth={1.5} />
-      <rect x={272} y={100} width={44} height={38} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={272}
+        y={100}
+        width={44}
+        height={38}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={294} y={124} fill="var(--ac)">
         Rani
       </Code>
@@ -117,35 +153,80 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-tipe': () => (
     <Frame title="Lima tipe data di JavaScript">
-      <rect x={14} y={26} width={92} height={56} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={14}
+        y={26}
+        width={92}
+        height={56}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={60} y={48} fill="var(--ac)">
         number
       </Code>
       <Code x={60} y={68} fill="var(--mute)">
         42
       </Code>
-      <rect x={114} y={26} width={92} height={56} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={114}
+        y={26}
+        width={92}
+        height={56}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={160} y={48} fill="var(--ac)">
         string
       </Code>
       <Code x={160} y={68} fill="var(--mute)">
         &quot;halo&quot;
       </Code>
-      <rect x={214} y={26} width={92} height={56} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={214}
+        y={26}
+        width={92}
+        height={56}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={260} y={48} fill="var(--ac)">
         boolean
       </Code>
       <Code x={260} y={68} fill="var(--mute)">
         true
       </Code>
-      <rect x={64} y={100} width={92} height={56} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={64}
+        y={100}
+        width={92}
+        height={56}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={110} y={122} fill="var(--ac)">
         array
       </Code>
       <Code x={110} y={142} fill="var(--mute)">
         [1,2]
       </Code>
-      <rect x={164} y={100} width={92} height={56} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={164}
+        y={100}
+        width={92}
+        height={56}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={210} y={122} fill="var(--ac)">
         object
       </Code>
@@ -167,7 +248,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Label x={56} y={82} size={10}>
         Apa kabar?
       </Label>
-      <rect x={40} y={104} width={34} height={20} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={40}
+        y={104}
+        width={34}
+        height={20}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={57} y={118} size={10} fill="var(--ac)">
         OK
       </Code>
@@ -194,7 +284,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Label x={264} y={66} size={10}>
         Lanjut?
       </Label>
-      <rect x={228} y={104} width={30} height={20} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={228}
+        y={104}
+        width={30}
+        height={20}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={243} y={118} size={10} fill="var(--ac)">
         Ya
       </Code>
@@ -221,7 +320,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Code x={160} y={48} size={22} fill="var(--mute)">
         {'>'}
       </Code>
-      <rect x={132} y={88} width={56} height={26} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={132}
+        y={88}
+        width={56}
+        height={26}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={160} y={106} fill="var(--ac)">
         true
       </Code>
@@ -237,7 +345,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <path d="M30 72 L62 72" stroke="var(--line)" strokeWidth={1.5} />
       <circle cx={26} cy={94} r={4} stroke="var(--mute)" strokeWidth={1.5} />
       <path d="M30 94 L62 94" stroke="var(--line)" strokeWidth={1.5} />
-      <rect x={62} y={58} width={54} height={50} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={62}
+        y={58}
+        width={54}
+        height={50}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={89} y={89} size={15} fill="var(--ac)">
         {'&&'}
       </Code>
@@ -250,7 +367,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <path d="M186 72 L218 72" stroke="var(--line)" strokeWidth={1.5} />
       <circle cx={182} cy={94} r={4} stroke="var(--mute)" strokeWidth={1.5} />
       <path d="M186 94 L218 94" stroke="var(--line)" strokeWidth={1.5} />
-      <rect x={218} y={58} width={54} height={50} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={218}
+        y={58}
+        width={54}
+        height={50}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={245} y={89} size={15} fill="var(--ac)">
         {'||'}
       </Code>
@@ -264,7 +390,12 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-if': () => (
     <Frame title="Percabangan ifElse">
-      <polygon points="90,18 142,54 90,90 38,54" stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <polygon
+        points="90,18 142,54 90,90 38,54"
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Label x={90} y={58} size={10} fill="var(--ac)">
         kondisi
       </Label>
@@ -273,7 +404,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Code x={168} y={44} size={10} fill="var(--ac)">
         ya
       </Code>
-      <rect x={200} y={34} width={98} height={40} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={200}
+        y={34}
+        width={98}
+        height={40}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={249} y={59} fill="var(--ac)">
         aksi A
       </Code>
@@ -293,7 +433,16 @@ export const ART_JS: Record<string, ArtFn> = {
     <Frame title="Loop mengulang blok kode">
       <ellipse cx={160} cy={90} rx={106} ry={50} stroke="var(--ac)" strokeWidth={1.5} />
       <path d="M262 82 L272 90 L262 98" stroke="var(--ac)" strokeWidth={1.5} />
-      <rect x={124} y={50} width={72} height={28} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={124}
+        y={50}
+        width={72}
+        height={28}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={160} y={69} fill="var(--ac)">
         isi
       </Code>
@@ -309,7 +458,16 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-error': () => (
     <Frame title="Error ditangkap dengan try catch">
-      <rect x={22} y={40} width={112} height={72} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={22}
+        y={40}
+        width={112}
+        height={72}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={78} y={66} fill="var(--ac)">
         try
       </Code>
@@ -347,7 +505,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Label x={34} y={38} size={10}>
         bahan
       </Label>
-      <rect x={96} y={40} width={112} height={80} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={96}
+        y={40}
+        width={112}
+        height={80}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={152} y={72} fill="var(--ac)">
         fungsi
       </Code>
@@ -368,7 +535,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Label x={200} y={26} size={10}>
         fungsi
       </Label>
-      <rect x={130} y={34} width={140} height={112} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={130}
+        y={34}
+        width={140}
+        height={112}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <rect x={144} y={48} width={112} height={28} rx={6} stroke="var(--ac)" strokeWidth={1.5} />
       <Code x={200} y={66} size={10} fill="var(--ac)">
         panjang
@@ -392,7 +568,16 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-return': () => (
     <Frame title="Return mengembalikan nilai ke pemanggil">
-      <rect x={152} y={52} width={124} height={72} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={152}
+        y={52}
+        width={124}
+        height={72}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={214} y={94} size={13} fill="var(--ac)">
         return
       </Code>
@@ -417,7 +602,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Label x={88} y={70} size={10} fill="var(--ac)">
         fungsi
       </Label>
-      <rect x={120} y={84} width={104} height={50} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={120}
+        y={84}
+        width={104}
+        height={50}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Label x={134} y={102} size={10} fill="var(--ac)">
         blok
       </Label>
@@ -429,7 +623,16 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-array': () => (
     <Frame title="Array menyimpan nilai berurutan dengan indeks">
-      <rect x={40} y={58} width={240} height={62} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={40}
+        y={58}
+        width={240}
+        height={62}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <path d="M120 58 L120 120" stroke="var(--line)" strokeWidth={1.5} />
       <path d="M200 58 L200 120" stroke="var(--line)" strokeWidth={1.5} />
       <Code x={80} y={50} size={10}>
@@ -458,7 +661,16 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-array-lanjut': () => (
     <Frame title="Method array push pop dan map">
-      <rect x={54} y={58} width={126} height={44} rx={6} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={54}
+        y={58}
+        width={126}
+        height={44}
+        rx={6}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <path d="M96 58 L96 102 M138 58 L138 102" stroke="var(--line)" strokeWidth={1.5} />
       <Code x={75} y={85} fill="var(--ac)">
         1
@@ -496,7 +708,16 @@ export const ART_JS: Record<string, ArtFn> = {
       <Label x={160} y={28} size={10}>
         object
       </Label>
-      <rect x={54} y={40} width={212} height={104} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={54}
+        y={40}
+        width={212}
+        height={104}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <path d="M54 92 L266 92" stroke="var(--line)" strokeWidth={1.5} />
       <Code x={128} y={72} anchor="end" fill="var(--ac)">
         nama
@@ -521,7 +742,16 @@ export const ART_JS: Record<string, ArtFn> = {
 
   'w-dom': () => (
     <Frame title="Pohon DOM document html head body">
-      <rect x={124} y={6} width={72} height={22} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={124}
+        y={6}
+        width={72}
+        height={22}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={160} y={21} size={10} fill="var(--ac)">
         document
       </Code>
@@ -530,7 +760,11 @@ export const ART_JS: Record<string, ArtFn> = {
       <Code x={160} y={57} size={10} fill="var(--ac)">
         html
       </Code>
-      <path d="M160 64 L160 76 M90 76 L230 76 M90 76 L90 90 M230 76 L230 90" stroke="var(--line)" strokeWidth={1.5} />
+      <path
+        d="M160 64 L160 76 M90 76 L230 76 M90 76 L90 90 M230 76 L230 90"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
       <rect x={60} y={90} width={60} height={20} rx={5} stroke="var(--line)" strokeWidth={1.5} />
       <Code x={90} y={104} size={10}>
         head
@@ -544,12 +778,34 @@ export const ART_JS: Record<string, ArtFn> = {
       <Code x={230} y={136} size={10} fill="var(--ac)">
         div
       </Code>
-      <path d="M230 142 L230 150 M194 150 L266 150 M194 150 L194 156 M266 150 L266 156" stroke="var(--line)" strokeWidth={1.5} />
-      <rect x={174} y={156} width={40} height={18} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <path
+        d="M230 142 L230 150 M194 150 L266 150 M194 150 L194 156 M266 150 L266 156"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
+      <rect
+        x={174}
+        y={156}
+        width={40}
+        height={18}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={194} y={169} size={10} fill="var(--ac)">
         h1
       </Code>
-      <rect x={246} y={156} width={40} height={18} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={246}
+        y={156}
+        width={40}
+        height={18}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={266} y={169} size={10} fill="var(--ac)">
         p
       </Code>
@@ -572,16 +828,47 @@ export const ART_JS: Record<string, ArtFn> = {
       <Code x={162} y={87} size={10}>
         body
       </Code>
-      <path d="M162 94 L162 106 M100 106 L224 106 M100 106 L100 116 M224 106 L224 116" stroke="var(--line)" strokeWidth={1.5} />
-      <rect x={70} y={116} width={60} height={22} rx={5} stroke="var(--line)" strokeWidth={1.5} opacity={0.45} />
+      <path
+        d="M162 94 L162 106 M100 106 L224 106 M100 106 L100 116 M224 106 L224 116"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
+      <rect
+        x={70}
+        y={116}
+        width={60}
+        height={22}
+        rx={5}
+        stroke="var(--line)"
+        strokeWidth={1.5}
+        opacity={0.45}
+      />
       <Code x={100} y={131} size={10} fill="var(--mute)">
         p
       </Code>
-      <rect x={194} y={116} width={60} height={22} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={194}
+        y={116}
+        width={60}
+        height={22}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={224} y={131} size={10} fill="var(--ac)">
         h1
       </Code>
-      <rect x={22} y={118} width={116} height={34} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={22}
+        y={118}
+        width={116}
+        height={34}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={80} y={139} size={10} fill="var(--ac)">
         querySelector
       </Code>
@@ -608,7 +895,16 @@ export const ART_JS: Record<string, ArtFn> = {
         body
       </Code>
       <path d="M84 92 L84 108" stroke="var(--line)" strokeWidth={1.5} />
-      <rect x={58} y={108} width={52} height={22} rx={5} stroke="var(--line)" strokeWidth={1.5} opacity={0.5} />
+      <rect
+        x={58}
+        y={108}
+        width={52}
+        height={22}
+        rx={5}
+        stroke="var(--line)"
+        strokeWidth={1.5}
+        opacity={0.5}
+      />
       <Code x={84} y={123} size={10}>
         li
       </Code>
@@ -625,12 +921,25 @@ export const ART_JS: Record<string, ArtFn> = {
       <Code x={240} y={85} size={10}>
         body
       </Code>
-      <path d="M240 92 L240 104 M217 104 L263 104 M217 104 L217 108 M263 104 L263 108" stroke="var(--line)" strokeWidth={1.5} />
+      <path
+        d="M240 92 L240 104 M217 104 L263 104 M217 104 L217 108 M263 104 L263 108"
+        stroke="var(--line)"
+        strokeWidth={1.5}
+      />
       <rect x={196} y={108} width={42} height={22} rx={5} stroke="var(--line)" strokeWidth={1.5} />
       <Code x={217} y={123} size={10}>
         li
       </Code>
-      <rect x={242} y={108} width={42} height={22} rx={5} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={242}
+        y={108}
+        width={42}
+        height={22}
+        rx={5}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={263} y={123} size={10} fill="var(--ac)">
         p
       </Code>
@@ -654,7 +963,16 @@ export const ART_JS: Record<string, ArtFn> = {
       </Label>
       <path d="M78 50 L110 50" stroke="var(--ac)" strokeWidth={1.5} />
       <path d="M104 44 L114 50 L104 56" stroke="var(--ac)" strokeWidth={1.5} />
-      <rect x={118} y={30} width={104} height={44} rx={8} stroke="var(--ac)" fill="var(--ac)" fillOpacity={0.12} />
+      <rect
+        x={118}
+        y={30}
+        width={104}
+        height={44}
+        rx={8}
+        stroke="var(--ac)"
+        fill="var(--ac)"
+        fillOpacity={0.12}
+      />
       <Code x={170} y={50} fill="var(--ac)">
         listener
       </Code>

@@ -208,13 +208,28 @@ export default function WebWorkspace() {
     <section className="pane" style={termStyle} aria-label="Hasil">
       <div className="tb">
         <div role="tablist" aria-label="Panel hasil" className="flex">
-          <button className="tab tab-up" role="tab" aria-selected={view === 'out'} onClick={() => setView('out')}>
+          <button
+            className="tab tab-up"
+            role="tab"
+            aria-selected={view === 'out'}
+            onClick={() => setView('out')}
+          >
             Hasil
           </button>
-          <button className="tab tab-up" role="tab" aria-selected={view === 'con'} onClick={() => setView('con')}>
+          <button
+            className="tab tab-up"
+            role="tab"
+            aria-selected={view === 'con'}
+            onClick={() => setView('con')}
+          >
             Konsol
           </button>
-          <button className="tab tab-up" role="tab" aria-selected={view === 'prob'} onClick={() => setView('prob')}>
+          <button
+            className="tab tab-up"
+            role="tab"
+            aria-selected={view === 'prob'}
+            onClick={() => setView('prob')}
+          >
             ⚠ Masalah{problems.length > 0 && <span className="badge">{problems.length}</span>}
           </button>
         </div>
@@ -242,7 +257,11 @@ export default function WebWorkspace() {
       />
       <div className={'con ' + (view === 'con' ? '' : 'hidden')} role="log" style={termFont}>
         {lines.length === 0 && view === 'con' && (
-          <div className="term-empty" aria-hidden="true"><span className="term-empty-icon">›_</span><b>Keluaran konsol tampil di sini</b><span>Jalankan kode untuk melihat hasilnya.</span></div>
+          <div className="term-empty" aria-hidden="true">
+            <span className="term-empty-icon">›_</span>
+            <b>Keluaran konsol tampil di sini</b>
+            <span>Jalankan kode untuk melihat hasilnya.</span>
+          </div>
         )}
         {lines.map((l, i) => (
           <div key={i} className={l.level}>

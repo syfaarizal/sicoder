@@ -5,8 +5,18 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowIcon, ChevronDownIcon, CodeIcon, PythonIcon } from './icons';
 
 const items = [
-  { href: '/materi?lang=web', title: 'Materi Web', desc: 'HTML, CSS, dan JavaScript', Icon: CodeIcon },
-  { href: '/materi?lang=python', title: 'Materi Python', desc: 'Kenalan sama Python', Icon: PythonIcon },
+  {
+    href: '/materi?lang=web',
+    title: 'Materi Web',
+    desc: 'HTML, CSS, dan JavaScript',
+    Icon: CodeIcon,
+  },
+  {
+    href: '/materi?lang=python',
+    title: 'Materi Python',
+    desc: 'Kenalan sama Python',
+    Icon: PythonIcon,
+  },
 ];
 
 /** Tombol yang membuka pilihan materi (Web / Python) sebelum pindah halaman. */
@@ -55,13 +65,23 @@ export default function MateriMenu({
         onClick={() => setOpen((o) => !o)}
       >
         {label}
-        {variant === 'nav' ? <ChevronDownIcon className="lp-chev" /> : <ArrowIcon className="lp-chev" />}
+        {variant === 'nav' ? (
+          <ChevronDownIcon className="lp-chev" />
+        ) : (
+          <ArrowIcon className="lp-chev" />
+        )}
       </button>
       {open && (
         <div className="lp-menu" role="menu">
           <p className="lp-menu-title">Pilih materi</p>
           {items.map(({ href, title, desc, Icon }) => (
-            <Link key={href} href={href} role="menuitem" className="lp-menu-item" onClick={() => setOpen(false)}>
+            <Link
+              key={href}
+              href={href}
+              role="menuitem"
+              className="lp-menu-item"
+              onClick={() => setOpen(false)}
+            >
               <span className="lp-menu-ico">
                 <Icon />
               </span>

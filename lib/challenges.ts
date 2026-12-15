@@ -94,7 +94,11 @@ export const CHALLENGE_TASKS: ChallengeTask[] = [
     },
     example: { call: 'balik("saya suka kode")', result: '"kode suka saya"' },
     tests: [
-      { label: 'balik("saya suka kode")', expr: 'str(balik("saya suka kode"))', expect: 'kode suka saya' },
+      {
+        label: 'balik("saya suka kode")',
+        expr: 'str(balik("saya suka kode"))',
+        expect: 'kode suka saya',
+      },
       { label: 'balik("halo")', expr: 'str(balik("halo"))', expect: 'halo' },
       { label: 'balik("")', expr: 'str(balik(""))', expect: '' },
     ],

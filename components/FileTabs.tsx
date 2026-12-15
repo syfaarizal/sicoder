@@ -92,13 +92,39 @@ export default function FileTabs({
         </div>
         {adding ? (
           <form onSubmit={submit} className="file-tab-add">
-            <input autoFocus className="file-tab-input" value={name} placeholder={placeholder} aria-label="Nama file baru"
-              onChange={(e) => { setName(e.target.value); setErr(''); }}
-              onKeyDown={(e) => { if (e.key === 'Escape') close('cancel'); }} />
-            <button className="file-tab-close" type="button" aria-label="Batal tambah file" onClick={() => close('cancel')}>×</button>
+            <input
+              autoFocus
+              className="file-tab-input"
+              value={name}
+              placeholder={placeholder}
+              aria-label="Nama file baru"
+              onChange={(e) => {
+                setName(e.target.value);
+                setErr('');
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') close('cancel');
+              }}
+            />
+            <button
+              className="file-tab-close"
+              type="button"
+              aria-label="Batal tambah file"
+              onClick={() => close('cancel')}
+            >
+              ×
+            </button>
           </form>
         ) : (
-          <button ref={addRef} className="tab file-tab-plus" aria-label="Tambah file" title="Tambah file" onClick={() => setAdding(true)}>+</button>
+          <button
+            ref={addRef}
+            className="tab file-tab-plus"
+            aria-label="Tambah file"
+            title="Tambah file"
+            onClick={() => setAdding(true)}
+          >
+            +
+          </button>
         )}
         <div className="flex-1" />
         <Menu
@@ -113,7 +139,11 @@ export default function FileTabs({
         <Menu label="Menu editor" items={menu} />
       </div>
 
-      {err && adding && <span role="alert" className="tb-add-err">{err}</span>}
+      {err && adding && (
+        <span role="alert" className="tb-add-err">
+          {err}
+        </span>
+      )}
     </div>
   );
 }

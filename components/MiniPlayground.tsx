@@ -93,7 +93,10 @@ export default function MiniPlayground({
       } else if (e.data.sp) {
         // Error yang tidak tertangkap: nomor barisnya relatif ke blok JS
         const { m, l } = e.data.sp as { m: string; l: number };
-        setProblems((p) => [...p, { id: p.length, file: 'JavaScript', line: l || undefined, message: m }]);
+        setProblems((p) => [
+          ...p,
+          { id: p.length, file: 'JavaScript', line: l || undefined, message: m },
+        ]);
       } else if (typeof e.data.bd === 'string') {
         setBody(e.data.bd);
       }
@@ -109,8 +112,7 @@ export default function MiniPlayground({
   const current = () => (web ? { html: code.html, css: code.css, js: code.js } : { py: code.py });
   // Preview ditampilkan kalau ada HTML bawaan, atau kalau JS itu sendiri menggambar isi halaman.
   const showView = hasView || body !== '';
-  const source = (p: Problem) =>
-    p.line ? code.js.split('\n')[p.line - 1] : undefined;
+  const source = (p: Problem) => (p.line ? code.js.split('\n')[p.line - 1] : undefined);
   const goProblem = (p: Problem) => {
     if (!p.line) return;
     setTab('js');

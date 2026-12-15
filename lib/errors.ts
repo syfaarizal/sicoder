@@ -64,8 +64,7 @@ const PY: Rule[] = [
   [/ZeroDivisionError/, () => 'Ada pembagian sama nol. Pastikan yang buat bagi bukan 0.'],
   [
     /IndexError/,
-    () =>
-      'Index yang kamu minta lebih besar dari isi list-nya. Ingat, index mulai dari 0 ya.',
+    () => 'Index yang kamu minta lebih besar dari isi list-nya. Ingat, index mulai dari 0 ya.',
   ],
   [/KeyError/, () => 'Kunci itu nggak ada di dictionary. Cek ejaan kuncinya.'],
   [
@@ -138,7 +137,8 @@ const JS: Rule[] = [
   [/SyntaxError/, () => 'Ada yang salah nulis di baris ini. Cek tanda baca sama ejaannya.'],
   [
     /RangeError: Maximum call stack/,
-    () => 'Fungsi itu manggil dirinya sendiri terus tanpa berhenti. Kasih kondisi biar bisa berhenti.',
+    () =>
+      'Fungsi itu manggil dirinya sendiri terus tanpa berhenti. Kasih kondisi biar bisa berhenti.',
   ],
   [/TypeError/, () => 'Nilai ini dipakai dengan cara yang nggak cocok sama jenisnya.'],
 ];

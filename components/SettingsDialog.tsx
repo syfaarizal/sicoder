@@ -316,7 +316,11 @@ export default function SettingsDialog({
             />
           </Row>
           <Row label="Bungkus baris">
-            <Toggle label="Bungkus baris" checked={settings.wrap} onChange={(v) => set('wrap', v)} />
+            <Toggle
+              label="Bungkus baris"
+              checked={settings.wrap}
+              onChange={(v) => set('wrap', v)}
+            />
           </Row>
           <Row label="Tutup kurung & kutip otomatis">
             <Toggle

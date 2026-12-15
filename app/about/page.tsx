@@ -54,16 +54,16 @@ export default function AboutPage() {
         <section className="ab-sec">
           <h2>Misi kami</h2>
           <p>
-            Membuat belajar coding gampang dimulai. Baca penjelasannya, ubah contohnya, jalankan, dan
-            lihat sendiri apa yang berubah, tanpa harus nyiapin apa-apa dulu.
+            Membuat belajar coding gampang dimulai. Baca penjelasannya, ubah contohnya, jalankan,
+            dan lihat sendiri apa yang berubah, tanpa harus nyiapin apa-apa dulu.
           </p>
         </section>
 
         <section className="ab-sec">
           <h2>Cerita kami</h2>
           <p>
-            Belajar coding sering mentok bahkan sebelum mulai: bingung harus dari mana, ribet nyiapin
-            editor, dan materinya kepisah dari tempat buat nyobanya.
+            Belajar coding sering mentok bahkan sebelum mulai: bingung harus dari mana, ribet
+            nyiapin editor, dan materinya kepisah dari tempat buat nyobanya.
           </p>
           <p>
             SICODER dibuat buat nyatuin semuanya. Ini bukan pengganti VS Code, tapi tempat memahami

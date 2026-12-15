@@ -61,8 +61,7 @@ export default function ChallengeRunner({ task }: { task: ChallengeTask }) {
     return () => removeEventListener('message', onMessage);
   }, []);
 
-  const setFile = (key: keyof Files, value: string) =>
-    setFiles((f) => ({ ...f, [key]: value }));
+  const setFile = (key: keyof Files, value: string) => setFiles((f) => ({ ...f, [key]: value }));
 
   const runCode = async () => {
     if (running) return;
@@ -146,7 +145,11 @@ export default function ChallengeRunner({ task }: { task: ChallengeTask }) {
             </>
           )}
 
-          <details className="mx-acc" open={hintOpen} onToggle={(e) => setHintOpen(e.currentTarget.open)}>
+          <details
+            className="mx-acc"
+            open={hintOpen}
+            onToggle={(e) => setHintOpen(e.currentTarget.open)}
+          >
             <summary>Lihat hint (bintang berkurang)</summary>
             <p className="mx-muted" style={{ marginTop: 8 }}>
               {task.hint}
@@ -155,7 +158,9 @@ export default function ChallengeRunner({ task }: { task: ChallengeTask }) {
         </section>
 
         <section className="mx-pane-main">
-          <div className="mx-muted">{isWeb ? WEB_TABS.find((t) => t.id === tab)?.label : 'main.py'}</div>
+          <div className="mx-muted">
+            {isWeb ? WEB_TABS.find((t) => t.id === tab)?.label : 'main.py'}
+          </div>
 
           {isWeb && (
             <div className="mx-chips">
@@ -194,7 +199,12 @@ export default function ChallengeRunner({ task }: { task: ChallengeTask }) {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button type="button" className="mx-btn mx-btn-ghost" onClick={runCode} disabled={running}>
+            <button
+              type="button"
+              className="mx-btn mx-btn-ghost"
+              onClick={runCode}
+              disabled={running}
+            >
               Run
             </button>
             <button type="button" className="mx-btn" onClick={submit} disabled={running}>
@@ -218,7 +228,12 @@ export default function ChallengeRunner({ task }: { task: ChallengeTask }) {
               title="Pratinjau hasil"
               sandbox="allow-scripts allow-forms allow-modals"
               srcDoc={preview}
-              style={{ width: '100%', height: 200, border: '1px solid var(--line)', borderRadius: 10 }}
+              style={{
+                width: '100%',
+                height: 200,
+                border: '1px solid var(--line)',
+                borderRadius: 10,
+              }}
             />
           )}
 
@@ -240,9 +255,7 @@ export default function ChallengeRunner({ task }: { task: ChallengeTask }) {
               {results.map((r, i) => (
                 <div className="mx-test-row" key={i}>
                   <span className="mx-test-expr">{r.label}</span>
-                  {!r.ok && r.actual !== '' && (
-                    <span className="mx-muted">hasil: {r.actual}</span>
-                  )}
+                  {!r.ok && r.actual !== '' && <span className="mx-muted">hasil: {r.actual}</span>}
                   <span className="mx-test-status" data-pass={r.ok}>
                     {r.ok ? '✓ Lolos' : '✗ Gagal'}
                   </span>

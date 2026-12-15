@@ -3,12 +3,30 @@ import type { CSSProperties } from 'react';
 type Cell = [number, number, number];
 
 const TOP_RIGHT: Cell[] = [
-  [0, 1, 0.9], [1, 0, 0.8], [1, 1, 1], [2, 0, 0.6], [2, 1, 0.7], [3, 0, 0.9],
-  [3, 1, 0.5], [0, 2, 0.4], [2, 2, 0.6], [4, 1, 0.8], [4, 2, 0.4],
+  [0, 1, 0.9],
+  [1, 0, 0.8],
+  [1, 1, 1],
+  [2, 0, 0.6],
+  [2, 1, 0.7],
+  [3, 0, 0.9],
+  [3, 1, 0.5],
+  [0, 2, 0.4],
+  [2, 2, 0.6],
+  [4, 1, 0.8],
+  [4, 2, 0.4],
 ];
 const BOTTOM_LEFT: Cell[] = [
-  [0, 0, 0.9], [1, 0, 0.7], [2, 0, 0.9], [3, 0, 0.5], [1, 1, 1], [2, 1, 0.8],
-  [3, 1, 0.9], [2, 2, 0.8], [3, 2, 0.6], [4, 1, 0.5], [4, 0, 0.4],
+  [0, 0, 0.9],
+  [1, 0, 0.7],
+  [2, 0, 0.9],
+  [3, 0, 0.5],
+  [1, 1, 1],
+  [2, 1, 0.8],
+  [3, 1, 0.9],
+  [2, 2, 0.8],
+  [3, 2, 0.6],
+  [4, 1, 0.5],
+  [4, 0, 0.4],
 ];
 
 function Pixels({ cells, x, y }: { cells: Cell[]; x: number; y: number }) {
@@ -59,7 +77,16 @@ export default function HeroIllustration() {
 
       <g className="lp-float">
         <g transform="rotate(-8 240 155)">
-          <rect x="110" y="60" width="260" height="190" rx="20" fill="url(#lpWin)" stroke="rgba(255,255,255,.18)" strokeWidth="2" />
+          <rect
+            x="110"
+            y="60"
+            width="260"
+            height="190"
+            rx="20"
+            fill="url(#lpWin)"
+            stroke="rgba(255,255,255,.18)"
+            strokeWidth="2"
+          />
           <path d="M112 98H368" stroke="rgba(255,255,255,.1)" strokeWidth="2" />
           <circle cx="138" cy="79" r="6.5" fill="#ff5570" />
           <circle cx="160" cy="79" r="6.5" fill="#8a8a97" />

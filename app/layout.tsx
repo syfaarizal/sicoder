@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './modules.css';
 import './landing.css';
+import './materi.css';
 
 export const metadata: Metadata = {
   title: 'SICODER',

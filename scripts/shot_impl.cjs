@@ -35,7 +35,11 @@ const ROUTES = [
     });
     await p.waitForTimeout(1200);
     const status = resp ? resp.status() : 0;
-    const h1 = await p.locator('h1').first().textContent().catch(() => null);
+    const h1 = await p
+      .locator('h1')
+      .first()
+      .textContent()
+      .catch(() => null);
     await p.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
     console.log(`${r} -> ${status} | h1="${(h1 || '').trim().slice(0, 60)}"`);
   }

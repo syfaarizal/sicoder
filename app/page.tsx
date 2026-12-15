@@ -56,9 +56,9 @@ export default function Home() {
                 Belajar coding? <span>Yuk, coba</span>
               </h1>
               <p className="lp-intro lp-rise" style={delay(160)}>
-                Mau bikin web atau ngulik Python? Pilih aja, tulis kode, terus lihat hasilnya langsung.
-                Ada materinya juga, lengkap dengan analogi yang gampang dibayangin. Kalau error,
-                santai—kita belajar bareng.
+                Mau bikin web atau ngulik Python? Pilih aja, tulis kode, terus lihat hasilnya
+                langsung. Ada materinya juga, lengkap dengan analogi yang gampang dibayangin. Kalau
+                error, santai—kita belajar bareng.
               </p>
               <div className="lp-actions lp-rise" style={delay(240)}>
                 <a className="lp-btn" href="#jalur">
@@ -140,8 +140,8 @@ export default function Home() {
           </section>
 
           <p className="lp-note">
-            <span aria-hidden="true">[i]</span> Kode kamu tersimpan di browser ini. Hapus data browser,
-            kodenya ikut ke-reset.
+            <span aria-hidden="true">[i]</span> Kode kamu tersimpan di browser ini. Hapus data
+            browser, kodenya ikut ke-reset.
           </p>
         </main>
 

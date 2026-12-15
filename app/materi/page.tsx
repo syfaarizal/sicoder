@@ -1,64 +1,35 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import LandingNavbar from '@/components/landing/LandingNavbar';
-import LessonView from '@/components/LessonView';
+import { useEffect, useMemo, useState } from 'react';
 import ModuleShell from '@/components/ui/ModuleShell';
 import Progress from '@/components/ui/Progress';
 import RichText from '@/components/RichText';
-import {
-  getLesson,
-  groupsOf,
-  lessonNo,
-  lessons,
-  searchLessons,
-  type Lang,
-  type Lesson,
-} from '@/lib/content';
+import { groupsOf, lessonNo, lessons, searchLessons, type Lang, type Lesson } from '@/lib/content';
 import { MODULES, UPCOMING_MODULES } from '@/lib/modules';
 import { useVisitedLessons } from '@/lib/progress';
-import { useSettings } from '@/lib/usePersistent';
+import { babOf, babOfLesson } from '@/lib/materi';
+import BabView from '@/components/materi/BabView';
 
 export default function MateriPage() {
-  const [settings] = useSettings();
-  const { ids: visited, markVisited } = useVisitedLessons();
+  console.log(
+    'RENDER materi page, search=',
+    typeof location !== 'undefined' ? location.search : 'ssr',
+  );
+  const { ids: visited } = useVisitedLessons();
   const [lang, setLang] = useState<Lang>('web');
   const [q, setQ] = useState('');
-  const [id, setId] = useState<string | null>(null);
-  const articleRef = useRef<HTMLElement>(null);
+  // Mode bab: /materi?lang=python&bab=input-dan-konversi
+  const [babId, setBabId] = useState<string | null>(null);
+  // Mode pelajaran lama: /materi?lang=python&lesson=p-input -> diarahkan ke babnya.
+  const [lessonId, setLessonId] = useState<string | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const paramLang = params.get('lang');
     if (paramLang === 'python' || paramLang === 'web') setLang(paramLang);
-    const lesson = params.get('lesson');
-    if (lesson) setId(lesson);
+    setBabId(params.get('bab'));
+    setLessonId(params.get('lesson'));
   }, []);
-
-  const all = lessons.filter((l) => l.lang === lang);
-  const list = searchLessons(lang, q);
-  const picked = getLesson(id);
-  const current: Lesson | null = picked && picked.lang === lang ? picked : null;
-
-  useEffect(() => {
-    if (current) markVisited(current.id);
-  }, [current?.id, markVisited]);
-
-  useLayoutEffect(() => {
-    if (!current) return;
-    articleRef.current?.scrollTo({ top: 0 });
-    window.scrollTo({ top: 0 });
-  }, [current?.id]);
-
-  const pos = current ? all.indexOf(current) : -1;
-  const prev = pos > 0 ? all[pos - 1] : null;
-  const next = pos >= 0 && pos < all.length - 1 ? all[pos + 1] : null;
-  const groups = groupsOf(lang);
-  const searching = q.trim().length > 0;
-
-  const open = (l: Lesson) => {
-    setId(l.id);
-  };
 
   const moduleProgress = (l: Lang) => {
     const mod = lessons.filter((x) => x.lang === l);
@@ -66,92 +37,27 @@ export default function MateriPage() {
     return { done, total: mod.length, pct: mod.length ? (done / mod.length) * 100 : 0 };
   };
 
-  // ---------- Mode baca: satu topik ----------
-  if (current) {
-    const currentGroupIndex = groups.indexOf(current.group);
-    const nextGroup = groups[currentGroupIndex + 1] ?? null;
-    const nextGroupLesson = nextGroup
-      ? lessons.find((l) => l.lang === lang && l.group === nextGroup)
-      : null;
+  // ---------- Mode baca: satu bab ----------
+  const bab = useMemo(() => {
+    if (babId) return babOf(lang, babId);
+    if (lessonId) return babOfLesson(lang, lessonId);
+    return null;
+  }, [babId, lessonId, lang]);
 
-    return (
-      <div className="mx-shell">
-        <LandingNavbar />
-        <div className="mx-wrap mx-cols">
-          <nav className="mx-side" aria-label="Daftar bab">
-            <Link href={`/modul/${lang}`}>{MODULES[lang].name}</Link>
-            <ol className="mx-bab" style={{ marginTop: 12, padding: 0, listStyle: 'none' }}>
-              {groups.map((g) => (
-                <li key={g}>
-                  <button
-                    type="button"
-                    className="mx-bab-item"
-                    style={{ width: '100%', border: 0, background: 'none' }}
-                    aria-current={current.group === g}
-                    onClick={() => {
-                      const first = lessons.find((l) => l.lang === lang && l.group === g);
-                      if (first) open(first);
-                    }}
-                  >
-                    {g}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <main className="mx-article" ref={articleRef}>
-            <h1>
-              <RichText text={current.title} />
-            </h1>
-            <LessonView
-              key={current.id}
-              lesson={current}
-              settings={settings}
-              hideTitle
-              footer={
-                <>
-                  <div className="mx-card">
-                    <h3 className="mx-h3">Sudah paham?</h3>
-                    <p className="mx-muted">
-                      Uji lewat <Link href="/quiz">quiz</Link> atau{' '}
-                      <Link href="/challenge">challenge</Link> modul ini.
-                    </p>
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {prev && (
-                      <button className="mx-btn mx-btn-ghost" onClick={() => open(prev)}>
-                        ← {lessonNo(prev)}. {prev.title}
-                      </button>
-                    )}
-                    {next && (
-                      <button className="mx-btn mx-btn-ghost" onClick={() => open(next)}>
-                        {lessonNo(next)}. {next.title} →
-                      </button>
-                    )}
-                    <Link className="mx-btn" href={`/workspace/${lang}?lesson=${current.id}`}>
-                      Buka di code editor
-                    </Link>
-                  </div>
-                </>
-              }
-            />
-            {nextGroupLesson && (
-              <button
-                className="mx-btn"
-                style={{ alignSelf: 'flex-end' }}
-                onClick={() => open(nextGroupLesson)}
-              >
-                Lanjut: {nextGroup}
-              </button>
-            )}
-          </main>
-        </div>
-      </div>
-    );
+  if (bab) {
+    const anchor = lessonId ? bab.anchors[lessonId] : undefined;
+    return <BabView bab={bab} anchor={anchor} />;
   }
 
   // ---------- Mode katalog ----------
+  const list = searchLessons(lang, q);
+  const searching = q.trim().length > 0;
+  const groups = groupsOf(lang);
+
+  const open = (l: Lesson) => {
+    location.href = `/materi?lang=${lang}&lesson=${l.id}`;
+  };
+
   return (
     <ModuleShell>
       <section className="mx-banner">
@@ -260,8 +166,8 @@ export default function MateriPage() {
                 {g}
               </h3>
               <div className="mx-grid">
-                {all
-                  .filter((l) => l.group === g)
+                {lessons
+                  .filter((l) => l.lang === lang && l.group === g)
                   .map((l) => (
                     <button
                       key={l.id}
