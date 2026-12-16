@@ -177,9 +177,80 @@
   margin: 0;
   border: 0;
   border-radius: 0;
+  /* Padding 16px supaya teks kode sejajar dengan label file di header dan
+     dengan textarea saat kartu beralih ke mode ubah. */
+  padding: 16px;
   background: var(--code-bg);
-  color: #f1f2f4;
+  color: #abb2bf;
   font: 14px/1.7 var(--font-mono);
+}
+.mt-code-body code {
+  font: inherit;
+}
+
+/* Cuplikan kode di kartu katalog modul. */
+.mt-preview {
+  color: #abb2bf;
+}
+.mt-preview code {
+  font: inherit;
+}
+
+/* ---------- warna token kode (meniru tema One Dark) ----------
+   Urutan kelas penting: node bisa punya beberapa kelas sekaligus,
+   dan yang ditulis belakangan yang menang. */
+.mt-tok-kw {
+  color: #c678dd;
+}
+.mt-tok-name {
+  color: #e06c75;
+}
+.mt-tok-fn {
+  color: #61afef;
+}
+.mt-tok-const {
+  color: #d19a66;
+}
+.mt-tok-def {
+  color: #abb2bf;
+}
+.mt-tok-type {
+  color: #e5c07b;
+}
+.mt-tok-op {
+  color: #56b6c2;
+}
+.mt-tok-meta {
+  color: #7d8799;
+}
+.mt-tok-strong {
+  font-weight: 700;
+}
+.mt-tok-em {
+  font-style: italic;
+}
+.mt-tok-strike {
+  text-decoration: line-through;
+}
+.mt-tok-link {
+  color: #7d8799;
+  text-decoration: underline;
+}
+.mt-tok-head {
+  color: #e06c75;
+  font-weight: 700;
+}
+.mt-tok-atom {
+  color: #d19a66;
+}
+.mt-tok-str {
+  color: #98c379;
+}
+.mt-tok-invalid {
+  color: #ffffff;
+}
+.mt-tok-prompt {
+  color: #7d8799;
 }
 .mt-code-edit {
   display: block;
@@ -283,6 +354,7 @@
   background: var(--sf);
   border-radius: 0 10px 10px 0;
   padding: 12px 16px;
+  margin: 10px 0;
   line-height: 1.7;
 }
 .mt-note {
@@ -290,6 +362,7 @@
   background: var(--sf);
   border-radius: 0 10px 10px 0;
   padding: 12px 16px;
+  margin: 10px 0;
   line-height: 1.6;
 }
 .mt-tip-label {
@@ -300,6 +373,7 @@
 .mt-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
+  margin: 10px 0;
   border-radius: 12px;
 }
 .mt-table {

@@ -9,6 +9,7 @@ import { MODULES, UPCOMING_MODULES } from '@/lib/modules';
 import { useVisitedLessons } from '@/lib/progress';
 import { babOf, babOfLesson } from '@/lib/materi';
 import BabView from '@/components/materi/BabView';
+import CodeBody from '@/components/materi/CodeBody';
 
 export default function MateriPage() {
   console.log(
@@ -78,7 +79,12 @@ export default function MateriPage() {
           const { done, total, pct } = moduleProgress(l);
           return (
             <article className="mx-card mx-card-pad" key={l}>
-              <pre className="mx-code">{meta.preview}</pre>
+              <CodeBody
+                className="mx-code mt-preview"
+                code={meta.preview}
+                lang={l === 'web' ? 'html' : 'py'}
+                repl={l === 'python'}
+              />
               <h2 className="mx-h2">{meta.name}</h2>
               <p className="mx-muted">{meta.tagline}</p>
               <Progress value={pct} />

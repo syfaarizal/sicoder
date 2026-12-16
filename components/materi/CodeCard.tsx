@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CodeCardData } from '@/lib/materi';
 import type { Lang } from '@/lib/content';
 import { buildSrcDoc } from '@/lib/runner';
+import CodeBody from './CodeBody';
 import { usePyRun } from './usePyRun';
 
 const LANG_LABEL: Record<string, string> = {
@@ -97,9 +98,7 @@ export default function CodeCard({ card, lang }: { card: CodeCardData; lang: Lan
           onChange={(e) => setCode((c) => ({ ...c, [file.label]: e.target.value }))}
         />
       ) : (
-        <pre className="mt-code-body">
-          <code>{code[file.label]}</code>
-        </pre>
+        <CodeBody code={code[file.label] ?? ''} lang={file.lang} />
       )}
 
       <div className="mt-out-head">

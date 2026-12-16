@@ -62,6 +62,7 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | `components/TerminalView.tsx`                            | Terminal: warna ANSI, clear screen, `\r`, kolom input inline                                            |
 | `components/quiz/QuizRunner.tsx`                         | Runner quiz: soal, opsi, progres jawaban                                                                |
 | `components/materi/`                                     | Mode baca bab: daftar bab, artikel, kartu kode runnable, latihan, daftar isi                            |
+| `components/materi/CodeBody.tsx`                        | Blok kode read-only yang diberi warna (kartu kode bab & cuplikan katalog modul)                          |
 | `components/challenge/ChallengeRunner.tsx`               | Runner challenge: editor, Submit, daftar hasil test, preview                                            |
 | `components/landing/`                                    | Komponen landing page: navbar, hero, dekorasi, ikon, slot iklan                                         |
 | `components/art/`                                        | Ilustrasi SVG per topik (HTML, CSS, JavaScript, Python)                                                 |
@@ -91,6 +92,7 @@ Halaman statis semua, jadi `next build` menghasilkan situs yang bisa dilayani se
 | `lib/progress.ts`          | Topik yang sudah visited + perhitungan progres per bab                                       |
 | `lib/materi.ts`            | Model bab materi: bab generik dari pelajaran, crumb, quiz, bab berikutnya                    |
 | `lib/materi-content.ts`    | Isi khusus per bab (ditulis manual, memakai blok paragraf/kode/tabel/tip)                    |
+| `lib/highlight.ts`         | Pewarnaan kode read-only (Python/HTML/CSS/JS) pakai parser Lezer, warna tema One Dark        |
 
 ### Aset
 
