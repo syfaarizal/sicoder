@@ -7,12 +7,14 @@
   padding-top: 32px;
   padding-bottom: 56px;
 }
+/* Navbar di halaman ini sticky (tinggi 76px), jadi kolom sisi harus
+   mulai di bawahnya, bukan di 16px, atau isinya ketutup navbar. */
 .mt-side {
   flex: 1;
   min-width: 220px;
   max-width: 250px;
   position: sticky;
-  top: 16px;
+  top: 92px;
 }
 .mt-article {
   flex: 1;
@@ -27,7 +29,7 @@
   min-width: 200px;
   max-width: 220px;
   position: sticky;
-  top: 16px;
+  top: 92px;
 }
 
 /* ---------- daftar bab di kiri ---------- */
@@ -111,7 +113,8 @@
   margin: 12px 0 0;
   font-size: 26px;
   font-weight: 700;
-  scroll-margin-top: 24px;
+  /* Judul section harus mendarat di bawah navbar sticky, bukan tertutupnya. */
+  scroll-margin-top: 100px;
 }
 .mt-k {
   font: 13px var(--font-mono);
@@ -139,6 +142,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
+  margin: 10px 0;
   border-radius: 12px;
   overflow: hidden;
 }
